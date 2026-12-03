@@ -205,7 +205,7 @@ gulp.task('replace-this-files', function (done) {
 
 gulp.task('build', function(done){
     preProcess();
-    if (shelljs.exec('gulp pdfium-wasm && gulp ts-pre-build &&  gulp tsbundle-new-window && gulp next-prev').code !== 0) {
+    if (shelljs.exec('gulp pdfium-wasm && gulp ts-pre-build && gulp next-prev').code !== 0) {
         process.exit(1);
     } else {
         done();
@@ -282,13 +282,13 @@ function getSamplePathArray(samplesAr) {
     return samplesPathArray;
 }
 
-gulp.task('tsbundle-new-window', function (done) {
-    var code = shelljs.exec('node --max-old-space-size=7168 ./node_modules/gulp/bin/gulp.js tsbundle');
-    if (code.code !== 0 || code.stderr) {
-        process.exit(1);
-    }
-    done();
-});
+// gulp.task('tsbundle-new-window', function (done) {
+//     var code = shelljs.exec('node --max-old-space-size=7168 ./node_modules/gulp/bin/gulp.js tsbundle');
+//     if (code.code !== 0 || code.stderr) {
+//         process.exit(1);
+//     }
+//     done();
+// });
 
 gulp.task('tsbundle', function (done) {
     bundles(commonConfig.platform, done);

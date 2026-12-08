@@ -213,18 +213,6 @@
       "description": "This demo shows the adaptive data structuring AI feature in Tree Grid."
     },
     {
-      "url": "chart-assist",
-      "name": "Chart Assist",
-      "category": "Chart",
-      "type": "new",
-      "dir": "ai-chart",
-      "sourceFiles": [
-        { "displayName": "chart-assist.ts", "path": "src/ai-chart/chart-assist.ts" },
-        { "displayName": "chart-assist.html", "path": "src/ai-chart/ai-chart-assist.html" }
-      ],
-      "description": "This demo sample for rendering and configuring chart series using natural language prompts."
-    },
-    {
       "url": "data-preprocessing",
       "name": "Data Preprocessing",
       "category": "Chart",

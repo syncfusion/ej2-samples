@@ -5,17 +5,6 @@
     "category": "Smart AI Solutions",
     "samples": [
         {
-            "url": "chart-assist",
-            "name": "Chart Assist",
-            "category": "Chart",
-            "type": "new",
-            "sourceFiles":[
-                { "displayName": "chart-assist.ts", "path":"src/ai-chart/chart-assist.ts" },
-                { "displayName": "chart-assist.html", "path":"src/ai-chart/ai-chart-assist.html" }
-            ],
-            "description": "This demo sample for rendering and configuring chart series using natural language prompts."
-        },
-        {
             "url": "data-preprocessing",
             "name": "Data Preprocessing",
             "category": "Chart",

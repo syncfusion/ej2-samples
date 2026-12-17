@@ -118,6 +118,27 @@ let scrollLimitDatasource:any = [
     connector.targetDecorator.style.fill = color;
     connector.targetDecorator.style.strokeColor = color;
     }
+//Default order processing flowchart
+let flowNodes: NodeModel[] = [
+    { id: 'start', offsetX: 300, offsetY: 60, width: 120, height: 40, shape: { type: 'Flow', shape: 'Terminator' }, annotations: [{ content: 'Order Received' }] },
+    { id: 'inventory', offsetX: 300, offsetY: 160, width: 120, height: 50, shape: { type: 'Flow', shape: 'Process' }, annotations: [{ content: 'Check Inventory' }] },
+    { id: 'decision', offsetX: 300, offsetY: 270, width: 130, height: 70, shape: { type: 'Flow', shape: 'Decision' }, annotations: [{ content: 'Item Available?' }] },
+    { id: 'pack', offsetX: 180, offsetY: 390, width: 120, height: 50, shape: { type: 'Flow', shape: 'Process' }, annotations: [{ content: 'Pack Order' }] },
+    { id: 'backorder', offsetX: 420, offsetY: 390, width: 120, height: 50, shape: { type: 'Flow', shape: 'Process' }, annotations: [{ content: 'Backorder Item' }] },
+    { id: 'end', offsetX: 300, offsetY: 500, width: 120, height: 40, shape: { type: 'Flow', shape: 'Terminator' }, annotations: [{ content: 'Order Fulfilled' }] },
+];
+let flowConnectors: ConnectorModel[] = [
+    { id: 'c1', sourceID: 'start', targetID: 'inventory', type: 'Orthogonal' },
+    { id: 'c2', sourceID: 'inventory', targetID: 'decision', type: 'Orthogonal' },
+    { id: 'c3', sourceID: 'decision', targetID: 'pack', type: 'Orthogonal', annotations: [{ content: 'Yes' }] },
+    { id: 'c4', sourceID: 'decision', targetID: 'backorder', type: 'Orthogonal', annotations: [{ content: 'No' }] },
+    { id: 'c5', sourceID: 'pack', targetID: 'end', type: 'Orthogonal' },
+    { id: 'c6', sourceID: 'backorder', targetID: 'end', type: 'Orthogonal' },
+];
+let rulerUnitDatasource: any = [
+    { text: 'Pixel', value: 'Pixel' }, { text: 'Point', value: 'Point' }, { text: 'Inch', value: 'Inch' },
+    { text: 'Centimeter', value: 'Centimeter' }, { text: 'Millimeter', value: 'Millimeter' }
+];
 let scrollableArea:any = new Rect(0, 0, 1500, 1500);
 // tslint:disable-next-line:max-func-body-length
 (window as any).default = (): void => {
@@ -125,13 +146,30 @@ let scrollableArea:any = new Rect(0, 0, 1500, 1500);
     // Initializtion of the diagram.
     diagram = new Diagram({
         width: '100%', height: '700px',
-        rulerSettings: { showRulers: true },
+        rulerSettings: { showRulers: true, measurementUnit: 'Pixel' },
+        nodes: flowNodes,
+        connectors: flowConnectors,
         pageSettings: { width: 1500, height: 1500 },
         scrollSettings: {
             scrollLimit: 'Infinity', canAutoScroll: true, autoScrollBorder: { left: 10, right: 10, top: 10, bottom: 10 },
             scrollableArea: scrollableArea
         },
         getConnectorDefaults : getConnectorDefaults,
+        getNodeDefaults: () => {
+            let obj :NodeModel= {};
+            if (obj.width === undefined) {
+              obj.width = 145;
+            } else {
+              let ratio = 100 / obj.width;
+              obj.width = 100;
+              if (obj.height) {
+                obj.height *= ratio;
+              }
+            }
+            obj.style = { fill: "#357BD2", strokeColor: "white" };
+            obj.annotations = [{ style: { color: "white", fill: "transparent" } }];
+            return obj;
+        },
         //Sets the node style for DragEnter element.
         dragEnter: function (args:IDragEnterEventArgs) {
             let node:any = args.element;
@@ -151,6 +189,7 @@ let scrollableArea:any = new Rect(0, 0, 1500, 1500);
         created: function (args) {
             let scrollElement = document.getElementById('scrollableDiv');
             scrollElement.className = "disabledbutton";
+            diagram.fitToPage({ region: 'Content' });
         }
     });
     diagram.appendTo('#diagram');
@@ -201,6 +240,24 @@ let scrollLimit:DropDownList = new DropDownList({
     }
 });
 scrollLimit.appendTo('#scrollLimit');
+
+let restrictNegativeAxis: CheckBox = new CheckBox({
+    checked: false,
+    change: function (args: any) {
+        diagram.scrollSettings.restrictNegativeAxis = args.checked;
+    }
+});
+restrictNegativeAxis.appendTo('#restrictNegativeAxis');
+
+let rulerUnit: DropDownList = new DropDownList({
+    dataSource: rulerUnitDatasource,
+    fields: { text: 'text', value: 'value' },
+    value: 'Pixel',
+    change: function (args: any) {
+        diagram.rulerSettings.measurementUnit = args.value;
+    }
+});
+rulerUnit.appendTo('#rulerUnit');
 
 let offsetXtextBox:TextBox  = new TextBox({
     // sets value to the NumericTextBox

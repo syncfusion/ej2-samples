@@ -1,0 +1,277 @@
+<div class="col-lg-8 control-section" style="width: 64%">
+    <style>
+        .column-style {
+            display: table;
+            height: 35px;
+            padding-right: 4px;
+            padding-left: 0px;
+            width: calc((100% - 12px) / 3);
+        }
+
+        .row {
+            margin-left: 0px;
+            margin-right: 0px;
+        }
+
+        .row-header {
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .sb-mobile-prop-pane .rightProperty {
+            padding-left: 2px;
+        }
+
+        .allowedText {
+            margin-left: 14px;
+            margin-right: 17px;
+            margin-top: 14px;
+            width: auto;
+            height: auto;
+        }
+
+        .errorMessage {
+            margin-left: 14px;
+            margin-right: 17px;
+            margin-top: 14px;
+            width: auto;
+            height: auto;
+        }
+        .rightProperty {
+            margin-top: 10px;
+            width: 16.66666667%;
+            float: left;
+            position: relative;
+            min-height: 1px;
+            padding-right: 15px;
+            padding-left: 15px;
+        }
+
+
+
+        .labelstyle {
+            padding-top: 10px;
+            float: left;
+            padding-right: 10px
+        }
+
+        .propertystyle {
+            padding-top: 22px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .sb-child-row {
+            margin-top: 8px;
+        }
+        .sb-mobile-prop-pane .svgTextClass {
+            width: 40px;
+            padding-left: 24px;
+        }
+
+        .svgTextClass {
+            width: 100px;
+            float: left;
+            position: relative;
+            min-height: 1px;
+            padding-right: 15px;
+            padding-left: 15px;
+        }
+        .matrixSize{
+            width: 33%;
+    padding-left: 0px;
+    float: left;
+
+    position: relative;
+    min-height: 1px;
+    padding-right: 15px;
+        }
+        .sb-mobile-prop-pane .matrixSize{
+            padding-left: 8px;
+        }
+
+        .center {
+            margin-left: 14px;
+            margin-right: 17px;
+            margin-top: 14px;
+            min-width: 280px;
+            width: auto;
+            border: 2px solid lightgray;
+            min-height: 40%;
+            padding-top: 35px;
+        }
+
+        .top {
+            margin-top: 10px;
+        }
+
+        .barcode-panel-left {
+            padding-left: 0px;
+        }
+
+        .centercontrol {
+            margin: auto;
+            width: 50%;
+            height: 50%;
+        }
+
+        @media (max-width: 550px) {
+            .sb-mobile-right-pane {
+                width: 100% !important;
+            }
+
+            .e-sidebar.e-right.e-open, .e-sidebar.e-left.e-open {
+                width: 85% !important;
+            }
+        }
+        
+    </style>
+    <div class="content-wrapper" style="width: 100%;height: 590px;">
+        <div class='center'>
+            <div class='centercontrol' id="barcode_aztec"></div>
+        </div>
+
+    </div>
+</div>
+
+<div class="col-lg-4 property-section" style="padding-right: 0px; min-width: 36%;">
+    <div class="property-panel-header">
+        Appearance
+    </div>
+    <div id="propertypanel_aztec">
+        <div class="property-section-content">
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">
+                    Value
+                </div>
+                <div class="col-xs-10 barcode-panel-left">
+                    <form id="form-element" class="form-horizontal">
+                        <div id='barcodevaluediv_aztec'>
+                            <input type="text" id="barcodeValue_aztec" name="password" class="form-control" />
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div>
+                    <div class="col-xs-2 top barcode-panel-left">
+                        Width
+                    </div>
+                    <div class="col-xs-4 barcode-panel-left">
+                        <input type="text" id='width_aztec' />
+                    </div>
+                </div>
+                <div>
+                    <div class="col-xs-2 top barcode-panel-left">
+                        Height
+                    </div>
+                    <div class="col-xs-4 barcode-panel-left">
+                        <input type="text" id='height_aztec' />
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="row sb-child-row" style="padding-top: 10px;">
+                <div class="col-xs-6 barcode-panel-left">
+                    <div class="col-xs-12 barcode-panel-left" ><input type="checkbox" id="textVisibility_aztec" unchecked="false">
+                        <div style="padding-left: 4px; vertical-align:middle; display: inline-block;">Text Visibility</div>
+                    </div>
+                </div>
+                <div class="col-xs-6 barcode-panel-left">
+                    <div class="col-xs-12 barcode-panel-left"><input type="checkbox" id="svgMode_aztec" unchecked="false">
+                        <div style="padding-left: 4px; vertical-align:middle; display: inline-block;" >SVG Mode</div>
+                        </div>
+                </div>
+            </div>
+
+            <div class="row sb-child-row">
+                <div style="padding-top: 10px;">
+                    <div class="col-xs-3 barcode-panel-left" style="padding-top: 5px;">BG Color</div>
+                    <div class="col-xs-3 barcode-panel-left">
+                        <input id='bgColor_aztec' type="color" />
+                    </div>
+                    <div class="col-xs-3 barcode-panel-left" style="padding-top: 5px;">Fore Color</div>
+                    <div class="col-xs-3" style="padding-left: 2px;">
+                        <input id='foreColor_aztec' type="color" />
+                    </div>
+                </div>
+            </div>
+            <div class="property-panel-header">
+                Margin
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left"> Left</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input type="text" id='marginLeft_aztec' />
+                </div>
+                <div class="col-xs-2 top barcode-panel-left">Right</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input type="text" id='MarginRight_aztec' />
+                </div>
+            </div>
+        </div>
+        <div class="row sb-child-row">
+            <div class="col-xs-2 top barcode-panel-left">Top</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <div style="padding-bottom: 8px">
+                    <input type="text" id='marginTop_aztec' />
+                </div>
+            </div>
+            <div class="col-xs-2 top barcode-panel-left">Bottom</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <input type="text" id='MarginBottom_aztec' />
+                <!-- </div> -->
+            </div>
+        </div>
+        <div class="property-panel-header">
+            Aztec Properties
+        </div>
+        <div class="row sb-child-row">
+            <div class="col-xs-4 top barcode-panel-left">Symbol Form</div>
+            <div class="col-xs-8">
+                <div style="padding-bottom: 8px">
+                    <input type="text" id='symbolForm_aztec' />
+                </div>
+            </div>
+        </div>
+        <div class="row sb-child-row">
+            <div class="col-xs-4 top barcode-panel-left">Layers</div>
+            <div class="col-xs-8">
+                <div style="padding-bottom: 8px">
+                    <input type="text" id='layers_aztec' />
+                </div>
+            </div>
+        </div>
+        <div class="row sb-child-row">
+            <div class="col-xs-4 top barcode-panel-left">Error Correction (%)</div>
+            <div class="col-xs-8">
+                <div style="padding-bottom: 8px">
+                    <input type="text" id='errorCorrection_aztec' />
+                </div>
+            </div>
+        </div>
+        <div class="row sb-child-row">
+            <div class="col-xs-6 top barcode-panel-left">
+                <button id="downloadBtn_aztec">Download</button>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</div>
+<div id="action-description">
+    <p>
+        This sample demonstrates how an Aztec barcode can represent a concert ticket. The barcode value contains the ticket reference, concert date, and admission area.
+    </p>
+</div>
+<div id="description">
+    <p>Customize the Aztec barcode with the following options:</p>
+    <ul>
+        <li>Content and appearance: Change <strong><code>value</code></strong>, <strong><code>width</code></strong>, <strong><code>height</code></strong>, <strong><code>backgroundColor</code></strong>, <strong><code>foreColor</code></strong>, <strong><code>displayText.text</code></strong>, <strong><code>displayText.visibility</code></strong>, and <strong><code>margin</code></strong>.</li>
+        <li>Symbol form: Set <strong><code>symbolForm</code></strong> to <code>Compact</code> for smaller amounts of data (1 to 4 layers), or <code>Full</code> for larger amounts of data (1 to 32 layers). Choose <code>Auto</code> to select the smallest suitable form automatically.</li>
+        <li>Layers: Use <strong><code>layers</code></strong> to control the symbol's size and data capacity, or set it to 0 for automatic layer selection.</li>
+        <li>Error correction: Increase <strong><code>errorCorrectionPercentage</code></strong> to improve readability if part of the barcode is damaged or unclear; higher error correction may require a larger symbol.</li>
+        <li>Export: Select Download to save the generated barcode.</li>
+    </ul>
+</div>

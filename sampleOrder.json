@@ -73,8 +73,42 @@
             "upce": "UPC-E",
             "code39": "Code39",
             "code39Extd": "Code 39 Extended",
+            "pdf417": "PDF417",
+            "gs1code128": "GS1 128",
+            "itf14": "ITF-14",
+            "gs1databaromnidirectional": "GS1 DataBar Omnidirectional",
+            "gs1databarstacked": "GS1 DataBar Stacked",
+            "gs1databarstackedomnidirectional": "GS1 DataBar Stacked Omnidirectional",
+            "gs1databarlimited": "GS1 DataBar Limited",
+            "gs1databarexpanded": "GS1 DataBar Expanded",
+            "gs1databarexpandedstacked": "GS1 DataBar Expanded Stacked"
+        }
+    },
+    "qrcode": {
+        "ControlName": "QR Code",
+        "Samples": {
             "qrcode": "QR Code",
-            "datamatrix": "Data Matrix"
+            "gs1qrcode": "GS1 QR Code"
+        }
+    },
+    "datamatrix": {
+        "ControlName": "Data Matrix",
+        "Samples": {
+            "datamatrix": "Data Matrix",
+            "gs1datamatrix": "GS1 Data Matrix"
+        }
+    },
+    "dotcode": {
+        "ControlName": "DotCode",
+        "Samples": {
+            "dotcode": "DotCode",
+            "gs1dotcode": "GS1 DotCode"
+        }
+    },
+    "aztec": {
+        "ControlName": "Aztec",
+        "Samples": {
+            "aztec": "Aztec"
         }
     },
     "block-editor" : {
@@ -484,6 +518,14 @@
             "remote-data": "Remote Data",
             "icons": "Icons and Images",
             "template": "Template"
+        }
+    },
+    "emoji-picker": {
+        "ControlName": "Emoji Picker",
+        "Samples": {
+            "overview": "Overview",
+            "special-characters": "Special Characters",
+            "api": "API"
         }
     },
     "file-manager": {
@@ -1410,6 +1452,15 @@
             "default": "Default Functionalities",
             "use-case": "Use Case",
             "integration": "Assist View"
+        }
+    },
+    "workflow-designer": {
+        "ControlName": "Workflow Designer",
+        "Samples": {
+            "default-functionalities": "Default Functionalities",
+            "expense-approval": "Expense Approval",
+            "invoice-match": "Invoice Match",
+            "onboarding": "Employee Onboarding"
         }
     }
 }

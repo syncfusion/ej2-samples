@@ -1,12 +1,12 @@
 import { loadCultureFiles } from '../common/culture-loader';
-import { Gantt, ExcelExport, Selection, Toolbar, PdfExport, DayMarkers } from '@syncfusion/ej2-gantt';
+import { Gantt, ExcelExport, Selection, Toolbar, PdfExport, DayMarkers, IcsExport } from '@syncfusion/ej2-gantt';
 import { editingData, editingResources } from './data-source';
 import { ClickEventArgs } from '@syncfusion/ej2-navigations';
 
 /**
  * Exporting Gantt sample
  */
-Gantt.Inject(Selection, Toolbar, ExcelExport, PdfExport, DayMarkers);
+Gantt.Inject(Selection, Toolbar, ExcelExport, PdfExport, DayMarkers, IcsExport);
 (window as any).default = (): void => {
     loadCultureFiles();
     let gantt: Gantt = new Gantt(
@@ -33,7 +33,8 @@ Gantt.Inject(Selection, Toolbar, ExcelExport, PdfExport, DayMarkers);
             },
             allowExcelExport: true,
             allowPdfExport: true,
-            toolbar: ['ExcelExport', 'CsvExport', 'PdfExport'],
+            allowIcsExport: true,
+            toolbar: ['ExcelExport', 'CsvExport', 'PdfExport', 'IcsExport'],
             toolbarClick: (args?: ClickEventArgs) => {
                 if (args.item.id === 'GanttExport_excelexport') {
                     gantt.excelExport();
@@ -41,6 +42,8 @@ Gantt.Inject(Selection, Toolbar, ExcelExport, PdfExport, DayMarkers);
                     gantt.csvExport();
                 } else if (args.item.id === 'GanttExport_pdfexport') {
                     gantt.pdfExport();
+                } else if (args.item.id === 'GanttExport_icsexport') {
+                    gantt.icsExport();
                 }
             },
             allowSelection: true,

@@ -1,0 +1,110 @@
+<div class="col-md-8 control-section">
+    <div id="container"></div>
+</div>
+<div class="col-md-4 property-section">
+    <table id="property" title="Properties" style="width: 100%">
+        <tr style="height: 50px">
+            <td style="width: 40%">
+                <div>Enable Axis Break</div>
+            </td>
+            <td style="width: 60%">
+                <input id="breakVisible" type="checkbox" />
+            </td>
+        </tr>
+        <tr style="height: 50px">
+            <td style="width: 40%">
+                <div>Break Start</div>
+            </td>
+            <td style="width: 60%">
+                <input id="breakStart" type="text" />
+            </td>
+        </tr>
+        <tr style="height: 50px">
+            <td style="width: 40%">
+                <div>Break End</div>
+            </td>
+            <td style="width: 60%">
+                <input id="breakEnd" type="text" />
+            </td>
+        </tr>
+        <tr style="height: 50px">
+            <td style="width: 40%">
+                <div>Line Type</div>
+            </td>
+            <td style="width: 60%">
+                <input id="breakLineType" type="text" />
+            </td>
+        </tr>
+        <tr style="height: 50px">
+            <td style="width: 40%">
+                <div>Gap</div>
+            </td>
+            <td style="width: 60%">
+                <input
+                    type="range"
+                    id="breakGap"
+                    name="range-min"
+                    min="4"
+                    max="40"
+                    step="2"
+                    value="14"
+                    style="width:100%;"
+                    aria-labelledby="Slider"
+                />
+            </td>
+        </tr>
+        <tr style="height: 50px">
+            <td style="width: 40%">
+                <div>Fill</div>
+            </td>
+            <td style="width: 60%">
+                <input id="breakFill" type="color" />
+            </td>
+        </tr>
+        <tr style="height: 50px">
+            <td style="width: 40%">
+                <div>Opacity</div>
+            </td>
+            <td style="width: 60%">
+                <input
+                    type="range"
+                    id="breakOpacity"
+                    name="range-min"
+                    min="0"
+                    max="1"
+                    step="0.1"
+                    value="1"
+                    style="width:100%;"
+                    aria-labelledby="Slider"
+                />
+            </td>
+        </tr>
+    </table>
+</div>
+<div id="action-description">
+    <p>
+        This sample demonstrates the axis break feature in a chart, which hides a range of axis values that contains no data points.
+    </p>
+</div>
+<div id="description">
+    <p>
+        In this example, a break on the Y-axis hides the empty range between the United States (4,520 TWh of electricity in 2025) and China (10,583 TWh), preventing the nine smaller producers from being compressed at the bottom of the chart. An axis break only changes the visual representation of the axis and does not modify the underlying data. The China column crosses the break, while its data label continues to display the actual value. Use the properties panel to customize the axis break and observe the changes in the chart.
+    </p>
+    <p>
+        Axis breaks are configured using the <code>breaks</code> collection of an axis. The <code>enable</code> property shows or hides the axis break, while the <code>start</code> and <code>end</code> properties define the range of axis values to hide. The <code>gap</code> property specifies the space, in pixels, between the two sections of the axis. The <code>lineType</code> property specifies the style of the break indicator and supports <code>Wave</code>, <code>ZigZag</code>, <code>Curve</code>, <code>Straight</code>, and <code>None</code>. The <code>amplitude</code> and <code>frequency</code> properties specify the height and number of waves or zigzags in the break indicator. The <code>fill</code>, <code>opacity</code>, and <code>border</code> properties customize the color, transparency, and outline of the break region.
+    </p>
+    <p><code>Tooltip</code> is enabled in this example. To view the tooltip, hover over a data point or tap a data point on a touch-enabled device.</p>
+    <p style="font-weight: 500"><b>Injecting Module</b></p>
+    <p>
+        Chart features are segregated into individual feature modules. To use the axis break feature, inject the <code>AxisBreak</code> module using the <code>Chart.Inject(AxisBreak)</code> method. This sample also injects the <code>ColumnSeries</code>, <code>Category</code>, <code>DataLabel</code>, and <code>Tooltip</code> modules.
+    </p>
+    <p>
+        More information on axis customization can be found in this
+        <a target="_blank" href="https://ej2.syncfusion.com/documentation/chart/axis-customization" aria-label="Navigate to the documentation for axis customization in TypeScript Chart control">documentation section</a>.
+    </p>
+</div>
+<style>
+    #control-container {
+        padding: 0px !important;
+    }
+</style>

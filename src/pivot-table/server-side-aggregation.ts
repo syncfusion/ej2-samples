@@ -1,5 +1,5 @@
 import { loadCultureFiles } from '../common/culture-loader';
-import { PivotView, GroupingBar, FieldList, VirtualScroll , Toolbar, PDFExport, ExcelExport, ToolbarArgs, BeforeExportEventArgs} from '@syncfusion/ej2-pivotview';
+import { PivotView, GroupingBar, FieldList, VirtualScroll , Toolbar, PDFExport, ExcelExport, ToolbarArgs, BeforeExportEventArgs, HtmlExport } from '@syncfusion/ej2-pivotview';
 import { enableRipple, Browser } from '@syncfusion/ej2-base';
 import { ChangeEventArgs, Switch } from '@syncfusion/ej2-buttons';
 import { ItemModel, Menu } from '@syncfusion/ej2-navigations';
@@ -11,7 +11,7 @@ enableRipple(false);
 /**
  * PivotView Default Sample.
  */
-PivotView.Inject(FieldList, GroupingBar, Toolbar, PDFExport, ExcelExport);
+PivotView.Inject(FieldList, GroupingBar, Toolbar, PDFExport, ExcelExport, HtmlExport);
 
 (window as any).default = (): void => {
     loadCultureFiles();
@@ -49,6 +49,8 @@ PivotView.Inject(FieldList, GroupingBar, Toolbar, PDFExport, ExcelExport);
         allowDataCompression: true,
         allowExcelExport: true,
         allowPdfExport: true,
+        allowHtmlExport: true,
+        allowImageExport: true,
         showToolbar: true,
         gridSettings: {
             columnWidth: Browser.isDevice ? 100 : 120,

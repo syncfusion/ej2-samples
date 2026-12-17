@@ -934,7 +934,10 @@ const chartPublicAPIs = {
     }
 
     function resolveAnnotationCategory(config: ChartConfig, requestedValue: string): string | number | Date {
-        const point: ChartDataPoint | undefined = config.series?.flatMap((series: SeriesConfig) => series.dataSource || []).find(
+        const point: ChartDataPoint | undefined = config.series.reduce(
+            (data: ChartDataPoint[], series: SeriesConfig) => data.concat(series.dataSource || []),
+            []
+        ).find(
             (item: ChartDataPoint) => normalizeAnnotationCategory(item.xvalue) === normalizeAnnotationCategory(requestedValue)
         );
         return point?.xvalue || requestedValue;
@@ -2669,125 +2672,6 @@ const chartPublicAPIs = {
         }];
     }
 
-    function onCodeToolHandler(container: Element, args: any): void {
-        const titleElement: HTMLElement | null = container.querySelector('.generated-code-title');
-        const descriptionElement: HTMLElement | null = container.querySelector('.generated-code-description');
-        const codeElement: HTMLElement | null = container.querySelector('.generated-code');
-        const codePanel: HTMLElement | null = container.querySelector('.generated-code-wrapper');
-        const copyButton: HTMLButtonElement | null = container.querySelector('.copy-code-button');
-        const switchContainer: HTMLElement | null = container.querySelector('.generated-code-switch');
-        const switchButtons: NodeListOf<HTMLButtonElement> = container.querySelectorAll('[data-code-view]');
-        const config: CodeToolConfig = args?.config || args?.props || args || {};
-        const views: CodeToolView[] = getCodeToolViews(config);
-        const codePanelId: string = `generated-code-panel-${createId('view')}`;
-        const titleId: string = `${codePanelId}-title`;
-        let activeView: CodeToolView | undefined = views.find((view: CodeToolView) => view.id === config.activeView) || views[0];
-
-        if (titleElement) {
-            titleElement.id = titleId;
-        }
-
-        if (codePanel) {
-            codePanel.id = codePanelId;
-            codePanel.setAttribute('role', 'tabpanel');
-        }
-
-        function renderCodeView(view: CodeToolView): void {
-            activeView = view;
-
-            if (titleElement) {
-                titleElement.textContent = view.title;
-            }
-
-            if (descriptionElement) {
-                descriptionElement.textContent = view.description;
-            }
-
-            if (codeElement) {
-                codeElement.textContent = view.code;
-                codeElement.setAttribute('data-language', view.language);
-            }
-
-            switchButtons.forEach((button: HTMLButtonElement): void => {
-                const selected: boolean = button.dataset.codeView === view.id;
-
-                button.classList.toggle('active', selected);
-                button.setAttribute('aria-selected', String(selected));
-                button.tabIndex = selected ? 0 : -1;
-            });
-
-            if (codePanel) {
-                const selectedButton: HTMLButtonElement | undefined = Array.from(switchButtons).find(
-                    (button: HTMLButtonElement) => button.dataset.codeView === view.id
-                );
-
-                codePanel.setAttribute('aria-labelledby', views.length > 1 && selectedButton?.id ? selectedButton.id : titleId);
-            }
-        }
-
-        switchButtons.forEach((button: HTMLButtonElement): void => {
-            const viewId: string = button.dataset.codeView || '';
-            const view: CodeToolView | undefined = views.find((item: CodeToolView) => item.id === viewId);
-
-            button.id = `${codePanelId}-${viewId || 'view'}-tab`;
-            button.setAttribute('aria-controls', codePanelId);
-            button.hidden = !view;
-
-            button.onclick = (): void => {
-                if (view) {
-                    renderCodeView(view);
-                }
-            };
-            button.onkeydown = (event: KeyboardEvent): void => {
-                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
-                    return;
-                }
-
-                event.preventDefault();
-
-                const currentIndex: number = views.findIndex((item: CodeToolView) => item.id === activeView?.id);
-                const direction: number = event.key === 'ArrowRight' ? 1 : -1;
-                const nextIndex: number = (currentIndex + direction + views.length) % views.length;
-                const nextView: CodeToolView | undefined = views[nextIndex];
-                const nextButton: HTMLButtonElement | undefined = Array.from(switchButtons).find(
-                    (item: HTMLButtonElement) => item.dataset.codeView === nextView?.id
-                );
-
-                if (nextView && nextButton) {
-                    renderCodeView(nextView);
-                    nextButton.focus();
-                }
-            };
-        });
-
-        if (switchContainer) {
-            switchContainer.style.display = views.length > 1 ? 'flex' : 'none';
-        }
-
-        if (copyButton) {
-            copyButton.onclick = (): void => {
-                if (activeView) {
-                    void copyCode(activeView.code, copyButton);
-                }
-            };
-        }
-
-        if (activeView) {
-            renderCodeView(activeView);
-        }
-    }
-
-    function onChangeSummaryToolHandler(container: Element, args: any): void {
-        const list: HTMLElement | null = container.querySelector('.change-summary-list');
-        const source: any = args?.config || args?.props || args;
-        const changes: string[] = Array.isArray(source?.changes) ? source.changes : [];
-
-        if (list) {
-            list.innerHTML = changes.map((change: string) => `<li>${escapeHtml(change)}</li>`).join('');
-            list.style.display = changes.length ? '' : 'none';
-        }
-    }
-
     function getChartExportRequest(prompt: string): ChartExportRequest {
         const text: string = prompt.trim().toLowerCase();
         const types: Array<{ pattern: RegExp; type: ChartExportType }> = [
@@ -3271,9 +3155,7 @@ const chartPublicAPIs = {
                     : 'Create or select a chart before exporting.'
             };
 
-            aiAssist?.addPromptResponse({
-                blocks: buildResponseBlocks(payload)
-            } as any);
+            writeResponseBlocks(args.responseWriter, buildResponseBlocks(payload));
             appendSessionMessage(prompt, payload);
             return;
         }
@@ -3287,9 +3169,7 @@ const chartPublicAPIs = {
                     : 'Create or select a chart before printing.'
             };
 
-            aiAssist?.addPromptResponse({
-                blocks: buildResponseBlocks(payload)
-            } as any);
+            writeResponseBlocks(args.responseWriter, buildResponseBlocks(payload));
             appendSessionMessage(prompt, payload);
             return;
         }
@@ -3297,9 +3177,7 @@ const chartPublicAPIs = {
         try {
             const payload: ChartResponse = await fetchChartConfig(prompt);
 
-            aiAssist?.addPromptResponse({
-                blocks: buildResponseBlocks(payload)
-            } as any);
+            writeResponseBlocks(args.responseWriter, buildResponseBlocks(payload));
 
             appendSessionMessage(prompt, payload);
         } catch (error) {
@@ -3315,89 +3193,33 @@ const chartPublicAPIs = {
                 Text: `AI service error: ${message}`
             };
 
-            aiAssist?.addPromptResponse({
-                blocks: buildResponseBlocks(payload)
-            } as any);
+            writeResponseBlocks(args.responseWriter, buildResponseBlocks(payload));
             appendSessionMessage(prompt, payload);
         }
     }
-    function onChartToolHandler(container: Element, args: any): void {
-        const element: HTMLElement | null = container.querySelector('.chart-tool-container');
-        const status: HTMLElement | null = container.querySelector('.chart-preview-status');
-        const source: any = args?.config || args?.props || args || {};
-        const config: ChartConfig = source?.ChartConfig || source?.chartConfig || source?.props?.ChartConfig ||
-            source?.props?.chartConfig || source?.props || source;
-
-        if (!element || !config?.series?.length) {
-            return;
-        }
-
-        renderChartWhenReady(element, config);
-
-        container.addEventListener('pointerdown', (): void => {
-            const chart: Chart | AccumulationChart | undefined = renderedCharts.get(element);
-
-            if (chart && !chart.isDestroyed) {
-                activeChart = chart;
-                currentChartConfig = cloneChartConfig(config);
-            }
-        });
-
-        const select: HTMLSelectElement | null = container.querySelector('[data-chart-export-select]');
-
-        if (select) {
-            select.onchange = (): void => {
-                const chart: Chart | AccumulationChart | undefined = renderedCharts.get(element);
-
-                if (!chart || chart.isDestroyed || !select.value) {
-                    select.value = '';
-                    return;
-                }
-
-                const type: ChartExportType = select.value as ChartExportType;
-                const exported: boolean = exportChartInstance(chart, config, type);
-
-                if (status) {
-                    status.textContent = exported ? `${type} export started.` : 'Export could not be started.';
-                }
-
-                activeChart = chart;
-                currentChartConfig = cloneChartConfig(config);
-                select.value = '';
-            };
-        }
-
-        const printButton: HTMLButtonElement | null = container.querySelector('[data-chart-print]');
-
-        if (printButton) {
-            printButton.onclick = (): void => {
-                const chart: Chart | AccumulationChart | undefined = renderedCharts.get(element);
-
-                if (!chart || chart.isDestroyed) {
-                    return;
-                }
-
-                activeChart = chart;
-                currentChartConfig = cloneChartConfig(config);
-                chart.print();
-            };
-        }
+    function getBlocksText(blocks: any[]): string {
+        return blocks.filter((block: any) => block.blockType === 'text').map((block: any) => block.content).join('\n\n');
     }
-
+    function writeResponseBlocks(writer: any, blocks: any[]): void {
+        const text: string = getBlocksText(blocks);
+        writer.addPromptResponse(text, false);
+        blocks.filter((block: any) => block.blockType === 'tool').forEach((block: any) => {
+            writer.showUi({ type: block.toolName, data: block.props }, false);
+        });
+        writer.addPromptResponse(text, true);
+    }
     function createAIAssist(messages: SessionMessage[] = []): void {
         const host: HTMLElement | null = document.getElementById('ai-assist-container');
-
         if (host) {
             host.innerHTML = '';
         }
-
         aiAssist = new AIAssistView({
             showHeader: true,
             width: '100%',
             height: '100%',
             prompts: messages.map((message: SessionMessage) => ({
                 prompt: message.prompt,
-                blocks: buildResponseBlocks(message.payload)
+                response: getBlocksText(buildResponseBlocks(message.payload))
             })),
             promptSuggestions,
             bannerTemplate: [
@@ -3411,12 +3233,10 @@ const chartPublicAPIs = {
                 items: [
                     {
                         iconCss: 'e-icons e-menu',
-                        align: 'Right',
                         tooltip: 'History'
                     },
                     {
                         iconCss: 'e-icons e-edit-notes',
-                        align: 'Right',
                         tooltip: 'New session'
                     }
                 ],
@@ -3424,81 +3244,189 @@ const chartPublicAPIs = {
             },
             responseToolbarSettings: {
                 items: [
-                    {
-                        iconCss: 'e-icons e-assist-like',
-                        align: 'Right'
-                    },
-                    {
-                        iconCss: 'e-icons e-assist-dislike',
-                        align: 'Right'
-                    }
+                    { iconCss: 'e-icons e-assist-like' },
+                    { iconCss: 'e-icons e-assist-dislike' }
                 ]
             },
-            promptRequest: onPromptRequest
+            promptRequest: onPromptRequest,
+            uiTemplates: {
+                'change-summary-tool': (ctx: any): string => {
+                    const source: any = ctx?.data || {};
+                    const changes: string[] = Array.isArray(source?.changes) ? source.changes : [];
+                    return [
+                        '<div class="change-summary-container">',
+                        '  <strong>Changes applied</strong>',
+                        `  <ul class="change-summary-list"${changes.length ? '' : ' style="display:none"'}>`,
+                        changes.map((change: string) => `<li>${escapeHtml(change)}</li>`).join(''),
+                        '  </ul>',
+                        '</div>'
+                    ].join('');
+                },
+                'code-tool': (ctx: any): string => {
+                    const source: any = ctx?.data || {};
+                    const views: CodeToolView[] = getCodeToolViews(source);
+                    if (!views.length) {
+                        return '';
+                    }
+                    const toolId: string = createId('generated-code');
+                    const initialView: CodeToolView = views.find(
+                        (view: CodeToolView) => view.id === source.activeView
+                    ) || views[0];
+                    window.setTimeout((): void => {
+                        const container: HTMLElement | null = document.getElementById(toolId);
+                        if (!container) {
+                            return;
+                        }
+                        const titleElement: HTMLElement | null = container.querySelector('.generated-code-title');
+                        const descriptionElement: HTMLElement | null = container.querySelector('.generated-code-description');
+                        const codeElement: HTMLElement | null = container.querySelector('.generated-code');
+                        const codePanel: HTMLElement | null = container.querySelector('.generated-code-wrapper');
+                        const copyButton: HTMLButtonElement | null = container.querySelector('.copy-code-button');
+                        const switchContainer: HTMLElement | null = container.querySelector('.generated-code-switch');
+                        const switchButtons: NodeListOf<HTMLButtonElement> = container.querySelectorAll('[data-code-view]');
+                        const panelId: string = `${toolId}-panel`;
+                        const titleId: string = `${toolId}-title`;
+                        let activeView: CodeToolView = initialView;
+                        if (titleElement) titleElement.id = titleId;
+                        if (codePanel) {
+                            codePanel.id = panelId;
+                            codePanel.setAttribute('role', 'tabpanel');
+                        }
+                        const renderView = (view: CodeToolView): void => {
+                            activeView = view;
+                            if (titleElement) titleElement.textContent = view.title;
+                            if (descriptionElement) descriptionElement.textContent = view.description;
+                            if (codeElement) {
+                                codeElement.textContent = view.code;
+                                codeElement.setAttribute('data-language', view.language);
+                            }
+                            switchButtons.forEach((button: HTMLButtonElement): void => {
+                                const selected: boolean = button.dataset.codeView === view.id;
+                                button.classList.toggle('active', selected);
+                                button.setAttribute('aria-selected', String(selected));
+                                button.tabIndex = selected ? 0 : -1;
+                            });
+                            const selectedButton: HTMLButtonElement | undefined = Array.from(switchButtons).find(
+                                (button: HTMLButtonElement) => button.dataset.codeView === view.id
+                            );
+                            if (codePanel) {
+                                codePanel.setAttribute('aria-labelledby', views.length > 1 && selectedButton?.id ? selectedButton.id : titleId);
+                            }
+                        };
+                        switchButtons.forEach((button: HTMLButtonElement): void => {
+                            const viewId: string = button.dataset.codeView || '';
+                            const view: CodeToolView | undefined = views.find((item: CodeToolView) => item.id === viewId);
+                            button.id = `${toolId}-${viewId || 'view'}-tab`;
+                            button.setAttribute('aria-controls', panelId);
+                            button.hidden = !view;
+                            button.onclick = (): void => {
+                                if (view) renderView(view);
+                            };
+                            button.onkeydown = (event: KeyboardEvent): void => {
+                                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                                event.preventDefault();
+                                const currentIndex: number = views.findIndex((item: CodeToolView) => item.id === activeView.id);
+                                const direction: number = event.key === 'ArrowRight' ? 1 : -1;
+                                const nextView: CodeToolView = views[(currentIndex + direction + views.length) % views.length];
+                                renderView(nextView);
+                                Array.from(switchButtons).find(
+                                    (item: HTMLButtonElement) => item.dataset.codeView === nextView.id
+                                )?.focus();
+                            };
+                        });
+                        if (switchContainer) switchContainer.style.display = views.length > 1 ? 'flex' : 'none';
+                        if (copyButton) copyButton.onclick = (): void => { void copyCode(activeView.code, copyButton); };
+                        renderView(initialView);
+                    }, 0);
+                    return [
+                        `<div id="${toolId}" class="generated-code-container">`,
+                        '  <div class="generated-code-header">',
+                        '    <div class="generated-code-heading">',
+                        '      <strong class="generated-code-title"></strong>',
+                        '      <div class="generated-code-description"></div>',
+                        '    </div>',
+                        '    <button type="button" class="copy-code-button">Copy code</button>',
+                        '  </div>',
+                        '  <div class="generated-code-switch" role="tablist" aria-label="Generated code view">',
+                        '    <button type="button" class="generated-code-switch-button" data-code-view="changes" role="tab">Code changes</button>',
+                        '    <button type="button" class="generated-code-switch-button" data-code-view="complete" role="tab">Complete TypeScript code</button>',
+                        '  </div>',
+                        '  <pre class="generated-code-wrapper" role="tabpanel"><code class="generated-code"></code></pre>',
+                        '</div>'
+                    ].join('');
+                },
+                'chart-tool': (ctx: any): string => {
+                    const source: any = ctx?.data || {};
+                    const config: ChartConfig = source?.ChartConfig || source?.chartConfig || source?.props?.ChartConfig ||
+                        source?.props?.chartConfig || source?.props || source;
+                    const toolId: string = createId('chart-tool');
+                    const chartId: string = createId('chart-preview');
+                    window.setTimeout((): void => {
+                        const container: HTMLElement | null = document.getElementById(toolId);
+                        const element: HTMLElement | null = document.getElementById(chartId);
+                        if (!container || !element || !config?.series?.length) {
+                            return;
+                        }
+                        const status: HTMLElement | null = container.querySelector('.chart-preview-status');
+                        renderChartWhenReady(element, config);
+                        container.addEventListener('pointerdown', (): void => {
+                            const chart: Chart | AccumulationChart | undefined = renderedCharts.get(element);
+                            if (chart && !chart.isDestroyed) {
+                                activeChart = chart;
+                                currentChartConfig = cloneChartConfig(config);
+                            }
+                        });
+                        const select: HTMLSelectElement | null = container.querySelector('[data-chart-export-select]');
+                        if (select) {
+                            select.onchange = (): void => {
+                                const chart: Chart | AccumulationChart | undefined = renderedCharts.get(element);
+                                if (!chart || chart.isDestroyed || !select.value) {
+                                    select.value = '';
+                                    return;
+                                }
+                                const type: ChartExportType = select.value as ChartExportType;
+                                const exported: boolean = exportChartInstance(chart, config, type);
+                                if (status) status.textContent = exported ? `${type} export started.` : 'Export could not be started.';
+                                activeChart = chart;
+                                currentChartConfig = cloneChartConfig(config);
+                                select.value = '';
+                            };
+                        }
+                        const printButton: HTMLButtonElement | null = container.querySelector('[data-chart-print]');
+                        if (printButton) {
+                            printButton.onclick = (): void => {
+                                const chart: Chart | AccumulationChart | undefined = renderedCharts.get(element);
+                                if (!chart || chart.isDestroyed) return;
+                                activeChart = chart;
+                                currentChartConfig = cloneChartConfig(config);
+                                chart.print();
+                            };
+                        }
+                    }, 0);
+                    return [
+                        `<div id="${toolId}" class="generated-chart-container">`,
+                        '  <div class="generated-chart-header">',
+                        '    <strong>Chart preview</strong>',
+                        '    <div class="chart-preview-actions">',
+                        '      <select class="chart-export-select" data-chart-export-select aria-label="Export chart">',
+                        '        <option value="" selected disabled hidden>Export</option>',
+                        '        <option value="PNG">PNG</option>',
+                        '        <option value="JPEG">JPEG</option>',
+                        '        <option value="SVG">SVG</option>',
+                        '        <option value="PDF">PDF</option>',
+                        '        <option value="XLSX">XLSX</option>',
+                        '        <option value="CSV">CSV</option>',
+                        '      </select>',
+                        '      <button type="button" class="chart-print-button" data-chart-print>Print</button>',
+                        '    </div>',
+                        '  </div>',
+                        '  <div class="chart-preview-status" role="status" aria-live="polite"></div>',
+                        `  <div id="${chartId}" class="chart-tool-container"></div>`,
+                        '</div>'
+                    ].join('');
+                }
+            }
         } as any);
-
-        (aiAssist as any).registerToolUI({
-            toolName: 'change-summary-tool',
-            template: [
-                '<div class="change-summary-container">',
-                '  <strong>Changes applied</strong>',
-                '  <ul class="change-summary-list"></ul>',
-                '</div>'
-            ].join(''),
-            handler: onChangeSummaryToolHandler
-        });
-
-        (aiAssist as any).registerToolUI({
-            toolName: 'code-tool',
-            template: [
-                '<div class="generated-code-container">',
-                '  <div class="generated-code-header">',
-                '    <div class="generated-code-heading">',
-                '      <strong class="generated-code-title"></strong>',
-                '      <div class="generated-code-description"></div>',
-                '    </div>',
-                '    <button type="button" class="copy-code-button">Copy code</button>',
-                '  </div>',
-                '  <div class="generated-code-switch" role="tablist" aria-label="Generated code view">',
-                '    <button type="button" class="generated-code-switch-button" data-code-view="changes" role="tab">',
-                '      Code changes',
-                '    </button>',
-                '    <button type="button" class="generated-code-switch-button" data-code-view="complete" role="tab">',
-                '      Complete TypeScript code',
-                '    </button>',
-                '  </div>',
-                '  <pre class="generated-code-wrapper" role="tabpanel"><code class="generated-code"></code></pre>',
-                '</div>'
-            ].join(''),
-            handler: onCodeToolHandler
-        });
-
-        (aiAssist as any).registerToolUI({
-            toolName: 'chart-tool',
-            template: [
-                '<div class="generated-chart-container">',
-                '  <div class="generated-chart-header">',
-                '    <strong>Chart preview</strong>',
-                '    <div class="chart-preview-actions">',
-                '      <select class="chart-export-select" data-chart-export-select aria-label="Export chart">',
-                '        <option value="" selected disabled hidden>Export</option>',
-                '        <option value="PNG">PNG</option>',
-                '        <option value="JPEG">JPEG</option>',
-                '        <option value="SVG">SVG</option>',
-                '        <option value="PDF">PDF</option>',
-                '        <option value="XLSX">XLSX</option>',
-                '        <option value="CSV">CSV</option>',
-                '      </select>',
-                '      <button type="button" class="chart-print-button" data-chart-print>Print</button>',
-                '    </div>',
-                '  </div>',
-                '  <div class="chart-preview-status" role="status" aria-live="polite"></div>',
-                '  <div class="chart-tool-container"></div>',
-                '</div>'
-            ].join(''),
-            handler: onChartToolHandler
-        });
-
         aiAssist.appendTo('#ai-assist-container');
     }
     function restoreSession(session: HistorySession): void {

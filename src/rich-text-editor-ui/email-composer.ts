@@ -1,21 +1,20 @@
 import { loadCultureFiles } from '../common/culture-loader';
-import { RichTextEditorUI, SlashCommand } from '@syncfusion/ej2-richtexteditor-ui';
+import { RichTextEditorUI, basicExtension, slashCommandExtension, fontFamilyExtension, fontSizeExtension, alignmentExtension, backgroundColorExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, calloutExtension, checklistExtension, collapsibleExtension } from '@syncfusion/ej2-richtexteditor-ui';
 
 import { MultiSelect } from '@syncfusion/ej2-dropdowns';
 import { Toast } from '@syncfusion/ej2-notifications';
-
-RichTextEditorUI.Inject(SlashCommand);
 
 (window as any).default = (): void => {
     loadCultureFiles();
     const editor: RichTextEditorUI = new RichTextEditorUI({
         placeholder: 'Compose your email...',
-        slashCommandSettings: {
-            enable: true
+        dialogSettings: {
+            target: 'body'
         },
         toolbarSettings: {
-            items: ['Undo','Redo','|','Bold','Italic','Underline','Strikethrough','|','FontColor','BackgroundColor','|','Formats','Alignment','|','FontName','FontSize','|','NumberFormatList','BulletFormatList','|','Table','Image','Link','|','Subscript','Superscript']
-        }
+            items: ['Undo','Redo','|','Bold','Italic','Underline','Strikethrough','|','FontColor','BackgroundColor','|','Formats','Alignment','|','FontName','FontSize','|','NumberFormatList','BulletFormatList','Checklist','|','Table','Image','Link','|','Subscript','Superscript']
+        },
+        extensions: [basicExtension, slashCommandExtension, fontFamilyExtension, fontSizeExtension, alignmentExtension, backgroundColorExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, calloutExtension, checklistExtension, collapsibleExtension]
     });
 
     editor.appendTo('#editor');

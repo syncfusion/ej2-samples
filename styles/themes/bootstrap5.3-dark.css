@@ -1,4 +1,3 @@
-
 .bootstrap5\.3-dark .sb-content,
 .bootstrap5\.3-dark textarea#ruleContent,
 .bootstrap5\.3-dark #search-input_popup .e-list-item,
@@ -306,11 +305,6 @@ body.bootstrap5\.3-dark,
     }
 }
 
-.sdk-wrapper {
+.bootstrap5\.3-dark .sdk-wrapper {
     background:none;
-}
-
-.bootstrap5\.3-dark .sf-axe-msg.e-message {
-    background-color: #212529;
-    border: 1px solid #495057;
 }

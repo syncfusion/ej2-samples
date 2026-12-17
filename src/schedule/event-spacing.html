@@ -1,0 +1,83 @@
+<div class="col-lg-9 control-section">
+    <div class="content-wrapper">
+        <div id="Schedule"></div>
+    </div>
+</div>
+
+<div class="col-lg-3 property-section event-spacing-property">
+    <table id="property" title="Properties">
+        <tbody>
+            <tr>
+                <td>
+                    <div class="property-label" id="gap-label">Event Gap</div>
+                    <div id="gap-slider" role="slider" aria-labelledby="gap-label"></div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="property-label" id="lead-label">Event Leading Space</div>
+                    <div id="lead-slider" role="slider" aria-labelledby="lead-label"></div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="property-label" id="trail-label">Event Trailing Space</div>
+                    <div id="trail-slider" role="slider" aria-labelledby="trail-label"></div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<style>
+    /* Event Spacing property-panel styles */
+    .event-spacing-property td {
+        padding: 18px 16px 14px;
+    }
+
+    .event-spacing-property .property-label {
+        margin-bottom: 14px;
+    }
+
+    .event-spacing-property #gap-slider div,
+    .event-spacing-property #lead-slider div,
+    .event-spacing-property #trail-slider div {
+        padding: 0;
+    }
+</style>
+
+<div id="action-description">
+    <p>
+        This demo demonstrates the Event Spacing feature of the JavaScript Scheduler, which allows you to dynamically
+        adjust the space between overlapping appointments.
+    </p>
+</div>
+
+<div id="description">
+    <p>
+        In this demo, overlapping appointments are intentionally placed across multiple resources so that the impact of
+        event spacing is clearly visible. The <code>eventSpacing</code> property controls three spacing dimensions:
+    </p>
+    <ul>
+        <li><strong>Gap</strong> — The space in pixels between two adjacent events on the stacking axis.</li>
+        <li><strong>Leading Space</strong> — The space reserved before the first column or level of a track.</li>
+        <li><strong>Trailing Space</strong> — The space reserved after the last column or level of a track.</li>
+    </ul>
+    <p>
+        Key features demonstrated:
+    </p>
+    <ul>
+        <li>TimelineWeek view is the default, with overlapping appointments across multiple resources.</li>
+        <li>Day and TimelineDay views — all with resource grouping.</li>
+        <li>Six resources: Nancy, Steven, Janet, Andrew, Michael, and Robert.</li>
+        <li><code>rowAutoHeight</code> enabled for clear visibility of spacing changes.</li>
+        <li>Slider controls (0 to 10, step 2) for real-time spacing adjustments.</li>
+        <li>Spacing settings persist across view switches.</li>
+    </ul>
+    <p>
+        Looking for the full JavaScript Scheduler component overview, features, pricing, and documentation? Visit our
+        <a href="https://www.syncfusion.com/scheduler-sdk/javascript-scheduler" target="_blank" rel="noopener noreferrer">
+            JavaScript Scheduler
+        </a> page.
+    </p>
+</div>

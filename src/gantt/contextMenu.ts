@@ -73,6 +73,7 @@ let contextMenuOpen: EmitType<ContextMenuOpenEventArgs> = (args?: ContextMenuOpe
             allowResizing: true,
             allowSorting: true,
             enableContextMenu: true,
+            allowTaskCopyPaste: true,
             allowUnscheduledTasks: true,
             contextMenuItems: contextMenuItems as ContextMenuItem[],
             contextMenuClick: (args?: ContextMenuClickEventArgs) => {

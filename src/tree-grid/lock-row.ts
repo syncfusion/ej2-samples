@@ -62,7 +62,7 @@ TreeGrid.Inject(Toolbar, Edit, Page);
         dataSource: lockRowDropDownData,
         mode: 'CheckBox',
         value: [2, 6],
-        width: '150px',
+        width: '170px',
         showDropDownIcon: true,
         popupHeight: '350px',
         select: (e: any) => {

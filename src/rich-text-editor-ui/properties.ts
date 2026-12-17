@@ -1,18 +1,25 @@
 import { loadCultureFiles } from '../common/culture-loader';
-import { RichTextEditorUI, ValueFormat } from '@syncfusion/ej2-richtexteditor-ui';
+import { FullScreenMode, RichTextEditorUI, ValueFormat, basicExtension, fullScreenExtension, markdownExtension, backgroundColorExtension, fontColorExtension, imageExtension, videoExtension, tableExtension, checklistExtension, audioExtension } from '@syncfusion/ej2-richtexteditor-ui';
 import { CheckBox, ChangeEventArgs } from '@syncfusion/ej2-buttons';
 import { DropDownList, ChangeEventArgs as DropdownListChangeEventArgs } from '@syncfusion/ej2-dropdowns';
 
 (window as any).default = (): void => {
     loadCultureFiles();
     const propertiesRTE: RichTextEditorUI = new RichTextEditorUI({
+        toolbarSettings: {
+            items: [
+                'Bold', 'Italic', 'Underline', 'Strikethrough', '|', 'FontColor', 'BackgroundColor',  '|', 'Formats', 'BulletList', 'NumberedList', 'Checklist', '|', 'Link', 'Image', 'Video', 'Audio', 'Table', '|', 'Undo', 'Redo', 'FullScreen'
+            ]
+        },
         value: '<p>Welcome to Rich Text Editor</p>',
         valueFormat: 'html',
+        fullScreenMode: 'fullView',
         enablePersistence: true,
         saveInterval: 100,
         change: (): void => {
             log(propertiesRTE.value);
-        }
+        },
+        extensions: [basicExtension, videoExtension, audioExtension, fullScreenExtension, markdownExtension, backgroundColorExtension, fontColorExtension, imageExtension, videoExtension, tableExtension, checklistExtension]
     });
     propertiesRTE.appendTo('#editor');
 
@@ -31,7 +38,8 @@ import { DropDownList, ChangeEventArgs as DropdownListChangeEventArgs } from '@s
 
     const valueFormatData: { [key: string]: Object }[] = [
         { text: 'HTML', value: 'html' },
-        { text: 'JSON', value: 'json' }
+        { text: 'JSON', value: 'json' },
+        { text: 'MARKDOWN', value: 'markdown' }
     ];
 
     const valueFormatDropdown: DropDownList = new DropDownList({
@@ -51,23 +59,23 @@ import { DropDownList, ChangeEventArgs as DropdownListChangeEventArgs } from '@s
     });
     valueFormatDropdown.appendTo('#valueFormat');
 
-    const enableCheckbox: CheckBox = new CheckBox({
+    const enabledCheckbox: CheckBox = new CheckBox({
         checked: true,
-        label: 'Enable',
+        label: 'Enabled',
         change: (args: ChangeEventArgs) => {
-            propertiesRTE.enable = (args as any).checked;
+            propertiesRTE.enabled = (args as any).checked;
         }
     });
-    enableCheckbox.appendTo('#enable');
+    enabledCheckbox.appendTo('#enabled');
 
-    const readonlyCheckbox: CheckBox = new CheckBox({
+    const readOnlyCheckbox: CheckBox = new CheckBox({
         checked: false,
-        label: 'Readonly',
+        label: 'ReadOnly',
         change: (args: ChangeEventArgs) => {
-            propertiesRTE.readonly = (args as any).checked;
+            propertiesRTE.readOnly = (args as any).checked;
         }
     });
-    readonlyCheckbox.appendTo('#readonly');
+    readOnlyCheckbox.appendTo('#readOnly');
 
     const enableRTLCheckbox: CheckBox = new CheckBox({
         checked: false,
@@ -89,4 +97,23 @@ import { DropDownList, ChangeEventArgs as DropdownListChangeEventArgs } from '@s
     });
     enablePersistenceCheckbox.appendTo('#enablePersistence');
     log(propertiesRTE.value);
+    const fullScreenModeData: { text: string; value: FullScreenMode }[] = [
+        { text: 'Full View', value: 'fullView' },
+        { text: 'Document', value: 'document' }
+    ];
+
+    const fullScreenModeDropdown: DropDownList = new DropDownList({
+        dataSource: fullScreenModeData,
+        fields: { text: 'text', value: 'value' },
+        value: 'fullView',
+        popupHeight: '150px',
+        floatLabelType: 'Auto',
+
+        change: (args: DropdownListChangeEventArgs): void => {
+            propertiesRTE.fullScreenMode = args.value as FullScreenMode;
+            propertiesRTE.dataBind();
+        }
+    });
+
+    fullScreenModeDropdown.appendTo('#fullScreenMode');
 };

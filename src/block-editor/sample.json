@@ -44,7 +44,7 @@
             "url": "events",
             "name": "Events",
             "category": "Block Editor",
-            "api": {
+            "api":{
                 "BlockEditor": [
                     "blocks",
                     "created",

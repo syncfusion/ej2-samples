@@ -1,7 +1,7 @@
 import { loadCultureFiles } from '../common/culture-loader';
 import { Dialog } from '@syncfusion/ej2-popups';
 import { Button } from '@syncfusion/ej2-buttons';
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+import { RichTextEditorUI, ModalMode, basicExtension, backgroundColorExtension, fontColorExtension, checklistExtension, imageExtension, tableExtension } from '@syncfusion/ej2-richtexteditor-ui';
 
 (window as any).default = (): void => {
     loadCultureFiles();
@@ -35,10 +35,32 @@ import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
             if (dialogContent) {
                 dialogContent.appendChild(contentDiv);
                 editorObj = new RichTextEditorUI({
+                    height: 166,
                     placeholder: 'Write your message...',
                     toolbarSettings: {
-                        items: ['Bold', 'Italic', 'Underline', '|', 'Formats', 'BulletFormatList', 'NumberFormatList', '|', 'Link', 'Undo', 'Redo']
-                    }
+                        items: [
+                            'Bold',
+                            'Italic',
+                            'Underline',
+                            '|',
+                            'FontColor', 'BackgroundColor',  '|',
+                            'Formats',
+                            'BulletFormatList',
+                            'NumberFormatList',
+                            'Checklist',
+                            '|',
+                            'Link',
+                            'Image', 'Table', '|',
+                            'Undo',
+                            'Redo'
+                        ]
+                    },
+                    dialogSettings: {
+                        modalMode: ModalMode.Auto,
+                        target: 'body',
+                        zIndex: 10001
+                    },
+                    extensions: [basicExtension, backgroundColorExtension, fontColorExtension, checklistExtension, imageExtension, tableExtension]
                 });
                 editorObj.appendTo('#dialogEditorContent');
             }

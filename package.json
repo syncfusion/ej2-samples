@@ -1,6 +1,6 @@
 {
   "name": "@syncfusion/ej2-samples",
-  "version": "35.2.12",
+  "version": "36.1.28",
   "description": "Samples for Syncfusion Essential JS 2",
   "author": "Syncfusion Inc.",
   "license": "SEE LICENSE IN license",
@@ -16,6 +16,7 @@
     "@syncfusion/ej2-compression": "*",
     "@syncfusion/ej2-data": "*",
     "@syncfusion/ej2-diagrams": "*",
+    "@syncfusion/ej2-workflow-designer": "*",
     "@syncfusion/ej2-dropdowns": "*",
     "@syncfusion/ej2-excel-export": "*",
     "@syncfusion/ej2-file-utils": "*",
@@ -42,6 +43,7 @@
     "@syncfusion/ej2-form-builder": "*",
     "@syncfusion/ej2-richtexteditor-ui": "*",
     "@syncfusion/ej2-headless-editor": "*",
+    "@syncfusion/ej2-emoji-picker": "*",
     "codemirror": "5.65.15",
     "crossroads": "0.12.2",
     "fuse.js": "6.6.2",

@@ -94,6 +94,7 @@ let diagram: Diagram;
         createConnector('connector8', 'node7', 'node2', yesLabel, [], 'porterror', 'designPort')
     ];
 
+    let diagramCreated: boolean = false;
     // Initialization of the Diagram.
     diagram = new Diagram({
         width: '100%', height: '600px', nodes: nodes, connectors: connectors,
@@ -103,6 +104,15 @@ let diagram: Diagram;
             obj.style.fill = '#707070';
             obj.targetDecorator.style.fill = '#707070';
             obj.targetDecorator.style.strokeColor = '#707070';
+        },
+        created: () => {
+            diagramCreated = true;
+            diagram.fitToPage({ mode: 'Height' });
+        },
+        load: () => {
+            if (diagramCreated) {
+                setTimeout(() => diagram.fitToPage({ mode: 'Height' }), 100);
+            }
         }
     });
 
@@ -110,9 +120,6 @@ let diagram: Diagram;
     diagram.historyChange = (arg: IHistoryChangeArgs) => {
         updateHistoryLists();
     };
-
-    // Method called after rendering completes to fit diagram to page and setup event listeners
-    diagram.fitToPage({ mode: 'Height' });
 
     // Initialize NumericTextBox for setting stack limit
     const stackLimit = new NumericTextBox({

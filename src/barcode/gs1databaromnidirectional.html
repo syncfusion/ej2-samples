@@ -1,0 +1,130 @@
+<div class="col-lg-8 control-section" style="width: 64%">
+    <div class="content-wrapper" style="width: 100%; height: 450px;">
+        <div class="barcode-sample-preview omnidirectional-preview">
+            <div class="barcode-sample-preview-control">
+                <div id="barcode_gs1databaromnidirectional"></div>
+            </div>
+        </div>
+        <div id="invalid-message" class="errorMessage" role="alert" style="display: none;"></div>
+    </div>
+</div>
+
+<div class="col-lg-4 property-section" style="padding-right: 0px; padding-left: 18px;">
+    <div class="property-panel-header">Properties</div>
+    <div id="propertypanel" class="e-remove-selection">
+    <div class="property-section-content">
+        <div class="row sb-child-row" style="padding-top: 10px;">
+            <div class="col-xs-2 top barcode-panel-left">Value</div>
+            <div class="col-xs-10 barcode-panel-left">
+                <input id="barcodeValue_gs1databaromnidirectional" type="text" />
+            </div>
+        </div>
+
+        <div class="row sb-child-row" style="padding-top: 10px;">
+            <div class="col-xs-2 top barcode-panel-left">Width</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <input id="width_gs1databaromnidirectional" type="text" />
+            </div>
+            <div class="col-xs-2 top barcode-panel-left">Height</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <input id="height_gs1databaromnidirectional" type="text" />
+            </div>
+        </div>
+
+        <div class="row sb-child-row" style="padding-top: 10px;">
+            <div class="col-xs-3 top barcode-panel-left">Display Text</div>
+            <div class="col-xs-9 barcode-panel-left">
+                <input id="displayText_gs1databaromnidirectional" type="text" />
+            </div>
+        </div>
+
+        <div class="row sb-child-row" style="padding-top: 10px;">
+            <div class="col-xs-6 barcode-panel-left">
+                <div class="col-xs-12 barcode-panel-left">
+                    <input id="textVisibility_gs1databaromnidirectional" type="checkbox" />
+                    <div style="display: inline-block; vertical-align: middle; padding-left: 4px;">Text Visibility</div>
+                </div>
+            </div>
+            <div class="col-xs-6 barcode-panel-left">
+                <div class="col-xs-12 barcode-panel-left">
+                    <input id="svgMode_gs1databaromnidirectional" type="checkbox" />
+                    <div style="display: inline-block; vertical-align: middle; padding-left: 4px;">SVG Mode</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row sb-child-row">
+            <div style="padding-top: 10px;">
+                <div class="col-xs-3 barcode-panel-left" style="padding-top: 5px;">BG Color</div>
+                <div class="col-xs-3 barcode-panel-left">
+                    <input id="bgColor_gs1databaromnidirectional" type="color" />
+                </div>
+                <div class="col-xs-3 barcode-panel-left" style="padding-top: 5px;">Fore Color</div>
+                <div class="col-xs-3 barcode-panel-left">
+                    <input id="foreColor_gs1databaromnidirectional" type="color" />
+                </div>
+            </div>
+        </div>
+
+        <div class="property-panel-header">Margin</div>
+        <div class="row sb-child-row" style="padding-top: 10px;">
+            <div class="col-xs-2 top barcode-panel-left">Left</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <input id="marginLeft_gs1databaromnidirectional" type="text" />
+            </div>
+            <div class="col-xs-2 top barcode-panel-left">Right</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <input id="marginRight_gs1databaromnidirectional" type="text" />
+            </div>
+        </div>
+
+        <div class="row sb-child-row" style="padding-top: 10px;">
+            <div class="col-xs-2 top barcode-panel-left">Top</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <input id="marginTop_gs1databaromnidirectional" type="text" />
+            </div>
+            <div class="col-xs-2 top barcode-panel-left">Bottom</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <input id="marginBottom_gs1databaromnidirectional" type="text" />
+            </div>
+        </div>
+
+        <div class="row sb-child-row" style="padding-top: 10px;">
+            <div class="col-xs-6 top barcode-panel-left">
+                <button id="downloadButton_gs1databaromnidirectional">Download PNG</button>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates how to generate a GS1 DataBar Omnidirectional barcode. It encodes a 14-digit GTIN in a compact symbol designed for omnidirectional scanning at retail point of sale.</p>
+</div>
+<div id="description">
+    <p>Customize the barcode with the following options:</p>
+    <ul>
+        <li>Type: The <code>type</code> is set to <code>GS1DataBarOmnidirectional</code>.</li>
+        <li>Content and size: Modify the GTIN in <code>value</code> and adjust <code>width</code> and <code>height</code>.</li>
+        <li>Colors: Set <code>backgroundColor</code> and <code>foreColor</code> to customize the symbol.</li>
+        <li>Text display: Edit <code>displayText.text</code> and toggle <code>displayText.visibility</code>.</li>
+        <li>Spacing: Adjust the left, right, top, and bottom values in <code>margin</code>.</li>
+        <li>Export: Use Download PNG to save the generated barcode as an image.</li>
+    </ul>
+</div>
+<style>
+    .barcode-sample-preview.omnidirectional-preview{
+        justify-content: center;
+        border: 2px solid lightgray;
+    }
+
+    .omnidirectional-preview .barcode-sample-preview-control {
+        width: max-content;
+        flex: 0 0 auto;
+        margin: 0 auto;
+    }
+
+    .omnidirectional-preview .barcode-sample-preview-control .e-control {
+        max-width: none;
+    }
+</style>

@@ -1,10 +1,10 @@
-import { loadCultureFiles } from '../common/culture-loader';
 import { Grid, Selection, Freeze, Sort, Resize, Filter, Edit, Toolbar } from '@syncfusion/ej2-grids';
 import { Query, DataManager } from '@syncfusion/ej2-data';
 import { orderData } from './data-source';
 import { NumericTextBox } from '@syncfusion/ej2-inputs';
 import { Button } from '@syncfusion/ej2-buttons';
 import { Browser } from '@syncfusion/ej2-base';
+import { loadCultureFiles } from '../common/culture-loader';
 
 Grid.Inject(Selection, Freeze, Sort, Resize, Filter, Edit, Toolbar);
 

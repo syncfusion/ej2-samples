@@ -67,9 +67,10 @@ function setNodeTemplate(node: NodeModel): void {
 
 // tslint:disable-next-line:max-func-body-length
 (window as any).default = (): void => {
+    let diagramCreated: boolean = false;
     //Initializtion of the diagram.
     let diagram: Diagram = new Diagram({
-        width: '100%', height: '580px',
+        width: '100%', height: '550px',
         layout: {
             type: 'SymmetricalLayout',
             springLength: 80,
@@ -93,7 +94,13 @@ function setNodeTemplate(node: NodeModel): void {
         setNodeTemplate: setNodeTemplate,
         tool: DiagramTools.ZoomPan,
         created: function(){
+            diagramCreated = true;
             diagram.fitToPage();
+        },
+        load: () => {
+            if (diagramCreated) {
+                setTimeout(() => diagram.fitToPage(), 100);
+            }
         }
     });
     diagram.appendTo('#diagram');

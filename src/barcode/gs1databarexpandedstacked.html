@@ -1,0 +1,95 @@
+<div class="col-lg-8 control-section" style="width: 64%">
+    <div class="content-wrapper" style="width: 100%; height: 500px;">
+        <div class="gs1databarexpandedstacked-preview">
+            <div class="centercontrol" id="barcode_gs1databarexpandedstacked"></div>
+        </div>
+        <div id="invalid-message" class="errorMessage" role="alert" style="display: none;"></div>
+    </div>
+</div>
+<div class="col-lg-4 property-section" style="padding-right: 0; min-width: 36%;">
+    <div class="property-panel-header">Properties</div>
+    <div id="propertypanel" class="e-remove-selection">
+        <div class="property-section-content">
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Value</div>
+                <div class="col-xs-10 barcode-panel-left"><input id="barcodeValue_gs1databarexpandedstacked" type="text" /></div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Width</div>
+                <div class="col-xs-4 barcode-panel-left"><input id="width_gs1databarexpandedstacked" type="text" /></div>
+                <div class="col-xs-2 top barcode-panel-left">Height</div>
+                <div class="col-xs-4 barcode-panel-left"><input id="height_gs1databarexpandedstacked" type="text" /></div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-3 top barcode-panel-left">Display Text</div>
+                <div class="col-xs-9 barcode-panel-left"><input id="displayText_gs1databarexpandedstacked" type="text" /></div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 barcode-panel-left">
+                    <input type="checkbox" id="textVisibility_gs1databarexpandedstacked" checked="checked" />
+                    <label for="textVisibility_gs1databarexpandedstacked">Text Visibility</label>
+                </div>
+                <div class="col-xs-6 barcode-panel-left">
+                    <input type="checkbox" id="svgMode_gs1databarexpandedstacked" checked="checked" />
+                    <label for="svgMode_gs1databarexpandedstacked">SVG Mode</label>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-3 barcode-panel-left">Background</div>
+                <div class="col-xs-3 barcode-panel-left"><input id="bgColor_gs1databarexpandedstacked" type="color" /></div>
+                <div class="col-xs-3 barcode-panel-left">Foreground</div>
+                <div class="col-xs-3 barcode-panel-left"><input id="foreColor_gs1databarexpandedstacked" type="color" /></div>
+            </div>
+            <div class="property-panel-header">Margin</div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Left</div>
+                <div class="col-xs-4 barcode-panel-left"><input id="marginLeft_gs1databarexpandedstacked" type="text" /></div>
+                <div class="col-xs-2 top barcode-panel-left">Right</div>
+                <div class="col-xs-4 barcode-panel-left"><input id="marginRight_gs1databarexpandedstacked" type="text" /></div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Top</div>
+                <div class="col-xs-4 barcode-panel-left"><input id="marginTop_gs1databarexpandedstacked" type="text" /></div>
+                <div class="col-xs-2 top barcode-panel-left">Bottom</div>
+                <div class="col-xs-4 barcode-panel-left"><input id="marginBottom_gs1databarexpandedstacked" type="text" /></div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-5 top barcode-panel-left">Segments per Row</div>
+                <div class="col-xs-7 barcode-panel-left"><input id="segmentsPerRow_gs1databarexpandedstacked" type="text" /></div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 top barcode-panel-left"><button id="downloadButton_gs1databarexpandedstacked">Download PNG</button></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="action-description">
+    <p>This sample demonstrates a GS1 DataBar Expanded Stacked barcode with configurable segment layout.</p>
+</div>
+<div id="description">
+    <p>Customize the GS1 data, barcode dimensions, colors, display text, margins, and segments per row. Use Download PNG to export the barcode.</p>
+</div>
+<style>
+    .gs1databarexpandedstacked-preview {
+        margin: 14px 17px;
+        min-width: 280px;
+        min-height: 280px;
+        display: grid;
+        place-items: center;
+        border: 2px solid lightgray;
+        padding: 24px;
+        box-sizing: border-box;
+    }
+
+    .gs1databarexpandedstacked-preview .centercontrol {
+        margin: auto;
+    }
+
+    #propertypanel .sb-child-row {
+        margin-top: 8px;
+    }
+
+    #propertypanel .top {
+        margin-top: 10px;
+    }
+</style>

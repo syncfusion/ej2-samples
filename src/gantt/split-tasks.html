@@ -1,5 +1,9 @@
 <div class="control-section">
     <div class="content-wrapper">
+        <div style="display: flex; margin-bottom: 10px;">
+            <label for="segmentTooltip" style="font-size: 15px; margin-right: 5px;">Show Segment Tooltip</label>
+            <input id="segmentTooltip" type="checkbox">
+        </div>
         <div id="SplitTasks">
         </div>
     </div>
@@ -16,6 +20,7 @@
     <p>The split tasks can be called the segments of a task. A task can be split into any number of segments with a minimum of one time unit cell. Segments
         can be defined in the <a target="_blank" href="https://ej2.syncfusion.com/documentation/api/gantt/taskfields#segments">taskFields.segments</a> property. Segments can be created or merged by two ways: Using Edit Dialog and Context Menu.
     </p>
+    <p>To improve segment tracking and visualization, tooltips can be displayed for individual task segments when hovering over a segment. Additionally, hovering over the split lines between segments displays the overall task information, including the task's start and end dates and progress. This behavior can be enabled using the <a target="_blank" href="https://ej2.syncfusion.com/documentation/api/gantt/tooltipSettings/#showsegmenttooltip"><code>tooltipSettings.showSegmentTooltip</code></a> property.</p>
     <p>A task must have a duration of minimum two time unit cells in order to be split. Similarly, milestone tasks or parent tasks cannot be split into segments.</p>
     <p style="font-weight: 500">Injecting Module:</p>
     <p>

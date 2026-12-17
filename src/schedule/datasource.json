@@ -5541,15 +5541,15 @@
             "CategoryColor": "#8e24aa"
         }
     ],
-    "employeeShiftData":[
-{
+    "employeeShiftData": [
+        {
             "Id": 1,
             "RoleId": 1,
             "DesignationId": 1,
             "EmployeeId": 1,
             "Subject": "John",
-            "StartTime": "2025-03-02T01:30:00.000Z",
-            "EndTime": "2025-03-02T09:30:00.000Z",
+            "StartTime": "2025-03-02T07:00:00.000",
+            "EndTime": "2025-03-02T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -5559,8 +5559,8 @@
             "DesignationId": 1,
             "EmployeeId": 2,
             "Subject": "Nashil",
-            "StartTime": "2025-03-02T09:30:00.000Z",
-            "EndTime": "2025-03-02T17:30:00.000Z",
+            "StartTime": "2025-03-02T15:00:00.000",
+            "EndTime": "2025-03-02T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -5570,8 +5570,8 @@
             "DesignationId": 1,
             "EmployeeId": 1,
             "Subject": "John",
-            "StartTime": "2025-03-03T01:30:00.000Z",
-            "EndTime": "2025-03-03T09:30:00.000Z",
+            "StartTime": "2025-03-03T07:00:00.000",
+            "EndTime": "2025-03-03T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -5581,8 +5581,8 @@
             "DesignationId": 1,
             "EmployeeId": 2,
             "Subject": "Nashil",
-            "StartTime": "2025-03-03T09:30:00.000Z",
-            "EndTime": "2025-03-03T17:30:00.000Z",
+            "StartTime": "2025-03-03T15:00:00.000",
+            "EndTime": "2025-03-03T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -5592,8 +5592,8 @@
             "DesignationId": 1,
             "EmployeeId": 1,
             "Subject": "John",
-            "StartTime": "2025-03-04T01:30:00.000Z",
-            "EndTime": "2025-03-04T09:30:00.000Z",
+            "StartTime": "2025-03-04T07:00:00.000",
+            "EndTime": "2025-03-04T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -5603,8 +5603,8 @@
             "DesignationId": 1,
             "EmployeeId": 2,
             "Subject": "Nashil",
-            "StartTime": "2025-03-04T09:30:00.000Z",
-            "EndTime": "2025-03-04T17:30:00.000Z",
+            "StartTime": "2025-03-04T15:00:00.000",
+            "EndTime": "2025-03-04T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -5614,8 +5614,8 @@
             "DesignationId": 1,
             "EmployeeId": 1,
             "Subject": "John",
-            "StartTime": "2025-03-05T01:30:00.000Z",
-            "EndTime": "2025-03-05T09:30:00.000Z",
+            "StartTime": "2025-03-05T07:00:00.000",
+            "EndTime": "2025-03-05T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -5624,8 +5624,8 @@
             "DesignationId": 1,
             "EmployeeId": 2,
             "Subject": "Nashil",
-            "StartTime": "2025-03-05T09:30:00.000Z",
-            "EndTime": "2025-03-05T17:30:00.000Z",
+            "StartTime": "2025-03-05T15:00:00.000",
+            "EndTime": "2025-03-05T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -5634,8 +5634,8 @@
             "DesignationId": 1,
             "EmployeeId": 1,
             "Subject": "John",
-            "StartTime": "2025-03-06T01:30:00.000Z",
-            "EndTime": "2025-03-06T09:30:00.000Z",
+            "StartTime": "2025-03-06T07:00:00.000",
+            "EndTime": "2025-03-06T15:00:00.000",
             "Description": "Available (Morning Shift - Swap-Request)"
         },
         {
@@ -5644,8 +5644,8 @@
             "DesignationId": 1,
             "EmployeeId": 2,
             "Subject": "Nashil",
-            "StartTime": "2025-03-06T09:30:00.000Z",
-            "EndTime": "2025-03-06T17:30:00.000Z",
+            "StartTime": "2025-03-06T15:00:00.000",
+            "EndTime": "2025-03-06T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -5654,8 +5654,8 @@
             "DesignationId": 1,
             "EmployeeId": 1,
             "Subject": "John",
-            "StartTime": "2025-03-07T01:30:00.000Z",
-            "EndTime": "2025-03-07T09:30:00.000Z",
+            "StartTime": "2025-03-07T07:00:00.000",
+            "EndTime": "2025-03-07T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -5664,8 +5664,8 @@
             "DesignationId": 1,
             "EmployeeId": 2,
             "Subject": "Nashil",
-            "StartTime": "2025-03-07T09:30:00.000Z",
-            "EndTime": "2025-03-07T17:30:00.000Z",
+            "StartTime": "2025-03-07T15:00:00.000",
+            "EndTime": "2025-03-07T23:00:00.000",
             "Description": "Available (Evening Shift - Swap-Request)"
         },
         {
@@ -5674,8 +5674,8 @@
             "DesignationId": 1,
             "EmployeeId": 1,
             "Subject": "John",
-            "StartTime": "2025-03-08T01:30:00.000Z",
-            "EndTime": "2025-03-08T09:30:00.000Z",
+            "StartTime": "2025-03-08T07:00:00.000",
+            "EndTime": "2025-03-08T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -5684,8 +5684,8 @@
             "DesignationId": 1,
             "EmployeeId": 2,
             "Subject": "Nashil",
-            "StartTime": "2025-03-08T09:30:00.000Z",
-            "EndTime": "2025-03-08T17:30:00.000Z",
+            "StartTime": "2025-03-08T15:00:00.000",
+            "EndTime": "2025-03-08T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -5694,8 +5694,8 @@
             "DesignationId": 2,
             "EmployeeId": 3,
             "Subject": "Jennifer",
-            "StartTime": "2025-03-02T01:30:00.000Z",
-            "EndTime": "2025-03-02T09:30:00.000Z",
+            "StartTime": "2025-03-02T07:00:00.000",
+            "EndTime": "2025-03-02T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -5705,8 +5705,8 @@
             "DesignationId": 2,
             "EmployeeId": 4,
             "Subject": "William",
-            "StartTime": "2025-03-02T09:30:00.000Z",
-            "EndTime": "2025-03-02T17:30:00.000Z",
+            "StartTime": "2025-03-02T15:00:00.000",
+            "EndTime": "2025-03-02T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -5716,8 +5716,8 @@
             "DesignationId": 2,
             "EmployeeId": 3,
             "Subject": "Jennifer",
-            "StartTime": "2025-03-03T01:30:00.000Z",
-            "EndTime": "2025-03-03T09:30:00.000Z",
+            "StartTime": "2025-03-03T07:00:00.000",
+            "EndTime": "2025-03-03T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -5727,8 +5727,8 @@
             "DesignationId": 2,
             "EmployeeId": 4,
             "Subject": "William",
-            "StartTime": "2025-03-03T09:30:00.000Z",
-            "EndTime": "2025-03-03T17:30:00.000Z",
+            "StartTime": "2025-03-03T15:00:00.000",
+            "EndTime": "2025-03-03T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -5738,8 +5738,8 @@
             "DesignationId": 2,
             "EmployeeId": 3,
             "Subject": "Jennifer",
-            "StartTime": "2025-03-04T01:30:00.000Z",
-            "EndTime": "2025-03-04T09:30:00.000Z",
+            "StartTime": "2025-03-04T07:00:00.000",
+            "EndTime": "2025-03-04T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -5749,8 +5749,8 @@
             "DesignationId": 2,
             "EmployeeId": 4,
             "Subject": "William",
-            "StartTime": "2025-03-04T09:30:00.000Z",
-            "EndTime": "2025-03-04T17:30:00.000Z",
+            "StartTime": "2025-03-04T15:00:00.000",
+            "EndTime": "2025-03-04T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -5760,8 +5760,8 @@
             "DesignationId": 2,
             "EmployeeId": 3,
             "Subject": "Jennifer",
-            "StartTime": "2025-03-05T01:30:00.000Z",
-            "EndTime": "2025-03-05T09:30:00.000Z",
+            "StartTime": "2025-03-05T07:00:00.000",
+            "EndTime": "2025-03-05T15:00:00.000",
             "Description": "Available (Morning Shift - Swap-Request)"
         },
         {
@@ -5770,8 +5770,8 @@
             "DesignationId": 2,
             "EmployeeId": 4,
             "Subject": "William",
-            "StartTime": "2025-03-05T09:30:00.000Z",
-            "EndTime": "2025-03-05T17:30:00.000Z",
+            "StartTime": "2025-03-05T15:00:00.000",
+            "EndTime": "2025-03-05T23:00:00.000",
             "Description": "Available (Evening Shift - Swap-Request)"
         },
         {
@@ -5780,8 +5780,8 @@
             "DesignationId": 2,
             "EmployeeId": 3,
             "Subject": "Jennifer",
-            "StartTime": "2025-03-06T01:30:00.000Z",
-            "EndTime": "2025-03-06T09:30:00.000Z",
+            "StartTime": "2025-03-06T07:00:00.000",
+            "EndTime": "2025-03-06T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -5790,8 +5790,8 @@
             "DesignationId": 2,
             "EmployeeId": 4,
             "Subject": "William",
-            "StartTime": "2025-03-06T09:30:00.000Z",
-            "EndTime": "2025-03-06T17:30:00.000Z",
+            "StartTime": "2025-03-06T15:00:00.000",
+            "EndTime": "2025-03-06T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -5800,8 +5800,8 @@
             "DesignationId": 2,
             "EmployeeId": 3,
             "Subject": "Jennifer",
-            "StartTime": "2025-03-07T01:30:00.000Z",
-            "EndTime": "2025-03-07T09:30:00.000Z",
+            "StartTime": "2025-03-07T07:00:00.000",
+            "EndTime": "2025-03-07T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -5810,8 +5810,8 @@
             "DesignationId": 2,
             "EmployeeId": 4,
             "Subject": "William",
-            "StartTime": "2025-03-07T09:30:00.000Z",
-            "EndTime": "2025-03-07T17:30:00.000Z",
+            "StartTime": "2025-03-07T15:00:00.000",
+            "EndTime": "2025-03-07T23:00:00.000",
             "Description": "Available (Evening Shift - Swap-Request)"
         },
         {
@@ -5820,8 +5820,8 @@
             "DesignationId": 2,
             "EmployeeId": 3,
             "Subject": "Jennifer",
-            "StartTime": "2025-03-08T01:30:00.000Z",
-            "EndTime": "2025-03-08T09:30:00.000Z",
+            "StartTime": "2025-03-08T07:00:00.000",
+            "EndTime": "2025-03-08T15:00:00.000",
             "Description": "Available (Morning Shift - Swap-Request)"
         },
         {
@@ -5830,8 +5830,8 @@
             "DesignationId": 2,
             "EmployeeId": 4,
             "Subject": "William",
-            "StartTime": "2025-03-08T09:30:00.000Z",
-            "EndTime": "2025-03-08T17:30:00.000Z",
+            "StartTime": "2025-03-08T15:00:00.000",
+            "EndTime": "2025-03-08T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -5840,8 +5840,8 @@
             "DesignationId": 3,
             "EmployeeId": 5,
             "Subject": "David",
-            "StartTime": "2025-03-02T01:30:00.000Z",
-            "EndTime": "2025-03-02T09:30:00.000Z",
+            "StartTime": "2025-03-02T07:00:00.000",
+            "EndTime": "2025-03-02T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -5851,8 +5851,8 @@
             "DesignationId": 3,
             "EmployeeId": 6,
             "Subject": "Michael",
-            "StartTime": "2025-03-02T09:30:00.000Z",
-            "EndTime": "2025-03-02T17:30:00.000Z",
+            "StartTime": "2025-03-02T15:00:00.000",
+            "EndTime": "2025-03-02T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -5862,8 +5862,8 @@
             "DesignationId": 3,
             "EmployeeId": 5,
             "Subject": "David",
-            "StartTime": "2025-03-03T01:30:00.000Z",
-            "EndTime": "2025-03-03T09:30:00.000Z",
+            "StartTime": "2025-03-03T07:00:00.000",
+            "EndTime": "2025-03-03T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -5873,8 +5873,8 @@
             "DesignationId": 3,
             "EmployeeId": 6,
             "Subject": "Michael",
-            "StartTime": "2025-03-03T09:30:00.000Z",
-            "EndTime": "2025-03-03T17:30:00.000Z",
+            "StartTime": "2025-03-03T15:00:00.000",
+            "EndTime": "2025-03-03T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -5884,8 +5884,8 @@
             "DesignationId": 3,
             "EmployeeId": 5,
             "Subject": "David",
-            "StartTime": "2025-03-04T01:30:00.000Z",
-            "EndTime": "2025-03-04T09:30:00.000Z",
+            "StartTime": "2025-03-04T07:00:00.000",
+            "EndTime": "2025-03-04T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -5895,8 +5895,8 @@
             "DesignationId": 3,
             "EmployeeId": 6,
             "Subject": "Michael",
-            "StartTime": "2025-03-04T09:30:00.000Z",
-            "EndTime": "2025-03-04T17:30:00.000Z",
+            "StartTime": "2025-03-04T15:00:00.000",
+            "EndTime": "2025-03-04T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -5906,8 +5906,8 @@
             "DesignationId": 3,
             "EmployeeId": 5,
             "Subject": "David",
-            "StartTime": "2025-03-05T01:30:00.000Z",
-            "EndTime": "2025-03-05T09:30:00.000Z",
+            "StartTime": "2025-03-05T07:00:00.000",
+            "EndTime": "2025-03-05T15:00:00.000",
             "Description": "Leave (Morning Shift)"
         },
         {
@@ -5916,8 +5916,8 @@
             "DesignationId": 3,
             "EmployeeId": 6,
             "Subject": "Michael",
-            "StartTime": "2025-03-05T09:30:00.000Z",
-            "EndTime": "2025-03-05T17:30:00.000Z",
+            "StartTime": "2025-03-05T15:00:00.000",
+            "EndTime": "2025-03-05T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -5926,8 +5926,8 @@
             "DesignationId": 3,
             "EmployeeId": 5,
             "Subject": "David",
-            "StartTime": "2025-03-06T01:30:00.000Z",
-            "EndTime": "2025-03-06T09:30:00.000Z",
+            "StartTime": "2025-03-06T07:00:00.000",
+            "EndTime": "2025-03-06T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -5936,8 +5936,8 @@
             "DesignationId": 3,
             "EmployeeId": 6,
             "Subject": "Michael",
-            "StartTime": "2025-03-06T09:30:00.000Z",
-            "EndTime": "2025-03-06T17:30:00.000Z",
+            "StartTime": "2025-03-06T15:00:00.000",
+            "EndTime": "2025-03-06T23:00:00.000",
             "Description": "Available (Evening Shift - Swap-Request)"
         },
         {
@@ -5946,8 +5946,8 @@
             "DesignationId": 3,
             "EmployeeId": 5,
             "Subject": "David",
-            "StartTime": "2025-03-07T01:30:00.000Z",
-            "EndTime": "2025-03-07T09:30:00.000Z",
+            "StartTime": "2025-03-07T07:00:00.000",
+            "EndTime": "2025-03-07T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -5956,8 +5956,8 @@
             "DesignationId": 3,
             "EmployeeId": 6,
             "Subject": "Michael",
-            "StartTime": "2025-03-07T09:30:00.000Z",
-            "EndTime": "2025-03-07T17:30:00.000Z",
+            "StartTime": "2025-03-07T15:00:00.000",
+            "EndTime": "2025-03-07T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -5966,8 +5966,8 @@
             "DesignationId": 3,
             "EmployeeId": 5,
             "Subject": "David",
-            "StartTime": "2025-03-08T01:30:00.000Z",
-            "EndTime": "2025-03-08T09:30:00.000Z",
+            "StartTime": "2025-03-08T07:00:00.000",
+            "EndTime": "2025-03-08T15:00:00.000",
             "Description": "Available (Morning Shift - Swap-Request)"
         },
         {
@@ -5976,8 +5976,8 @@
             "DesignationId": 3,
             "EmployeeId": 6,
             "Subject": "Michael",
-            "StartTime": "2025-03-08T09:30:00.000Z",
-            "EndTime": "2025-03-08T17:30:00.000Z",
+            "StartTime": "2025-03-08T15:00:00.000",
+            "EndTime": "2025-03-08T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -5986,8 +5986,8 @@
             "DesignationId": 4,
             "EmployeeId": 7,
             "Subject": "Thomas",
-            "StartTime": "2025-03-02T01:30:00.000Z",
-            "EndTime": "2025-03-02T09:30:00.000Z",
+            "StartTime": "2025-03-02T07:00:00.000",
+            "EndTime": "2025-03-02T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -5997,8 +5997,8 @@
             "DesignationId": 4,
             "EmployeeId": 8,
             "Subject": "Daniel",
-            "StartTime": "2025-03-02T09:30:00.000Z",
-            "EndTime": "2025-03-02T17:30:00.000Z",
+            "StartTime": "2025-03-02T15:00:00.000",
+            "EndTime": "2025-03-02T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -6008,8 +6008,8 @@
             "DesignationId": 4,
             "EmployeeId": 7,
             "Subject": "Thomas",
-            "StartTime": "2025-03-03T01:30:00.000Z",
-            "EndTime": "2025-03-03T09:30:00.000Z",
+            "StartTime": "2025-03-03T07:00:00.000",
+            "EndTime": "2025-03-03T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -6019,8 +6019,8 @@
             "DesignationId": 4,
             "EmployeeId": 8,
             "Subject": "Daniel",
-            "StartTime": "2025-03-03T09:30:00.000Z",
-            "EndTime": "2025-03-03T17:30:00.000Z",
+            "StartTime": "2025-03-03T15:00:00.000",
+            "EndTime": "2025-03-03T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -6030,8 +6030,8 @@
             "DesignationId": 4,
             "EmployeeId": 7,
             "Subject": "Thomas",
-            "StartTime": "2025-03-04T01:30:00.000Z",
-            "EndTime": "2025-03-04T09:30:00.000Z",
+            "StartTime": "2025-03-04T07:00:00.000",
+            "EndTime": "2025-03-04T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -6041,8 +6041,8 @@
             "DesignationId": 4,
             "EmployeeId": 8,
             "Subject": "Daniel",
-            "StartTime": "2025-03-04T09:30:00.000Z",
-            "EndTime": "2025-03-04T17:30:00.000Z",
+            "StartTime": "2025-03-04T15:00:00.000",
+            "EndTime": "2025-03-04T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -6052,8 +6052,8 @@
             "DesignationId": 4,
             "EmployeeId": 7,
             "Subject": "Thomas",
-            "StartTime": "2025-03-05T01:30:00.000Z",
-            "EndTime": "2025-03-05T09:30:00.000Z",
+            "StartTime": "2025-03-05T07:00:00.000",
+            "EndTime": "2025-03-05T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -6062,8 +6062,8 @@
             "DesignationId": 4,
             "EmployeeId": 8,
             "Subject": "Daniel",
-            "StartTime": "2025-03-05T09:30:00.000Z",
-            "EndTime": "2025-03-05T17:30:00.000Z",
+            "StartTime": "2025-03-05T15:00:00.000",
+            "EndTime": "2025-03-05T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -6072,8 +6072,8 @@
             "DesignationId": 4,
             "EmployeeId": 7,
             "Subject": "Thomas",
-            "StartTime": "2025-03-06T01:30:00.000Z",
-            "EndTime": "2025-03-06T09:30:00.000Z",
+            "StartTime": "2025-03-06T07:00:00.000",
+            "EndTime": "2025-03-06T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -6082,8 +6082,8 @@
             "DesignationId": 4,
             "EmployeeId": 8,
             "Subject": "Daniel",
-            "StartTime": "2025-03-06T09:30:00.000Z",
-            "EndTime": "2025-03-06T17:30:00.000Z",
+            "StartTime": "2025-03-06T15:00:00.000",
+            "EndTime": "2025-03-06T23:00:00.000",
             "Description": "Leave (Evening Shift)"
         },
         {
@@ -6092,8 +6092,8 @@
             "DesignationId": 4,
             "EmployeeId": 7,
             "Subject": "Thomas",
-            "StartTime": "2025-03-07T01:30:00.000Z",
-            "EndTime": "2025-03-07T09:30:00.000Z",
+            "StartTime": "2025-03-07T07:00:00.000",
+            "EndTime": "2025-03-07T15:00:00.000",
             "Description": "Available (Morning Shift - Swap-Request)"
         },
         {
@@ -6102,8 +6102,8 @@
             "DesignationId": 4,
             "EmployeeId": 8,
             "Subject": "Daniel",
-            "StartTime": "2025-03-07T09:30:00.000Z",
-            "EndTime": "2025-03-07T17:30:00.000Z",
+            "StartTime": "2025-03-07T15:00:00.000",
+            "EndTime": "2025-03-07T23:00:00.000",
             "Description": "Available (Evening Shift - Swap-Request)"
         },
         {
@@ -6112,8 +6112,8 @@
             "DesignationId": 4,
             "EmployeeId": 7,
             "Subject": "Thomas",
-            "StartTime": "2025-03-08T01:30:00.000Z",
-            "EndTime": "2025-03-08T09:30:00.000Z",
+            "StartTime": "2025-03-08T07:00:00.000",
+            "EndTime": "2025-03-08T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -6122,8 +6122,8 @@
             "DesignationId": 4,
             "EmployeeId": 8,
             "Subject": "Daniel",
-            "StartTime": "2025-03-08T09:30:00.000Z",
-            "EndTime": "2025-03-08T17:30:00.000Z",
+            "StartTime": "2025-03-08T15:00:00.000",
+            "EndTime": "2025-03-08T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -6132,8 +6132,8 @@
             "DesignationId": 5,
             "EmployeeId": 9,
             "Subject": "Emma",
-            "StartTime": "2025-03-02T01:30:00.000Z",
-            "EndTime": "2025-03-02T09:30:00.000Z",
+            "StartTime": "2025-03-02T07:00:00.000",
+            "EndTime": "2025-03-02T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -6143,8 +6143,8 @@
             "DesignationId": 5,
             "EmployeeId": 10,
             "Subject": "Lily",
-            "StartTime": "2025-03-02T09:30:00.000Z",
-            "EndTime": "2025-03-02T17:30:00.000Z",
+            "StartTime": "2025-03-02T15:00:00.000",
+            "EndTime": "2025-03-02T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -6154,8 +6154,8 @@
             "DesignationId": 5,
             "EmployeeId": 9,
             "Subject": "Emma",
-            "StartTime": "2025-03-03T01:30:00.000Z",
-            "EndTime": "2025-03-03T09:30:00.000Z",
+            "StartTime": "2025-03-03T07:00:00.000",
+            "EndTime": "2025-03-03T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -6165,8 +6165,8 @@
             "DesignationId": 5,
             "EmployeeId": 10,
             "Subject": "Lily",
-            "StartTime": "2025-03-03T09:30:00.000Z",
-            "EndTime": "2025-03-03T17:30:00.000Z",
+            "StartTime": "2025-03-03T15:00:00.000",
+            "EndTime": "2025-03-03T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -6176,8 +6176,8 @@
             "DesignationId": 5,
             "EmployeeId": 9,
             "Subject": "Emma",
-            "StartTime": "2025-03-04T01:30:00.000Z",
-            "EndTime": "2025-03-04T09:30:00.000Z",
+            "StartTime": "2025-03-04T07:00:00.000",
+            "EndTime": "2025-03-04T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -6187,8 +6187,8 @@
             "DesignationId": 5,
             "EmployeeId": 10,
             "Subject": "Lily",
-            "StartTime": "2025-03-04T09:30:00.000Z",
-            "EndTime": "2025-03-04T17:30:00.000Z",
+            "StartTime": "2025-03-04T15:00:00.000",
+            "EndTime": "2025-03-04T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -6198,8 +6198,8 @@
             "DesignationId": 5,
             "EmployeeId": 9,
             "Subject": "Emma",
-            "StartTime": "2025-03-05T01:30:00.000Z",
-            "EndTime": "2025-03-05T09:30:00.000Z",
+            "StartTime": "2025-03-05T07:00:00.000",
+            "EndTime": "2025-03-05T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -6208,8 +6208,8 @@
             "DesignationId": 5,
             "EmployeeId": 10,
             "Subject": "Lily",
-            "StartTime": "2025-03-05T09:30:00.000Z",
-            "EndTime": "2025-03-05T17:30:00.000Z",
+            "StartTime": "2025-03-05T15:00:00.000",
+            "EndTime": "2025-03-05T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -6218,8 +6218,8 @@
             "DesignationId": 5,
             "EmployeeId": 9,
             "Subject": "Emma",
-            "StartTime": "2025-03-06T01:30:00.000Z",
-            "EndTime": "2025-03-06T09:30:00.000Z",
+            "StartTime": "2025-03-06T07:00:00.000",
+            "EndTime": "2025-03-06T15:00:00.000",
             "Description": "Available (Morning Shift - Swap-Request)"
         },
         {
@@ -6228,8 +6228,8 @@
             "DesignationId": 5,
             "EmployeeId": 10,
             "Subject": "Lily",
-            "StartTime": "2025-03-06T09:30:00.000Z",
-            "EndTime": "2025-03-06T17:30:00.000Z",
+            "StartTime": "2025-03-06T15:00:00.000",
+            "EndTime": "2025-03-06T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -6238,8 +6238,8 @@
             "DesignationId": 5,
             "EmployeeId": 9,
             "Subject": "Emma",
-            "StartTime": "2025-03-07T01:30:00.000Z",
-            "EndTime": "2025-03-07T09:30:00.000Z",
+            "StartTime": "2025-03-07T07:00:00.000",
+            "EndTime": "2025-03-07T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -6248,8 +6248,8 @@
             "DesignationId": 5,
             "EmployeeId": 10,
             "Subject": "Lily",
-            "StartTime": "2025-03-07T09:30:00.000Z",
-            "EndTime": "2025-03-07T17:30:00.000Z",
+            "StartTime": "2025-03-07T15:00:00.000",
+            "EndTime": "2025-03-07T23:00:00.000",
             "Description": "Available (Evening Shift - Swap-Request)"
         },
         {
@@ -6258,8 +6258,8 @@
             "DesignationId": 5,
             "EmployeeId": 9,
             "Subject": "Emma",
-            "StartTime": "2025-03-08T01:30:00.000Z",
-            "EndTime": "2025-03-08T09:30:00.000Z",
+            "StartTime": "2025-03-08T07:00:00.000",
+            "EndTime": "2025-03-08T15:00:00.000",
             "Description": "Leave (Morning Shift)"
         },
         {
@@ -6268,8 +6268,8 @@
             "DesignationId": 5,
             "EmployeeId": 10,
             "Subject": "Lily",
-            "StartTime": "2025-03-08T09:30:00.000Z",
-            "EndTime": "2025-03-08T17:30:00.000Z",
+            "StartTime": "2025-03-08T15:00:00.000",
+            "EndTime": "2025-03-08T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -6278,8 +6278,8 @@
             "DesignationId": 6,
             "EmployeeId": 11,
             "Subject": "Ava",
-            "StartTime": "2025-03-02T01:30:00.000Z",
-            "EndTime": "2025-03-02T09:30:00.000Z",
+            "StartTime": "2025-03-02T07:00:00.000",
+            "EndTime": "2025-03-02T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -6289,8 +6289,8 @@
             "DesignationId": 6,
             "EmployeeId": 12,
             "Subject": "Grace",
-            "StartTime": "2025-03-02T09:30:00.000Z",
-            "EndTime": "2025-03-02T17:30:00.000Z",
+            "StartTime": "2025-03-02T15:00:00.000",
+            "EndTime": "2025-03-02T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -6300,8 +6300,8 @@
             "DesignationId": 6,
             "EmployeeId": 11,
             "Subject": "Ava",
-            "StartTime": "2025-03-03T01:30:00.000Z",
-            "EndTime": "2025-03-03T09:30:00.000Z",
+            "StartTime": "2025-03-03T07:00:00.000",
+            "EndTime": "2025-03-03T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -6311,8 +6311,8 @@
             "DesignationId": 6,
             "EmployeeId": 12,
             "Subject": "Grace",
-            "StartTime": "2025-03-03T09:30:00.000Z",
-            "EndTime": "2025-03-03T17:30:00.000Z",
+            "StartTime": "2025-03-03T15:00:00.000",
+            "EndTime": "2025-03-03T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -6322,8 +6322,8 @@
             "DesignationId": 6,
             "EmployeeId": 11,
             "Subject": "Ava",
-            "StartTime": "2025-03-04T01:30:00.000Z",
-            "EndTime": "2025-03-04T09:30:00.000Z",
+            "StartTime": "2025-03-04T07:00:00.000",
+            "EndTime": "2025-03-04T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -6333,8 +6333,8 @@
             "DesignationId": 6,
             "EmployeeId": 12,
             "Subject": "Grace",
-            "StartTime": "2025-03-04T09:30:00.000Z",
-            "EndTime": "2025-03-04T17:30:00.000Z",
+            "StartTime": "2025-03-04T15:00:00.000",
+            "EndTime": "2025-03-04T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -6344,8 +6344,8 @@
             "DesignationId": 6,
             "EmployeeId": 11,
             "Subject": "Ava",
-            "StartTime": "2025-03-05T01:30:00.000Z",
-            "EndTime": "2025-03-05T09:30:00.000Z",
+            "StartTime": "2025-03-05T07:00:00.000",
+            "EndTime": "2025-03-05T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -6354,8 +6354,8 @@
             "DesignationId": 6,
             "EmployeeId": 12,
             "Subject": "Grace",
-            "StartTime": "2025-03-05T09:30:00.000Z",
-            "EndTime": "2025-03-05T17:30:00.000Z",
+            "StartTime": "2025-03-05T15:00:00.000",
+            "EndTime": "2025-03-05T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -6364,8 +6364,8 @@
             "DesignationId": 6,
             "EmployeeId": 11,
             "Subject": "Ava",
-            "StartTime": "2025-03-06T01:30:00.000Z",
-            "EndTime": "2025-03-06T09:30:00.000Z",
+            "StartTime": "2025-03-06T07:00:00.000",
+            "EndTime": "2025-03-06T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -6374,8 +6374,8 @@
             "DesignationId": 6,
             "EmployeeId": 12,
             "Subject": "Grace",
-            "StartTime": "2025-03-06T09:30:00.000Z",
-            "EndTime": "2025-03-06T17:30:00.000Z",
+            "StartTime": "2025-03-06T15:00:00.000",
+            "EndTime": "2025-03-06T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -6384,8 +6384,8 @@
             "DesignationId": 6,
             "EmployeeId": 11,
             "Subject": "Ava",
-            "StartTime": "2025-03-07T01:30:00.000Z",
-            "EndTime": "2025-03-07T09:30:00.000Z",
+            "StartTime": "2025-03-07T07:00:00.000",
+            "EndTime": "2025-03-07T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -6394,8 +6394,8 @@
             "DesignationId": 6,
             "EmployeeId": 12,
             "Subject": "Grace",
-            "StartTime": "2025-03-07T09:30:00.000Z",
-            "EndTime": "2025-03-07T17:30:00.000Z",
+            "StartTime": "2025-03-07T15:00:00.000",
+            "EndTime": "2025-03-07T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -6404,8 +6404,8 @@
             "DesignationId": 6,
             "EmployeeId": 11,
             "Subject": "Ava",
-            "StartTime": "2025-03-08T01:30:00.000Z",
-            "EndTime": "2025-03-08T09:30:00.000Z",
+            "StartTime": "2025-03-08T07:00:00.000",
+            "EndTime": "2025-03-08T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -6414,8 +6414,8 @@
             "DesignationId": 6,
             "EmployeeId": 12,
             "Subject": "Grace",
-            "StartTime": "2025-03-08T09:30:00.000Z",
-            "EndTime": "2025-03-08T17:30:00.000Z",
+            "StartTime": "2025-03-08T15:00:00.000",
+            "EndTime": "2025-03-08T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -6424,8 +6424,8 @@
             "DesignationId": 7,
             "EmployeeId": 13,
             "Subject": "James",
-            "StartTime": "2025-03-02T01:30:00.000Z",
-            "EndTime": "2025-03-02T09:30:00.000Z",
+            "StartTime": "2025-03-02T07:00:00.000",
+            "EndTime": "2025-03-02T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -6435,8 +6435,8 @@
             "DesignationId": 7,
             "EmployeeId": 14,
             "Subject": "Benjamin",
-            "StartTime": "2025-03-02T09:30:00.000Z",
-            "EndTime": "2025-03-02T17:30:00.000Z",
+            "StartTime": "2025-03-02T15:00:00.000",
+            "EndTime": "2025-03-02T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -6446,8 +6446,8 @@
             "DesignationId": 7,
             "EmployeeId": 13,
             "Subject": "James",
-            "StartTime": "2025-03-03T01:30:00.000Z",
-            "EndTime": "2025-03-03T09:30:00.000Z",
+            "StartTime": "2025-03-03T07:00:00.000",
+            "EndTime": "2025-03-03T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -6457,8 +6457,8 @@
             "DesignationId": 7,
             "EmployeeId": 14,
             "Subject": "Benjamin",
-            "StartTime": "2025-03-03T09:30:00.000Z",
-            "EndTime": "2025-03-03T17:30:00.000Z",
+            "StartTime": "2025-03-03T15:00:00.000",
+            "EndTime": "2025-03-03T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -6468,8 +6468,8 @@
             "DesignationId": 7,
             "EmployeeId": 13,
             "Subject": "James",
-            "StartTime": "2025-03-04T01:30:00.000Z",
-            "EndTime": "2025-03-04T09:30:00.000Z",
+            "StartTime": "2025-03-04T07:00:00.000",
+            "EndTime": "2025-03-04T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -6479,8 +6479,8 @@
             "DesignationId": 7,
             "EmployeeId": 14,
             "Subject": "Benjamin",
-            "StartTime": "2025-03-04T09:30:00.000Z",
-            "EndTime": "2025-03-04T17:30:00.000Z",
+            "StartTime": "2025-03-04T15:00:00.000",
+            "EndTime": "2025-03-04T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -6490,8 +6490,8 @@
             "DesignationId": 7,
             "EmployeeId": 13,
             "Subject": "James",
-            "StartTime": "2025-03-05T01:30:00.000Z",
-            "EndTime": "2025-03-05T09:30:00.000Z",
+            "StartTime": "2025-03-05T07:00:00.000",
+            "EndTime": "2025-03-05T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -6500,8 +6500,8 @@
             "DesignationId": 7,
             "EmployeeId": 14,
             "Subject": "Benjamin",
-            "StartTime": "2025-03-05T09:30:00.000Z",
-            "EndTime": "2025-03-05T17:30:00.000Z",
+            "StartTime": "2025-03-05T15:00:00.000",
+            "EndTime": "2025-03-05T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -6510,8 +6510,8 @@
             "DesignationId": 7,
             "EmployeeId": 13,
             "Subject": "James",
-            "StartTime": "2025-03-06T01:30:00.000Z",
-            "EndTime": "2025-03-06T09:30:00.000Z",
+            "StartTime": "2025-03-06T07:00:00.000",
+            "EndTime": "2025-03-06T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -6520,8 +6520,8 @@
             "DesignationId": 7,
             "EmployeeId": 14,
             "Subject": "Benjamin",
-            "StartTime": "2025-03-06T09:30:00.000Z",
-            "EndTime": "2025-03-06T17:30:00.000Z",
+            "StartTime": "2025-03-06T15:00:00.000",
+            "EndTime": "2025-03-06T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -6530,8 +6530,8 @@
             "DesignationId": 7,
             "EmployeeId": 13,
             "Subject": "James",
-            "StartTime": "2025-03-07T01:30:00.000Z",
-            "EndTime": "2025-03-07T09:30:00.000Z",
+            "StartTime": "2025-03-07T07:00:00.000",
+            "EndTime": "2025-03-07T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -6540,8 +6540,8 @@
             "DesignationId": 7,
             "EmployeeId": 14,
             "Subject": "Benjamin",
-            "StartTime": "2025-03-07T09:30:00.000Z",
-            "EndTime": "2025-03-07T17:30:00.000Z",
+            "StartTime": "2025-03-07T15:00:00.000",
+            "EndTime": "2025-03-07T23:00:00.000",
             "Description": "Leave (Evening Shift)"
         },
         {
@@ -6550,8 +6550,8 @@
             "DesignationId": 7,
             "EmployeeId": 13,
             "Subject": "James",
-            "StartTime": "2025-03-08T01:30:00.000Z",
-            "EndTime": "2025-03-08T09:30:00.000Z",
+            "StartTime": "2025-03-08T07:00:00.000",
+            "EndTime": "2025-03-08T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -6560,8 +6560,8 @@
             "DesignationId": 7,
             "EmployeeId": 14,
             "Subject": "Benjamin",
-            "StartTime": "2025-03-08T09:30:00.000Z",
-            "EndTime": "2025-03-08T17:30:00.000Z",
+            "StartTime": "2025-03-08T15:00:00.000",
+            "EndTime": "2025-03-08T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -6570,8 +6570,8 @@
             "DesignationId": 8,
             "EmployeeId": 15,
             "Subject": "Olivia",
-            "StartTime": "2025-03-02T01:30:00.000Z",
-            "EndTime": "2025-03-02T09:30:00.000Z",
+            "StartTime": "2025-03-02T07:00:00.000",
+            "EndTime": "2025-03-02T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -6581,8 +6581,8 @@
             "DesignationId": 8,
             "EmployeeId": 16,
             "Subject": "Chloe",
-            "StartTime": "2025-03-02T09:30:00.000Z",
-            "EndTime": "2025-03-02T17:30:00.000Z",
+            "StartTime": "2025-03-02T15:00:00.000",
+            "EndTime": "2025-03-02T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -6592,8 +6592,8 @@
             "DesignationId": 8,
             "EmployeeId": 15,
             "Subject": "Olivia",
-            "StartTime": "2025-03-03T01:30:00.000Z",
-            "EndTime": "2025-03-03T09:30:00.000Z",
+            "StartTime": "2025-03-03T07:00:00.000",
+            "EndTime": "2025-03-03T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -6603,8 +6603,8 @@
             "DesignationId": 8,
             "EmployeeId": 16,
             "Subject": "Chloe",
-            "StartTime": "2025-03-03T09:30:00.000Z",
-            "EndTime": "2025-03-03T17:30:00.000Z",
+            "StartTime": "2025-03-03T15:00:00.000",
+            "EndTime": "2025-03-03T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -6614,8 +6614,8 @@
             "DesignationId": 8,
             "EmployeeId": 15,
             "Subject": "Olivia",
-            "StartTime": "2025-03-04T01:30:00.000Z",
-            "EndTime": "2025-03-04T09:30:00.000Z",
+            "StartTime": "2025-03-04T07:00:00.000",
+            "EndTime": "2025-03-04T15:00:00.000",
             "Description": "Available (Morning Shift)",
             "IsReadonly": true
         },
@@ -6625,8 +6625,8 @@
             "DesignationId": 8,
             "EmployeeId": 16,
             "Subject": "Chloe",
-            "StartTime": "2025-03-04T09:30:00.000Z",
-            "EndTime": "2025-03-04T17:30:00.000Z",
+            "StartTime": "2025-03-04T15:00:00.000",
+            "EndTime": "2025-03-04T23:00:00.000",
             "Description": "Available (Evening Shift)",
             "IsReadonly": true
         },
@@ -6636,8 +6636,8 @@
             "DesignationId": 8,
             "EmployeeId": 15,
             "Subject": "Olivia",
-            "StartTime": "2025-03-05T01:30:00.000Z",
-            "EndTime": "2025-03-05T09:30:00.000Z",
+            "StartTime": "2025-03-05T07:00:00.000",
+            "EndTime": "2025-03-05T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -6646,8 +6646,8 @@
             "DesignationId": 8,
             "EmployeeId": 16,
             "Subject": "Chloe",
-            "StartTime": "2025-03-05T09:30:00.000Z",
-            "EndTime": "2025-03-05T17:30:00.000Z",
+            "StartTime": "2025-03-05T15:00:00.000",
+            "EndTime": "2025-03-05T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -6656,8 +6656,8 @@
             "DesignationId": 8,
             "EmployeeId": 15,
             "Subject": "Olivia",
-            "StartTime": "2025-03-06T01:30:00.000Z",
-            "EndTime": "2025-03-06T09:30:00.000Z",
+            "StartTime": "2025-03-06T07:00:00.000",
+            "EndTime": "2025-03-06T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -6666,8 +6666,8 @@
             "DesignationId": 8,
             "EmployeeId": 16,
             "Subject": "Chloe",
-            "StartTime": "2025-03-06T09:30:00.000Z",
-            "EndTime": "2025-03-06T17:30:00.000Z",
+            "StartTime": "2025-03-06T15:00:00.000",
+            "EndTime": "2025-03-06T23:00:00.000",
             "Description": "Available (Evening Shift)"
         },
         {
@@ -6676,8 +6676,8 @@
             "DesignationId": 8,
             "EmployeeId": 15,
             "Subject": "Olivia",
-            "StartTime": "2025-03-07T01:30:00.000Z",
-            "EndTime": "2025-03-07T09:30:00.000Z",
+            "StartTime": "2025-03-07T07:00:00.000",
+            "EndTime": "2025-03-07T15:00:00.000",
             "Description": "Available (Morning Shift)"
         },
         {
@@ -6686,8 +6686,8 @@
             "DesignationId": 8,
             "EmployeeId": 16,
             "Subject": "Chloe",
-            "StartTime": "2025-03-07T09:30:00.000Z",
-            "EndTime": "2025-03-07T17:30:00.000Z",
+            "StartTime": "2025-03-07T15:00:00.000",
+            "EndTime": "2025-03-07T23:00:00.000",
             "Description": "Available (Evening Shift - Swap-Request)"
         },
         {
@@ -6696,8 +6696,8 @@
             "DesignationId": 8,
             "EmployeeId": 15,
             "Subject": "Olivia",
-            "StartTime": "2025-03-08T01:30:00.000Z",
-            "EndTime": "2025-03-08T09:30:00.000Z",
+            "StartTime": "2025-03-08T07:00:00.000",
+            "EndTime": "2025-03-08T15:00:00.000",
             "Description": "Available (Morning Shift - Swap-Request)"
         },
         {
@@ -6706,8 +6706,8 @@
             "DesignationId": 8,
             "EmployeeId": 16,
             "Subject": "Chloe",
-            "StartTime": "2025-03-08T09:30:00.000Z",
-            "EndTime": "2025-03-08T17:30:00.000Z",
+            "StartTime": "2025-03-08T15:00:00.000",
+            "EndTime": "2025-03-08T23:00:00.000",
             "Description": "Available (Evening Shift)"
         }
     ],

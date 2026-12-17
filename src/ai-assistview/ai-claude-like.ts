@@ -14,8 +14,8 @@ import { getAIResponse } from '../common/ai-service';
     let abortController: AbortController 
 
     let claudeAIAssistView = new AIAssistView({
+        showConversationHistory: true,
         promptRequest: onPromptRequest,
-        enableStreaming: true,
         showHeader: false,
         promptPlaceholder: 'How can i help you today?',
         enableAttachments: true,
@@ -26,19 +26,6 @@ import { getAIResponse } from '../common/ai-service';
             saveUrl: 'https://services.syncfusion.com/js/production/api/FileUploader/Save',
             removeUrl: 'https://services.syncfusion.com/js/production/api/FileUploader/Remove'
         },
-        footerToolbarSettings: {
-            toolbarPosition: 'Bottom',
-            items: [
-                {
-                    iconCss: 'e-icons e-assist-attachment-icon',
-                    align: 'Left'
-                },
-                {
-                    align: 'Right',
-                    template: '<button id="custombtn">Opus 4.6</button>'
-                }
-            ]
-        }
     });
 
     claudeAIAssistView.appendTo('#claude_aiassistview');
@@ -123,7 +110,7 @@ import { getAIResponse } from '../common/ai-service';
                 btnObj.content = args.item.text;
             }
         });
-        btnObj.appendTo('#custombtn');
+        // btnObj.appendTo('#custombtn');
 
         function onModelDropdownOpen() {
             let toggleInput = document.getElementById('extended-thinking-switch');

@@ -1,11 +1,11 @@
 import { loadCultureFiles } from '../common/culture-loader';
-import { PivotView, FieldList, IDataSet, ExcelExport, ExcelExportProperties, PdfExportProperties, ConditionalFormatting, PDFExport } from '@syncfusion/ej2-pivotview';
+import { PivotView, FieldList, IDataSet, ExcelExport, ExcelExportProperties, PdfExportProperties, ConditionalFormatting, PDFExport, Toolbar, HtmlExport, ImageExportType, ExportCompleteEventArgs } from '@syncfusion/ej2-pivotview';
 import { DropDownList } from '@syncfusion/ej2-dropdowns';
 import { Button } from '@syncfusion/ej2-buttons';
 import { enableRipple } from '@syncfusion/ej2-base';
 import * as pivotData from './pivot-data/Pivot_Data.json';
 enableRipple(false);
-PivotView.Inject(FieldList, ExcelExport, ConditionalFormatting, PDFExport);
+PivotView.Inject(FieldList, ExcelExport, ConditionalFormatting, PDFExport, Toolbar, HtmlExport);
 
 /**
  * PivotView Exporting Sample.
@@ -13,6 +13,10 @@ PivotView.Inject(FieldList, ExcelExport, ConditionalFormatting, PDFExport);
 /* tslint:disable */
 let Pivot_Data: IDataSet[] = (pivotData as any).data;
 (window as any).default = (): void => {
+    const pivotView: HTMLElement = document.getElementById('PivotView');
+    if (pivotView && (pivotView as any).ej2_instances && (pivotView as any).ej2_instances.length) {
+        (pivotView as any).ej2_instances[0].destroy();
+    }
     loadCultureFiles();
     let pivotObj: PivotView = new PivotView({
         dataSourceSettings: {
@@ -113,11 +117,19 @@ let Pivot_Data: IDataSet[] = (pivotData as any).data;
         height: 350,
         allowExcelExport: true,
         allowPdfExport: true,
+        allowHtmlExport: true,
+        allowImageExport: true,
+        showToolbar: true,
+        toolbar: ['Export', 'FieldList'],
+        exportComplete: (args: ExportCompleteEventArgs): void => {
+            console.log('Export completed: ' + args.type);
+        },
         showFieldList: true,
         gridSettings: { columnWidth: 140 },
         allowConditionalFormatting: true,
     });
     pivotObj.appendTo('#PivotView');
+
 
     let exportType: DropDownList = new DropDownList({
         index: 0
@@ -153,6 +165,11 @@ let Pivot_Data: IDataSet[] = (pivotData as any).data;
             pivotObj.excelExport(excelExportProperties);
         } else if (exportType.value === 'csv') {
             pivotObj.csvExport();
+        } else if (exportType.value === 'html') {
+            pivotObj.exportToHTML();
+        } else if (['png', 'jpeg', 'svg'].indexOf(exportType.value as string) > -1) {
+            const type: string = (exportType.value as string);
+            pivotObj.exportToImage(type.toUpperCase() as ImageExportType);
         } else {
             let pdfExportProperties: PdfExportProperties = {
                 header: {
@@ -201,5 +218,10 @@ let Pivot_Data: IDataSet[] = (pivotData as any).data;
             };
             pivotObj.pdfExport(pdfExportProperties);
         }
+    };
+    // Releases the click handler and components when the sample is switched.
+    (window as any).destroy = (): void => {
+        document.getElementById('export-btn').onclick = null;
+        [exportBtn, exportType, pivotObj].forEach((c: any) => c && !c.isDestroyed && c.destroy());
     };
 };

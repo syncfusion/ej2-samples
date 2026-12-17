@@ -1,35 +1,58 @@
 import { loadCultureFiles } from '../common/culture-loader';
-import { BeforeDialogCloseEventArgs, BeforeDialogOpenEventArgs, BeforeFileDropEventArgs, BeforeFileUploadEventArgs, BlurEventArgs, ChangeEventArgs, FocusEventArgs, RichTextEditorUI, SlashCommandItemSelectArgs, SlashCommand} from '@syncfusion/ej2-richtexteditor-ui';
+import { BeforeDialogCloseEventArgs, BeforeDialogOpenEventArgs, BeforeFileDropEventArgs, BeforeFileUploadEventArgs, BlurEventArgs, ChangeEventArgs, FileRemovingEventArgs, FileSelectedEventArgs, FileUploadFailedEventArgs, FileUploadSuccessEventArgs, FileUploadingEventArgs, FocusEventArgs, RichTextEditorUI, SlashCommandItemSelectArgs, standardExtension, ResizeStartEventArgs, ResizingEventArgs, ResizeStopEventArgs } from '@syncfusion/ej2-richtexteditor-ui';
 import { Button } from '@syncfusion/ej2-buttons';
-import { ActionCompleteEventArgs ,ActionBeginEventArgs } from '@syncfusion/ej2-richtexteditor-ui/src/controller/interface';
 import { ToolbarItemClickedEventArgs } from '@syncfusion/ej2-richtexteditor-ui/src/richtexteditor-ui/model/toolbar-settings';
-
-RichTextEditorUI.Inject(SlashCommand);
+import { BeforeCommandExecuteEventArgs, CommandExecutedEventArgs, BeforeKeyActionEventArgs } from '@syncfusion/ej2-richtexteditor-ui/src/common/command-catalog';
 
 (window as any).default = (): void => {
     loadCultureFiles();
+    const hostUrl: string = 'https://services.syncfusion.com/js/production/';
+
     const editor: RichTextEditorUI = new RichTextEditorUI({
         toolbarSettings: {
-            items: ['Bold', 'Italic', 'Underline', '|', 'FontColor', 'BackgroundColor', '|', 'FontName', 'FontSize', '|', 'Table' , 'Image' , 'Link', '|', 'Formats', 'Alignment', 'NumberFormatList', 'BulletFormatList', '|', 'Undo', 'Redo'],
+            items: [
+                'Undo', 'Redo', '|', 'Bold', 'Italic', 'Underline', 'Strikethrough', 'InlineCode', '|',
+                'Link', 'Image', 'Video', 'Audio', 'Table', 'CodeBlock', 'HorizontalLine', 'Quote', '|',
+                'Formats', 'Alignment', 'LineHeight', 'Callout', '|',
+                'BulletFormatList', 'NumberFormatList', 'Checklist', '|', 'Outdent', 'Indent', '|',
+                'FontColor', 'BackgroundColor', 'FontName', 'FontSize', '|', 'LowerCase', 'UpperCase', '|',
+                'Superscript', 'Subscript', '|', 'ClearFormat'
+            ],
             itemClicked:itemClick,
         },
         slashCommandSettings: {
-            enable: true,
-            itemSelect: slashCommanditemSelect
+            itemSelect: slashCommandItemSelect
         },
         created: create,
         destroyed: destroyed,
         focus: focus,
         blur: blur,
-        actionBegin: actionBegin,
-        actionComplete: actionComplete,
+        beforeCommandExecute: beforeCommandExecute,
+        commandExecuted: commandExecuted,
+        beforeKeyAction: beforeKeyAction,
         change: change,
         beforeDialogOpen: beforeDialogOpen,
         beforeDialogClose: beforeDialogClose,
         beforeFileUpload: beforeFileUpload,
         beforeFileDrop: beforeFileDrop,
+        resizeStart: resizeStart,
+        resizing: resizing,
+        resizeStop: resizeStop,
+        fileSelected: fileSelected,
+        fileUploading: fileUploading,
+        fileUploadFailed: fileUploadFailed,
+        fileUploadSuccess: fileUploadSuccess,
+        fileRemoving: fileRemoving,
+        beforePasteCleanup: beforePasteCleanup,
+        afterPasteCleanup: afterPasteCleanup,
+        imageSettings: {
+            uploadUrl: hostUrl + 'api/RichTextEditor/SaveFile',
+            removeUrl: hostUrl + 'api/RichTextEditor/DeleteFile',
+            imageUrl: hostUrl + 'RichTextEditor/'
+        },
+        extensions: [standardExtension]
     });
-    editor.appendTo('#defaultRTE');
+    editor.appendTo('#editor');
 
     const clear: Button = new Button();
     clear.appendTo('#clear');
@@ -61,12 +84,16 @@ RichTextEditorUI.Inject(SlashCommand);
         appendElement('Rich Text Editor UI <b>blur</b> event called<hr>');
     }
 
-    function actionBegin(args: ActionBeginEventArgs): void {
-        appendElement('<b>' + args.action + '</b> action is called<hr>');
+    function beforeCommandExecute(args: BeforeCommandExecuteEventArgs): void {
+        appendElement('<b>' + args.command + '</b> command is about to execute<hr>');
     }
 
-    function actionComplete(args: ActionCompleteEventArgs): void {
-        appendElement('<b>' + args.action + '</b> action is completed<hr>');
+    function commandExecuted(args: CommandExecutedEventArgs): void {
+        appendElement('<b>' + args.command + '</b> command is executed with status <b>' + args.status + '</b><hr>');
+    }
+
+    function beforeKeyAction(args: BeforeKeyActionEventArgs): void {
+        appendElement('<b>' + args.key + '</b> key action is about to run<hr>');
     }
 
     function change(args: ChangeEventArgs): void {
@@ -93,7 +120,46 @@ RichTextEditorUI.Inject(SlashCommand);
         appendElement('Rich Text Editor UI <b>beforeFileDrop</b> event called<hr>');
     }
 
-    function slashCommanditemSelect(args: SlashCommandItemSelectArgs): void {
-        appendElement('Rich Text Editor UI <b>slashCommanditemSelect</b> event called<hr>');
+    function slashCommandItemSelect(args: SlashCommandItemSelectArgs): void {
+        appendElement('Rich Text Editor UI <b>slashCommandItemSelect</b> event called<hr>');
+    }
+
+    function fileSelected(args: FileSelectedEventArgs): void {
+        appendElement('Rich Text Editor UI <b>fileSelected</b> event called<hr>');
+    }
+
+    function fileUploading(args: FileUploadingEventArgs): void {
+        appendElement('Rich Text Editor UI <b>fileUploading</b> event called<hr>');
+    }
+
+    function fileUploadSuccess(args: FileUploadSuccessEventArgs): void {
+        appendElement('Rich Text Editor UI <b>fileUploadSuccess</b> event called<hr>');
+    }
+
+    function fileUploadFailed(args: FileUploadFailedEventArgs): void {
+        appendElement('Rich Text Editor UI <b>fileUploadFailed</b> event called<hr>');
+    }
+
+    function fileRemoving(args: FileRemovingEventArgs): void {
+        appendElement('Rich Text Editor UI <b>fileRemoving</b> event called<hr>');
+    }
+    function beforePasteCleanup(): void {
+        appendElement('Rich Text Editor UI <b>beforePasteCleanup</b> event called<hr>');
+    }
+
+    function afterPasteCleanup(): void {
+        appendElement('Rich Text Editor UI <b>afterPasteCleanup</b> event called<hr>');
+    }
+
+    function resizeStart(args: ResizeStartEventArgs): void {
+        appendElement('Rich Text Editor UI <b>resizeStart</b> event called<hr>');
+    }
+
+    function resizing(args: ResizingEventArgs): void {
+        appendElement('Rich Text Editor UI <b>resizing</b> event called<hr>');
+    }
+
+    function resizeStop(args: ResizeStopEventArgs): void {
+        appendElement('Rich Text Editor UI <b>resizeStop</b> event called<hr>');
     }
 };

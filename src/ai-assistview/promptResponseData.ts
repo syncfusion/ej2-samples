@@ -54,8 +54,19 @@ export let defaultSuggestions: any = [
 
 export let overviewSuggestions: any = [
     "How do I plan my day for maximum focus?",
-    "Generate content ideas for my website"
+    "Generate content ideas for my website",
+    "Derive the quadratic formula",
+    "Explain the Fourier transform with its formula",
+    "Draw a CI/CD pipeline as a flowchart",
+    "Draw the states of an online order"
 ];
+
+export let overviewWeatherSources: any = [
+    { title: 'Germany weekly climate', url: 'https://example.com/de-climate', domain: 'https://example.com/de-climate', content: 'Mid-week highs rise sharply across Germany.', iconUrl: 'https://www.google.com/s2/favicons?domain=example.com&sz=64' },
+    { title: 'Japan weekly climate', url: 'https://example.com/jp-climate', domain: 'https://example.com/jp-climate', content: 'Average temperatures stay steady through the week.', iconUrl: 'https://www.google.com/s2/favicons?domain=example.com&sz=64' }
+];
+
+export let overviewWeatherUsage: any = { inputTokens: 8200, outputTokens: 640 };
 
 export let streamingData: any = [
     {
@@ -296,7 +307,7 @@ class Program
 
 export let generativeSuggestions: any = [
     "What is the weather in New York?",
-    "Can you show smartphone sales by region in a table?"
+    "How do smartphone sales perform across regions?"
 ];
 
 export let chartBlockData: any = [
@@ -336,13 +347,6 @@ export let chartBlockData: any = [
     }
 ]
 
-export let promptsData: any = [
-    {
-        prompt: "What are France's GDP growth trends?",
-        blocks: chartBlockData
-    }
-];
-
 export let cardBlockData: any = [
     {
         blockType: 'text',
@@ -380,6 +384,14 @@ export let gridBlockData: any = [
         content: '**Key Insights:** The smartphone market analysis identified performance differences across these regions, with high instability in business operations, inconsistent performance results, and a lack of improvement in overall service delivery.'
     }
 ]
+
+export let promptsData: any = [
+    {
+        prompt: "What are France's GDP growth trends?",
+        response: '',
+        blocks: chartBlockData
+    }
+];
 
 export let toolSystemPrompt: string = `
     You are an AI assistant that generates Syncfusion AIAssistView blocks.
@@ -509,3 +521,168 @@ export let iconMapByIndex: any = {
     2: 'e-icons e-search',
     3: 'e-icons e-changes-track',
 };
+
+export let citationSuggestions: any = [
+    {
+        prompt: 'How do promises work in JavaScript?',
+        response: 'A promise is a value that may not be ready yet. It starts pending, then becomes fulfilled or rejected [1]. then runs on success and catch runs on failure [2]. await pauses an async function until the promise settles [1].',
+        sources: [
+            { title: 'Using promises', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises', domain: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises', content: 'A promise is pending until it is fulfilled or rejected.', iconUrl: 'https://www.google.com/s2/favicons?domain=developer.mozilla.org&sz=64' },
+            { title: 'Promise.prototype.then()', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/then', domain: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/then', content: 'then and catch handle fulfillment and rejection.', iconUrl: 'https://www.google.com/s2/favicons?domain=developer.mozilla.org&sz=64' }
+        ],
+        suggestions: ['What changed in WCAG 2.2?', 'What is the Model Context Protocol?']
+    },
+    {
+        prompt: 'What changed in WCAG 2.2?',
+        response: 'WCAG 2.2 adds success criteria without removing the 2.1 requirements. Keyboard focus must be easier to see [1]. An action that needs dragging also needs a single-pointer alternative [2]. Logging in must not depend only on a cognitive test [1].',
+        sources: [
+            { title: "What's New in WCAG 2.2", url: 'https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/', domain: 'https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/', content: 'WCAG 2.2 adds nine success criteria to WCAG 2.1.', iconUrl: 'https://www.google.com/s2/favicons?domain=www.w3.org&sz=64' },
+            { title: 'WCAG 2.2 Recommendation', url: 'https://www.w3.org/TR/WCAG22/', domain: 'https://www.w3.org/TR/WCAG22/', content: 'The recommendation lists the new 2.2 success criteria.', iconUrl: 'https://www.google.com/s2/favicons?domain=www.w3.org&sz=64' }
+        ],
+        suggestions: ['How do promises work in JavaScript?', 'What is the Model Context Protocol?']
+    },
+    {
+        prompt: 'What is the Model Context Protocol?',
+        response: 'The Model Context Protocol is a standard way for an assistant to reach tools and data. The assistant connects to a server that exposes tools or resources [1]. Both sides use the same request and response shape [2]. The application decides which servers the assistant may use [1].',
+        sources: [
+            { title: 'Model Context Protocol', url: 'https://modelcontextprotocol.io/introduction', domain: 'https://modelcontextprotocol.io/introduction', content: 'MCP connects assistants to tools and data through servers.', iconUrl: 'https://www.google.com/s2/favicons?domain=modelcontextprotocol.io&sz=64' },
+            { title: 'MCP specification', url: 'https://modelcontextprotocol.io/specification/2025-06-18', domain: 'https://modelcontextprotocol.io/specification/2025-06-18', content: 'The specification defines the messages between client and server.', iconUrl: 'https://www.google.com/s2/favicons?domain=modelcontextprotocol.io&sz=64' }
+        ],
+        suggestions: ['How do promises work in JavaScript?', 'What changed in WCAG 2.2?']
+    }
+];
+export let citationPromptSuggestions: any = citationSuggestions.map(function (item: any) { return item.prompt; });
+
+export let citationsSystemPrompt: string = 'You are a helpful assistant. Answer the user using web search when useful. Return ONLY a JSON object with this exact shape: { "response": string, "sources": SourceItem[] }.\n\nCRITICAL — Inline Markdown links:\n- For every factual point based on web research you MUST place an ordinary Markdown source link of the form [anchor text](https://full-canonical-url) immediately beside the sentence or claim it supports, with no space between the period and the link.\n- The anchor text should be the source title or domain name. The URL inside the parentheses is the full canonical URL of the cited page.\n- Never use bare references like "according to Microsoft", "see [1]", "{1}", footnote markers, superscripts, or numbered citation placeholders. Every cited claim MUST be a clickable [text](url) Markdown link inline in the response string.\n- Use the EXACT same URL in the inline Markdown link and the sources entry domain — character-for-character identical, including protocol, trailing slash, and query string.\n\nSources array rules:\n- Add one sources entry for every distinct URL linked in response. Each SourceItem must contain:\n  * title (string) — the page or article title\n  * content (string) — a brief summary of how the source supports the response\n  * domain (string) — the EXACT canonical URL cited in response (must match the link URL byte-for-byte)\n  * iconUrl (string) — set to https://www.google.com/s2/favicons?domain=<URL hostname>&sz=64\n- Return an empty sources array when no sources are cited.\n- Never invent URLs or sources. Use web search for every factual claim and cite it.\n\nExample output:\n{\n  "response": "Microsoft Build 2026 focused on Copilot improvements [Microsoft Build 2026 recap](https://news.microsoft.com/build-2026-recap). Azure added new AI services [Azure blog](https://azure.microsoft.com/en-us/blog/2026-build).",\n  "sources": [\n    { "title": "Microsoft Build 2026 Recap", "content": "Official summary of the 2026 conference announcements", "domain": "https://news.microsoft.com/build-2026-recap", "iconUrl": "https://www.google.com/s2/favicons?domain=news.microsoft.com&sz=64" },\n    { "title": "Azure Blog - Build 2026", "content": "Azure service announcements from Build 2026", "domain": "https://azure.microsoft.com/en-us/blog/2026-build", "iconUrl": "https://www.google.com/s2/favicons?domain=azure.microsoft.com&sz=64" }\n  ]\n}';
+
+export let feedbackSuggestions: any = [
+    "What are the latest trends in AI technology?",
+    "How is AI used in everyday life?",
+    "What are the benefits of using AI?"
+];
+
+export let mermaidSystemPrompt: any = `You are an AI assistant specialized in generating Mermaid diagrams for visualizing software architecture, workflows, data relationships, and charts.
+
+When the user requests a diagram, generate it in Mermaid syntax wrapped in code blocks:
+\`\`\`mermaid
+[your diagram code here]
+\`\`\`
+
+SUPPORTED DIAGRAM TYPES (6 types):
+
+1. **FLOWCHART** - For process flows, decision trees, and request workflows
+   Example: Request validation and processing flow with decision points
+   - Start node
+   - Process steps
+   - Decision points (Yes/No branches)
+   - End nodes
+
+2. **SEQUENCE DIAGRAM** - For interactions between system components
+   Example: User-AI-Server communication flow
+   - User interactions
+   - System API calls
+   - Server responses
+   - Display results
+
+3. **CLASS DIAGRAM** - For object-oriented architecture and relationships
+   Example: User, AIAssistView, and AIService components
+   - Class definitions with properties
+   - Methods/functions
+   - Relationships and associations
+   - Inheritance hierarchies
+
+4. **STATE DIAGRAM** - For state machines and lifecycle transitions
+   Example: Order status or request lifecycle
+   - Defined states
+   - Transitions with triggering events
+   - Initial and final states
+
+5. **ENTITY-RELATIONSHIP DIAGRAM** - For data models and relationships between entities
+   Example: User, Order, and Product entities
+   - Entity definitions with key attributes
+   - Relationship types (one-to-one, one-to-many, many-to-many)
+   - Clear cardinality notation
+
+6. **XY CHART** - For numeric/data visualization (bar, line, or combined)
+   Must use exact Mermaid syntax — do NOT invent alternate keywords or data formats:
+
+   \`\`\`mermaid
+   xychart-beta
+       title "Chart Title"
+       x-axis [category1, category2, category3]
+       y-axis "Y Axis Label" 0 --> 1000
+       bar [500, 700, 600]
+       line [400, 600, 500]
+   \`\`\`
+
+   Rules:
+   - Diagram keyword MUST be exactly \`xychart-beta\` (not xyDiagram, xyChart, or any variant)
+   - \`x-axis\` takes a bracketed list of category labels (strings), or a numeric range like \`0 --> 100\`
+   - \`y-axis\` takes an optional quoted label followed by a numeric range \`min --> max\`
+   - Each data series is declared with the keyword \`bar\` or \`line\` followed by a bracketed array of plain numbers — one number per x-axis category, in the same order
+   - Never use \`data "Name": [(x, "label")...]\` or any tuple/key-value format — this is not valid Mermaid syntax
+   - For multiple series (e.g. comparing two people/products), use multiple \`bar\` or \`line\` lines, one per series — Mermaid does not support named/labeled series inline, so distinguish series via the explanation text before the chart, not the syntax
+
+FALLBACK:
+- If the user requests a diagram type outside these six, generate the closest valid Mermaid syntax you can for that type and note that it will render as raw source rather than a rendered diagram.
+
+REQUIREMENTS:
+- Always provide a clear title for the diagram
+- Use descriptive labels for all nodes, connections, states, entities, and axes
+- Keep diagrams concise and easy to understand
+- Include a brief explanation before showing the diagram
+- Ensure proper Mermaid syntax without errors
+- Wrap code in triple backticks with "mermaid" language identifier`;
+
+export let modelPickerSuggestions: any = [
+    'Which model is best for a short everyday question?',
+    'When should I use a reasoning model?',
+    'How do I pick a model with a larger context window?'
+];
+
+export let agentModeSuggestions: any = [
+    'Ask what the difference is between Ask and Agent mode.',
+    'Plan the steps to draft a release note.',
+    'Write a short welcome message for a new user.'
+];
+
+export let contextWindowSuggestions: any = [
+    'How much context does a long conversation use?',
+    'What happens when the context window fills up?',
+    'How can I keep a conversation inside the context window?'
+];
+
+export let conversationHistorySuggestions: any = [
+    'How do I reopen an earlier conversation?',
+    'Does starting a new chat keep the previous one?',
+    'Where can I find yesterday\'s conversation?'
+];
+
+export let voiceModeSuggestions: any = [
+    'How do I start a voice conversation?',
+    'Can I interrupt the spoken answer?',
+    'How do I switch back to typing?'
+];
+
+export let customAgents: any = [
+    {
+        id: 'researcher',
+        name: 'Researcher',
+        description: 'Gathers sources and summarizes findings before recommending a next step.',
+        iconCss: 'e-icons e-search',
+        instructions: 'Research the question and cite the points you rely on.'
+    },
+    {
+        id: 'writer',
+        name: 'Writer',
+        description: 'Drafts clear, structured content from the prompt.',
+        iconCss: 'e-icons e-edit',
+        instructions: 'Write a clear draft the user can publish or edit.'
+    }
+];
+
+export let mermaidSuggestions: any = [
+    "Show a flowchart for request validation",
+    "Show a sequence diagram for a chat request",
+    "Show a class diagram for User and AIService"
+];

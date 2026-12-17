@@ -1,6 +1,6 @@
-import { loadCultureFiles } from '../common/culture-loader';
 import { Grid, Resize, ExcelExport, PdfExport, Edit, Page, ContextMenu, Sort, Filter } from '@syncfusion/ej2-grids';
 import { orderDetails } from './data-source';
+import { loadCultureFiles } from '../common/culture-loader';
 
 Grid.Inject(Resize, ExcelExport, PdfExport, Edit, Page, ContextMenu, Sort, Filter);
 

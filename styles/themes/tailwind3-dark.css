@@ -360,10 +360,6 @@ color: white;
     color:white;
 }
 
-.sdk-wrapper {
+.tailwind3-dark .sdk-wrapper {
     background:none;
-}
-.tailwind3-dark .sf-axe-msg.e-message {
-    background-color: #111827;
-    border: 2px solid #1f2937;
 }

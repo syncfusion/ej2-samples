@@ -1,9 +1,10 @@
 import { loadCultureFiles } from '../common/culture-loader';
 import {
-    Schedule, Day, TimelineViews, TimelineMonth, Resize, DragAndDrop, ResourceDetails
+    Schedule, Day, TimelineViews, TimelineMonth, Resize, DragAndDrop
 } from '@syncfusion/ej2-schedule';
 import * as dataSource from './datasource.json';
 import { extend } from '@syncfusion/ej2-base';
+import { getEmployeeDesignation, getEmployeeImage, getEmployeeName } from './helper';
 
 /**
  * schedule block events sample
@@ -12,25 +13,14 @@ Schedule.Inject(Day, TimelineViews, TimelineMonth, Resize, DragAndDrop);
 // tslint:disable-next-line:max-func-body-length
 (window as any).default = (): void => {
     loadCultureFiles();
-
     interface TemplateFunction extends Window {
         getEmployeeName?: Function;
         getEmployeeImage?: Function;
         getEmployeeDesignation?: Function;
     }
-
-    (window as TemplateFunction).getEmployeeName = (value: ResourceDetails) => {
-        return (value as ResourceDetails).resourceData[(value as ResourceDetails).resource.textField];
-    };
-
-    (window as TemplateFunction).getEmployeeImage = (value: ResourceDetails) => {
-        let resourceName: string = (value as ResourceDetails).resourceData[(value as ResourceDetails).resource.textField] as string;
-        return `<img class="employee-image" src="src/schedule/images/${resourceName.toLowerCase()}.png" alt="${resourceName.toLowerCase()}"/>`;
-    };
-
-    (window as TemplateFunction).getEmployeeDesignation = (value: ResourceDetails) => {
-        return (value as ResourceDetails).resourceData.Designation;
-    };
+    (window as TemplateFunction).getEmployeeName = getEmployeeName;
+    (window as TemplateFunction).getEmployeeImage = getEmployeeImage;
+    (window as TemplateFunction).getEmployeeDesignation = getEmployeeDesignation;
 
     let scheduleObj: Schedule = new Schedule({
         width: '100%',

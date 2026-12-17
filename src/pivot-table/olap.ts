@@ -1,8 +1,7 @@
 import { loadCultureFiles } from '../common/culture-loader';
 import {
     PivotView, FieldList, GroupingBar, CalculatedField, Toolbar, RemoveReportArgs, ToolbarArgs,
-    ConditionalFormatting, RenameReportArgs, SaveReportArgs, FetchReportArgs, LoadReportArgs, PDFExport, ExcelExport
-} from '@syncfusion/ej2-pivotview';
+    ConditionalFormatting, RenameReportArgs, SaveReportArgs, FetchReportArgs, LoadReportArgs, PDFExport, ExcelExport, HtmlExport } from '@syncfusion/ej2-pivotview';
 import { ILoadedEventArgs, ChartTheme } from '@syncfusion/ej2-charts';
 import { enableRipple } from '@syncfusion/ej2-base';
 enableRipple(false);
@@ -10,7 +9,7 @@ enableRipple(false);
  * PivotView sample for Olap data source.
  */
 /* tslint:disable */
-PivotView.Inject(FieldList, GroupingBar, CalculatedField, Toolbar, ConditionalFormatting, PDFExport, ExcelExport);
+PivotView.Inject(FieldList, GroupingBar, CalculatedField, Toolbar, ConditionalFormatting, PDFExport, ExcelExport, HtmlExport);
 (window as any).default = (): void => {
     loadCultureFiles();
     let pivotObj: PivotView = new PivotView({
@@ -109,6 +108,8 @@ PivotView.Inject(FieldList, GroupingBar, CalculatedField, Toolbar, ConditionalFo
         allowConditionalFormatting: true,
         enableFieldSearching: true,
         allowPdfExport: true,
+        allowHtmlExport: true,
+        allowImageExport: true,
         showToolbar: true,
         showGroupingBar: true,
         allowCalculatedField: true,

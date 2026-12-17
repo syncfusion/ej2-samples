@@ -85,6 +85,7 @@ Diagram.Inject(UndoRedo, LineRouting, ConnectorBridging);
     }
 
     // Initialize the diagram control
+    let diagramCreated: boolean = false;
     let diagram: Diagram = new Diagram({
         width: '100%', // Full width of the parent container
         height: '600px', // Height of the diagram
@@ -95,7 +96,12 @@ Diagram.Inject(UndoRedo, LineRouting, ConnectorBridging);
         snapSettings: { constraints: SnapConstraints.None }, // Snap settings with snapping disabled
         getNodeDefaults: getNodeDefaults, // Callback function to customize node defaults
         getConnectorDefaults: getConnectorDefaults, // Callback function to customize connector defaults
-        created: onCreated // Callback function called when diagram is created
+        created: onCreated, // Callback function called when diagram is created
+        load: () => {
+            if (diagramCreated) {
+                setTimeout(() => diagram.fitToPage(), 100);
+            }
+        }
     });
 
     // Append the diagram to the element with id 'diagram'
@@ -103,6 +109,7 @@ Diagram.Inject(UndoRedo, LineRouting, ConnectorBridging);
 
     // Function called when diagram is created
     function onCreated(): void {
+        diagramCreated = true;
         diagram.fitToPage(); // Fit the diagram to the page
     }
 };

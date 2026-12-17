@@ -1,7 +1,7 @@
 import { loadCultureFiles } from '../common/culture-loader';
-import { RichTextEditorUI, ToolbarType, ToolbarPosition } from '@syncfusion/ej2-richtexteditor-ui';
+import { RichTextEditorUI, ToolbarType, ToolbarPosition, basicExtension, fontFamilyExtension, fontSizeExtension, alignmentExtension, backgroundColorExtension, clearFormatExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, checklistExtension } from '@syncfusion/ej2-richtexteditor-ui';
 import { DropDownList, ChangeEventArgs } from '@syncfusion/ej2-dropdowns';
-import { CheckBox } from '@syncfusion/ej2/buttons';
+import { CheckBox } from '@syncfusion/ej2-buttons';
 import { TOOLBAR_CONTENT } from './toolbar-content';
 
 (window as any).default = (): void => {
@@ -10,10 +10,21 @@ import { TOOLBAR_CONTENT } from './toolbar-content';
         value: TOOLBAR_CONTENT,
         height: '350px',
         toolbarSettings: {
-            items: ['Undo', 'Redo', '|', 'Bold', 'Italic', 'Underline', 'Strikethrough', '|', 'FontColor', 'BackgroundColor', '|', 'Formats', 'Alignment', '|', 'Table' , 'Image' , 'Link', '|', 'FontName', 'FontSize','|', 'NumberFormatList', 'BulletFormatList','|','Subscript','Superscript', '|', 'ClearFormat'],
+            items: [
+                'Undo', 'Redo', '|',
+                'Bold', 'Italic', 'Underline', 'Strikethrough', '|',
+                'FontColor', 'BackgroundColor', '|',
+                'Formats', 'Alignment', '|',
+                'Table', 'Image', 'Link', '|',
+                'FontName', 'FontSize', '|',
+                'NumberFormatList', 'BulletFormatList', 'Checklist', '|',
+                'Subscript', 'Superscript', '|',
+                'ClearFormat'
+            ],
             type: 'Expanded',
             position: 'Top'
-        }
+        },
+        extensions: [basicExtension, fontFamilyExtension, fontSizeExtension, alignmentExtension, backgroundColorExtension, clearFormatExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, checklistExtension]
     });
     toolbarRTE.appendTo('#editor');
 

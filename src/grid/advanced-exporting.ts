@@ -1,9 +1,9 @@
-import { loadCultureFiles } from '../common/culture-loader';
 import { enableRipple } from '@syncfusion/ej2-base';
 enableRipple(true);
 import { Grid, Toolbar, ExcelExport, PdfExport, Page, Sort, Filter, Edit } from '@syncfusion/ej2-grids';
 import { ClickEventArgs } from '@syncfusion/ej2-navigations';
 import { productData } from './data-source';
+import { loadCultureFiles } from '../common/culture-loader';
 
 Grid.Inject(Toolbar, ExcelExport, PdfExport, Page, Sort, Filter, Edit);
 /**

@@ -19,31 +19,31 @@ import { DateRangePicker } from '@syncfusion/ej2-calendars';
 
     const currentLabels = labelsByLanguage[currentCulture] || labelsByLanguage['en'];
     
-    let start: Date = new Date(new Date(new Date().setDate(new Date().getDate() - (new Date().getDay() + 7) % 7)).toDateString());
+    const today = new Date();
+
+    const weekStart = new Date(today);
+    weekStart.setDate(today.getDate() - ((today.getDay() + 7) % 7));
+
+    const weekEnd = new Date(weekStart);
+    weekEnd.setDate(weekStart.getDate() + 6);
+
+    const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+    const monthEnd = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+
+    const lastMonthStart = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+    const lastMonthEnd = new Date(today.getFullYear(), today.getMonth(), 0);
+
+    const lastYearStart = new Date(today.getFullYear() - 1, 0, 1);
+    const lastYearEnd = new Date(today.getFullYear() - 1, 11, 31);
+
     let daterangepicker: DateRangePicker = new DateRangePicker({
         locale: currentCulture,
         placeholder: "Select a range",
         presets: [
-            {
-                label: currentLabels[0],
-                start: start,
-                end: new Date(new Date(new Date().setDate(start.getDate() + 6)).toDateString())
-            },
-            {
-                label: currentLabels[1],
-                start: new Date(new Date(new Date().setDate(1)).toDateString()),
-                end: new Date(new Date(new Date(new Date().setMonth(new Date().getMonth() + 1)).setDate(0)).toDateString())
-            },
-            {
-                label: currentLabels[2],
-                start: new Date(new Date(new Date(new Date().setMonth(new Date().getMonth() - 1)).setDate(1)).toDateString()),
-                end: new Date(new Date(new Date().setDate(0)).toDateString())
-            },
-            {
-                label: currentLabels[3],
-                start: new Date(new Date(new Date().getFullYear() - 1, 0, 1).toDateString()),
-                end: new Date(new Date(new Date().getFullYear() - 1, 11, 31).toDateString())
-            }
+            { label: currentLabels[0], start: new Date(weekStart), end: new Date(weekEnd) },
+            { label: currentLabels[1], start: new Date(monthStart), end: new Date(monthEnd) },
+            { label: currentLabels[2], start: new Date(lastMonthStart), end: new Date(lastMonthEnd) },
+            { label: currentLabels[3], start: new Date(lastYearStart), end: new Date(lastYearEnd) }
         ]
     });
     daterangepicker.appendTo('#daterangepicker');

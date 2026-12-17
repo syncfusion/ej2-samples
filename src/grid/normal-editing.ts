@@ -1,7 +1,7 @@
-import { loadCultureFiles } from '../common/culture-loader';
 import { Grid, Edit, Toolbar, Page, NewRowPosition, Sort, Filter } from '@syncfusion/ej2-grids';
 import { orderDataSource } from './data-source';
 import { DropDownList, ChangeEventArgs } from '@syncfusion/ej2-dropdowns';
+import { loadCultureFiles } from '../common/culture-loader';
 
 /**
  * Normal Editing sample

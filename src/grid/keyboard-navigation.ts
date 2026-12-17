@@ -16,6 +16,7 @@ Grid.Inject(Page, Selection, Sort, Group, Filter, Reorder, Edit, Toolbar);
             allowPaging: true,
             allowGrouping: true,
             allowSorting: true,
+            allowResizing: true,
             height: 365,
             allowSelection: true,
             selectionSettings: { type: 'Multiple' },

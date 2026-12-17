@@ -8,7 +8,8 @@ import { createSalesDataSource, salesDataSource } from './data-source';
 Grid.Inject(InfiniteScroll, VirtualScroll, Aggregate, Sort, Filter);
 
 (window as any).default = (): void => {
-    loadCultureFiles(); let genarateData: Button = new Button({}, '#genarate');
+    loadCultureFiles(); 
+    let genarateData: Button = new Button({}, '#genarate');
     let data: Object[] = [];
     genarateData.element.onclick = () => {
         if (!data.length) {

@@ -15,12 +15,14 @@ import { DecoratorShapes, SegmentThumbShapes } from '@syncfusion/ej2-diagrams';
 Diagram.Inject(HierarchicalTree,ConnectorEditing);
 
 let diagram: Diagram;
+let diagramCreated: boolean = false;
 let sourceDecoratorShape: DropDownList;
 let targetDecoratorShape: DropDownList;
 let sourceDecoratorSize:  NumericTextBox;
 let targetDecoratorSize:  NumericTextBox;
 let segmentDecoratorSize:  NumericTextBox;
 function created(): void {
+    diagramCreated = true;
     diagram.updateViewPort();
     diagram.fitToPage();
 }
@@ -314,6 +316,11 @@ function segmentDecoratorSizeChange(args:any) {
             verticalSpacing: 75, margin: { left: marginLeft, right: 0, top: 0, bottom: 0 }
         },
         created: created,
+        load: () => {
+            if (diagramCreated) {
+                setTimeout(() => diagram.fitToPage(), 100);
+            }
+        },
         //Function to Enable the segmentDcorator size when the Connector is selected      
         selectionChange: function () {
             if (diagram.selectedItems.connectors.length > 0) {

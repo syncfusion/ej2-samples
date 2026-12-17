@@ -256,7 +256,6 @@ let currentSampleID: string;
 let currentControl: string;
 declare let window: MyWindow;
 
-
 /**
  * Popups intitalize
  */
@@ -369,7 +368,6 @@ function renderSbPopups(): void {
                             break;
                         }
                     }
-                    localStorage.setItem('selectedSdk', matchedSdk);
                     const sdkList = document.getElementById('sdklist');
                     if (sdkList) {
                         sdkList.querySelectorAll('li').forEach(li => li.classList.remove('active'));
@@ -1279,7 +1277,6 @@ function handleSdkSelectionMobile(e: any): void {
     openProductSdkInNewTab(sdkKey);
     return;
   }
-  localStorage.setItem('selectedSdk', sdkKey);
   // Update active highlight in the header popup list (keeps desktop & mobile in sync)
   const sdkList = document.getElementById('sdklist');
   if (sdkList) {
@@ -1308,7 +1305,6 @@ function processSdkSelection(sdkKey: string): void {
     const currentPath = location.hash.replace(/^#\/[^\/]+\//, '');
     const defaultPath = sdkDefaultPaths[sdkKey];
     const shouldRedirect = currentPath !== defaultPath;
-    localStorage.setItem('selectedSdk', sdkKey);
     if (!shouldRedirect) {
         sbHeaderClick('closePopup');
         applySdkFilter(sdkKey);
@@ -1810,7 +1806,7 @@ function controlSelect(arg: any): void {
                 gantt: '/ai-gantt/task-prioritizer.html',
                 grid: '/ai-grid/predictive-entry.html',
                 diagram: '/ai-diagram/text-to-flowchart.html',
-                chart: '/ai-maps/weather-prediction.html'
+                chart: '/ai-maps/weather-prediction.html',
             };
             if (aiSdkFirstSample[sdkKey]) {
                 path = aiSdkFirstSample[sdkKey];

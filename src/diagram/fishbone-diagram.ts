@@ -148,6 +148,7 @@ let connectors: ConnectorModel[] = [
 // tslint:disable-next-line:max-func-body-length
 (window as any).default = (): void => {
     loadCultureFiles();
+    let diagramCreated: boolean = false;
     //Initializes diagram control
     let diagram: Diagram = new Diagram({
         // sets the height and width of the diagram
@@ -167,8 +168,16 @@ let connectors: ConnectorModel[] = [
                 connector.id !== 'connector25' && connector.id !== 'connector26') {
                 connector.targetDecorator.style = { strokeColor: '#A52A2A', fill: '#A52A2A' };
             }
+        },
+        created: () => {
+            diagramCreated = true;
+            diagram.fitToPage({ mode: 'Height' });
+        },
+        load: () => {
+            if (diagramCreated) {
+                setTimeout(() => diagram.fitToPage({ mode: 'Height' }), 100);
+            }
         }
     });
     diagram.appendTo('#diagram');
-    diagram.fitToPage({ mode: 'Height' });
 };

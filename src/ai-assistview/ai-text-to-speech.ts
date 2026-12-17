@@ -1,6 +1,6 @@
 import { loadCultureFiles } from '../common/culture-loader';
-import { AIAssistView, ToolbarItemClickedEventArgs, PromptRequestEventArgs } from '@syncfusion/ej2-interactive-chat';
-import { getAIResponse } from '../common/ai-service';
+import { AIAssistView, PromptRequestEventArgs } from '@syncfusion/ej2-interactive-chat';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 
 (window as any).default = (): void => {
     loadCultureFiles();
@@ -9,40 +9,34 @@ let abortController: AbortController;
 let promptsData = [
     {
         prompt: "What is AI?",
-        response: `<div>AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem-solving, and decision-making.</div>`
+        response: `AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem-solving, and decision-making.`
     }
 ];
 // Initialize AI AssistView
 let aiAssistView = new AIAssistView({
-    toolbarSettings: {
-        items: [{ iconCss: 'e-icons e-refresh', align: 'Right' }],
-        itemClicked: toolbarItemClicked,
-    },
+        showConversationHistory: true,
      responseToolbarSettings: {
         items: [
-            { type: 'Button', iconCss: 'e-icons e-assist-copy', tooltip: 'Copy' },
-            { type: 'Button', iconCss: 'e-icons e-assist-audio', tooltip: 'Read Aloud' },
-            { type: 'Button', iconCss: 'e-icons e-assist-like', tooltip: 'Like' },
-            { type: 'Button', iconCss: 'e-icons e-assist-dislike', tooltip: 'Need Improvement' },
+            { iconCss: 'e-icons e-assist-copy', tooltip: 'Copy' },
+            { iconCss: 'e-icons e-assist-audio', tooltip: 'Read Aloud' },
+            { iconCss: 'e-icons e-assist-like', tooltip: 'Like' },
+            { iconCss: 'e-icons e-assist-dislike', tooltip: 'Need Improvement' },
         ],
     },
+    conversationStorage: 'Memory',
     prompts: promptsData,
     stopRespondingClick: stopAIResponse,
-    enableStreaming: true,
     promptRequest: onPromptRequest
 });
-
-function toolbarItemClicked(args: ToolbarItemClickedEventArgs) {
-    if (args.item.iconCss === 'e-icons e-refresh') {
-        aiAssistView.prompts = [];
-        stopAIResponse();
-    }
-}
 
 async function onPromptRequest(args: PromptRequestEventArgs): Promise<void> {
         if (!aiAssistView) return;
         abortController = new AbortController();
-        aiAssistView.addPromptResponse(await getAIResponse(args, abortController));
+        let result = await getOpenAIModelAssistview(args, abortController);
+        if (!result) {
+            return;
+        }
+        aiAssistView.addPromptResponse(result.response);
     }
 
 function stopAIResponse() {

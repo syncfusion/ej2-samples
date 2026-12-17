@@ -8,7 +8,6 @@
             "url": "chart-assist",
             "name": "Chart Assist",
             "category": "Chart",
-            "type": "new",
             "sourceFiles":[
                 { "displayName": "chart-assist.ts", "path":"src/ai-chart/chart-assist.ts" },
                 { "displayName": "chart-assist.html", "path":"src/ai-chart/ai-chart-assist.html" }
@@ -19,7 +18,6 @@
             "url": "data-preprocessing",
             "name": "Data Preprocessing",
             "category": "Chart",
-            "type": "new",
             "sourceFiles":[
                 { "displayName": "data-preprocessing.ts", "path":"src/ai-chart/data-preprocessing.ts" },
                 { "displayName": "data-preprocessing.html", "path":"src/ai-chart/ai-data-preprocessing.html" }
@@ -30,7 +28,6 @@
             "url": "stock-forecasting",
             "name": "Stock Forecasting",
             "category": "Chart",
-            "type": "new",
             "sourceFiles":[
                 { "displayName": "stock-forecasting.ts", "path":"src/ai-chart/stock-forecasting.ts" },
                 { "displayName": "stock-forecasting.html", "path":"src/ai-chart/ai-stock-forecasting.html" }

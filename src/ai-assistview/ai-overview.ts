@@ -1,28 +1,31 @@
 import { loadCultureFiles } from '../common/culture-loader';
 
-import { AIAssistView, AssistThinking, PromptRequestEventArgs, ToolbarItemClickedEventArgs, PromptModel  } from "@syncfusion/ej2-interactive-chat";
-import { defaultPromptResponseData, overviewSuggestions } from './promptResponseData';
+import { AIAssistView, PromptRequestEventArgs, PromptModel } from "@syncfusion/ej2-interactive-chat";
+import { defaultPromptResponseData, overviewSuggestions, overviewWeatherSources, overviewWeatherUsage } from './promptResponseData';
 import { Browser } from '@syncfusion/ej2/base';
 import { Chart } from '@syncfusion/ej2/charts';
-import { getAIResponse } from '../common/ai-service';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 
 (window as any).default = (): void => {
     loadCultureFiles();
-    AIAssistView.Inject(AssistThinking);
 
     let abortController: AbortController;
     let defaultPrompts: PromptModel[] = [
         {
             prompt: 'How does the weather vary throughout the week in Germany and Japan?',
+            response: '**Weekly Weather Overview**<p>The chart below shows temperature variations across the week. The column series represents daily temperature highs, while the spline series reflects a smoother trend of average temperatures.</p>',
+            sources: overviewWeatherSources,
+            usage: overviewWeatherUsage,
+            suggestions: overviewSuggestions,
             blocks: [
-            {
-                blockType: 'thinking',
-                title: 'Thinking',
-                collapsible: true,
-                collapsed: true,
-                isActive: false,
-                stages: [
-                    {
+                {
+                    blockType: 'thinking',
+                    title: 'Thinking',
+                    collapsible: true,
+                    collapsed: true,
+                    isActive: false,
+                    stages: [
+                        {
                             iconCss: 'e-icons e-search',
                             status: 'completed',
                             content: 'Searching for weather data from external sources and retrieving weekly forecasts for both Germany and Japan.',
@@ -54,58 +57,131 @@ import { getAIResponse } from '../common/ai-service';
                                 { name: 'Complexity Level', value: 'Moderate', badge: 'Success', type: 'Context' }
                             ]
                         }
-                ]
-            },
-            {
-                blockType: 'text',
-                content: '**Weekly Weather Overview**<p>The chart below shows temperature variations across the week. The column series represents daily temperature highs, while the spline series reflects a smoother trend of average temperatures.</p>'
-            },
-            {
-                blockType: 'tool',
-                toolName: 'weather-chart',
-                props: {
-                    columnData: [
-                        { x: 'Sun', y: 35 }, { x: 'Mon', y: 40 },
-                        { x: 'Tue', y: 80 }, { x: 'Wed', y: 70 }, { x: 'Thu', y: 65 }, { x: 'Fri', y: 55 },
-                        { x: 'Sat', y: 50 }
-                    ],
-                    splineData:  [
-                        { x: 'Sun', y: 30 }, { x: 'Mon', y: 28 },
-                        { x: 'Tue', y: 29 }, { x: 'Wed', y: 30 }, { x: 'Thu', y: 33 }, { x: 'Fri', y: 32 },
-                        { x: 'Sat', y: 34 }
                     ]
+                },
+                {
+                    blockType: 'tool',
+                    toolName: 'weather-chart',
+                    props: {
+                        columnData: [
+                            { x: 'Sun', y: 35 }, { x: 'Mon', y: 40 },
+                            { x: 'Tue', y: 80 }, { x: 'Wed', y: 70 }, { x: 'Thu', y: 65 }, { x: 'Fri', y: 55 },
+                            { x: 'Sat', y: 50 }
+                        ],
+                        splineData: [
+                            { x: 'Sun', y: 30 }, { x: 'Mon', y: 28 },
+                            { x: 'Tue', y: 29 }, { x: 'Wed', y: 30 }, { x: 'Thu', y: 33 }, { x: 'Fri', y: 32 },
+                            { x: 'Sat', y: 34 }
+                        ]
+                    }
+                },
+                {
+                    blockType: 'text',
+                    content: '**Key Insights:** The bar values indicate a sharp temperature spike on Tuesday and Wednesday, suggesting very hot conditions mid-week. Meanwhile, the spline line shows a relatively stable average temperature trend throughout the week. This difference highlights short-term heat surges compared to overall steady climatic conditions.'
                 }
-            },
-            {
-                blockType: 'text',
-                content: '**Key Insights:** The bar values indicate a sharp temperature spike on Tuesday and Wednesday, suggesting very hot conditions mid-week. Meanwhile, the spline line shows a relatively stable average temperature trend throughout the week. This difference highlights short-term heat surges compared to overall steady climatic conditions.'
-            }]
-        }
+            ]
+        } as PromptModel
     ];
 
     let aiAssistView = new AIAssistView({
-        enableStreaming: true,
+        showConversationHistory: true,
+        layout: 'Full',
         prompts: defaultPrompts,
+        conversationHistory: [
+            {
+                id: 'weather',
+                title: 'Weekly weather',
+                prompts: defaultPrompts
+            },
+            {
+                id: 'notes',
+                title: 'Meeting notes',
+                isPinned: true,
+                prompts: [
+                    {
+                        prompt: 'Summarize the planning meeting.',
+                        response: 'The team agreed to compare weekly forecasts and publish the chart [1].',
+                        sources: overviewWeatherSources,
+                        usage: overviewWeatherUsage
+                    }
+                ]
+            }
+        ],
+        activeConversationId: 'weather',
         promptSuggestions: overviewSuggestions,
-        toolbarSettings: {
-            items: [{ iconCss: 'e-icons e-refresh', align: 'Right', tooltip: 'Start new chat' }],
-            itemClicked: toolbarItemClicked
-        },
-        footerToolbarSettings: {
-            toolbarPosition: 'Bottom',
-            items: [
-                { iconCss: 'e-icons e-assist-send', align: 'Right' },
-                { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left', tooltip: 'Attach File' },
-                { iconCss: 'e-icons e-assist-speech-to-text', align: 'Left' }
-            ]
-        },
+        agentModeSettings: { enable: true },
+        showCitations: true,
+        showHeader: true,
+        showPlanProgress: true,
+        showCheckpoints: true,
+        models: [
+            { id: 'gpt-4o-mini', name: 'gpt-4o-mini' },
+            { id: 'gpt-5-mini', name: 'gpt-5-mini' },
+            { id: 'gpt-5', name: 'gpt-5' }
+        ],
+        selectedModel: 'gpt-4o-mini',
+        contextWindowSettings: { enable: true },
+        voiceSettings: { enable: true },
+        allowCustomConnectors: true,
+        connectors: [
+            {
+                id: 'weather-mcp',
+                name: 'Weather MCP',
+                description: 'Remote MCP server for weekly forecasts.',
+                status: 'connected',
+                enabled: true,
+                transport: 'mcp',
+                serverUrl: 'https://example.com/mcp/weather',
+                tools: [
+                    { id: 'weekly-forecast', description: 'Reads the weekly forecast for a region.' }
+                ]
+            },
+            {
+                id: 'deepwiki',
+                name: 'DeepWiki',
+                description: 'Documentation of public GitHub repositories.',
+                status: 'connected',
+                enabled: true,
+                transport: 'mcp',
+                serverUrl: 'https://mcp.deepwiki.com/mcp',
+                tools: [
+                    { id: 'read-wiki', description: 'Reads documentation for a public repository.' }
+                ]
+            },
+            {
+                id: 'clock',
+                name: 'World clock',
+                description: 'Local time anywhere.',
+                status: 'connected',
+                enabled: true,
+                tools: [
+                    { id: 'get-local-time', description: 'Current date and time in a time zone.' }
+                ]
+            }
+        ],
+        skills: [
+            {
+                id: 'summarize',
+                name: 'Summarize',
+                description: 'Summarizes the selected weather comparison.',
+                sample: 'Summarize the weekly weather comparison.',
+                instructions: 'Summarize the comparison in a short paragraph and keep the cited sources.'
+            },
+            {
+                id: 'rewrite',
+                name: 'Rewrite',
+                description: 'Rewrite content for clarity and professionalism.',
+                sample: 'Improve clarity and professional tone',
+                instructions: 'Rewrite the content for clarity and a professional tone.'
+            }
+        ],
         responseToolbarSettings: {
             items: [
-                { type: 'Button', iconCss: 'e-icons e-assist-copy', tooltip: 'Copy' },
-                { type: 'Button', iconCss: 'e-icons e-assist-like', tooltip: 'Like' },
-                { type: 'Button', iconCss: 'e-icons e-assist-dislike', tooltip: 'Need Improvement' },
-                { type: 'Button', iconCss: 'e-icons e-assist-audio', tooltip: 'Read Aloud' },
-                { type: 'Button', iconCss: 'e-icons e-assist-regenerate', tooltip: 'Regenerate' }
+                { iconCss: 'e-icons e-assist-copy', tooltip: 'Copy' },
+                { iconCss: 'e-icons e-assist-like', tooltip: 'Like' },
+                { iconCss: 'e-icons e-assist-dislike', tooltip: 'Need Improvement' },
+                { iconCss: 'e-icons e-assist-audio', tooltip: 'Read Aloud' },
+                { iconCss: 'e-icons e-assist-regenerate', tooltip: 'Regenerate' }
             ]
         },
         enableAttachments: true,
@@ -114,75 +190,159 @@ import { getAIResponse } from '../common/ai-service';
             removeUrl: 'https://services.syncfusion.com/js/production/api/FileUploader/Remove'
         },
         speechToTextSettings: { enable: true },
-        bannerTemplate: '#bannerContent',
+        bannerTemplate: bannerContent,
         stopRespondingClick: stopAIResponse,
-        promptRequest: onPromptRequest
-    });
-
-    // Registering chart component
-    aiAssistView.registerToolUI({
-        toolName: 'weather-chart',
-        template: '<div class="chart-container"></div>',
-        handler: function (container, args) {
-            let chart: Chart = new Chart({
-                primaryXAxis: {
-                    valueType: 'Category',
-                    majorGridLines: { width: 0 },
-                    minorGridLines: { width: 0 },
-                    majorTickLines: { width: 0 }
-                },
-                primaryYAxis: {
-                    minimum: 0, maximum: 100, interval: 20,
-                    lineStyle: { width: 0 },
-                    labelFormat: '{value}°F',  majorTickLines: { width: 0 }  
-                },
-                chartArea: {
-                    border: {
-                        width: 0
+        promptRequest: onPromptRequest,
+        uiTemplates: {
+            'weather-chart': (ctx: any): string => {
+                window.setTimeout((): void => {
+                    const host: HTMLElement = document.querySelector('.overview-aiassistview .chart-container:not([data-rendered])') as HTMLElement;
+                    if (host) {
+                        mountWeatherChart((host.parentElement || host) as HTMLElement, (ctx && ctx.data) || {});
                     }
-                },
-                axes: [
-                    {
-                        majorGridLines: { width: 0 },
-                        rowIndex: 0, opposedPosition: true,
-                        lineStyle: { width: 0 },
-                        minimum: 24, maximum: 36, interval: 2,
-                        name: 'yAxis',
-                        labelFormat: '{value}°C',
-                        majorTickLines: { width: 0 }
-                    }
-                ],
-                series: [
-                    {
-                        type: 'Column',
-                        dataSource: (args as any).columnData,
-                        width: 2,
-                        xName: 'x', yName: 'y',
-                        name: 'Germany', marker: { visible: true, height: 7, width: 7}
-                    },
-                    {
-                        type: 'Spline',
-                        dataSource: (args as any).splineData,
-                        xName: 'x', yName: 'y',
-                        width: 2, yAxisName: 'yAxis',
-                        name: 'Japan',
-                        marker: { visible: true, width: 7, height: 7, isFilled: true }
-                    }
-                ],
-                legendSettings: {
-                    visible: false
-                },
-                tooltip: { enable: true, enableHighlight: true },
-                width: Browser.isDevice ? '100%' : '75%',
-                title: 'Weather Data',
-
-            });
-            const chartElement: HTMLElement = container.querySelector('.chart-container');
-            chart.appendTo(chartElement);
+                }, 0);
+                return '<div class="chart-container"></div>';
+            }
         }
     });
 
+    function mountWeatherChart(container: HTMLElement, args: any): void {
+        const chart: Chart = new Chart({
+            primaryXAxis: {
+                valueType: 'Category',
+                majorGridLines: { width: 0 },
+                minorGridLines: { width: 0 },
+                majorTickLines: { width: 0 }
+            },
+            primaryYAxis: {
+                minimum: 0, maximum: 100, interval: 20,
+                lineStyle: { width: 0 },
+                labelFormat: '{value}°F', majorTickLines: { width: 0 }
+            },
+            chartArea: {
+                border: {
+                    width: 0
+                }
+            },
+            axes: [
+                {
+                    majorGridLines: { width: 0 },
+                    rowIndex: 0, opposedPosition: true,
+                    lineStyle: { width: 0 },
+                    minimum: 24, maximum: 36, interval: 2,
+                    name: 'yAxis',
+                    labelFormat: '{value}°C',
+                    majorTickLines: { width: 0 }
+                }
+            ],
+            series: [
+                {
+                    type: 'Column',
+                    dataSource: args.columnData,
+                    width: 2,
+                    xName: 'x', yName: 'y',
+                    name: 'Germany', marker: { visible: true, height: 7, width: 7 }
+                },
+                {
+                    type: 'Spline',
+                    dataSource: args.splineData,
+                    xName: 'x', yName: 'y',
+                    width: 2, yAxisName: 'yAxis',
+                    name: 'Japan',
+                    marker: { visible: true, width: 7, height: 7, isFilled: true }
+                }
+            ],
+            legendSettings: {
+                visible: false
+            },
+            tooltip: { enable: true, enableHighlight: true },
+            width: Browser.isDevice ? '100%' : '75%',
+            title: 'Weather Data'
+        });
+
+        const chartElement: HTMLElement = container.querySelector('.chart-container') as HTMLElement;
+        chart.appendTo(chartElement);
+    }
+
     aiAssistView.appendTo('#aiAssistView');
+    showChart(aiAssistView, defaultPrompts[0]);
+
+    function showChart(view: any, prompt: any): void {
+        const tool: any = ((prompt && prompt.blocks) || []).filter((block: any) => {
+            return block && block.blockType === 'tool' && block.toolName === 'weather-chart';
+        })[0];
+        const state: any = view.runtime && view.runtime.getState && view.runtime.getState();
+        const thread: any = state && state.threads && state.threads.weather;
+        if (!tool || !thread) {
+            return;
+        }
+        Object.keys(thread.messages || {}).forEach((id: string) => {
+            const node: any = thread.messages[id];
+            if (!node || node.role !== 'assistant') {
+                return;
+            }
+            node.parts = node.parts || [];
+            if (node.parts.some((part: any) => part.type === 'ui')) {
+                return;
+            }
+            const textIndex: number = node.parts.findIndex((part: any) => part.type === 'text');
+            node.parts.splice(textIndex < 0 ? node.parts.length : textIndex + 1, 0, {
+                type: 'ui',
+                uiId: 'weather-chart-' + id,
+                status: 'submitted',
+                spec: {
+                    type: 'weather-chart',
+                    title: 'Weather Data',
+                    data: tool.props || {}
+                }
+            });
+        });
+        if (view.threadView && view.threadView.refresh) {
+            view.threadView.refresh();
+        }
+    }
+
+    async function onPromptRequest(args: PromptRequestEventArgs) {
+        abortController = new AbortController();
+        let foundPrompt = (defaultPromptResponseData || []).find((p: any) => p.prompt === args.prompt);
+        let result = await getOpenAIModelAssistview(args, abortController);
+        if (!result) {
+            return;
+        }
+        let responseHtml = result.response;
+        let planId = (aiAssistView as any).updatePlan({
+            title: 'Response plan',
+            items: [
+                { id: 'gather', text: 'Gather the answer', status: 'complete' },
+                { id: 'cite', text: 'Attach sources', status: 'complete' }
+            ]
+        });
+        if (planId) {
+            (aiAssistView as any).updatePlanItem(planId, 'cite', 'complete', 'Sources ready');
+        }
+        (aiAssistView as any).addCheckpoint('Response ready');
+        aiAssistView.addPromptResponse(responseHtml, true, {
+            sources: overviewWeatherSources,
+            usage: result.usage || overviewWeatherUsage,
+            suggestions: foundPrompt && foundPrompt.suggestions ? foundPrompt.suggestions : overviewSuggestions
+        });
+        aiAssistView.promptSuggestions = foundPrompt?.suggestions || overviewSuggestions || [];
+    }
+
+
+    function bannerContent(): string {
+        return `<div class="banner-content">
+                    <div class="e-icons e-assistview-icon"></div>
+                    <h3>AI Assistance</h3>
+                    <i>Ask anything. Create faster. Work smarter with AI.</i>
+                </div>`;
+    }
+
+    function stopAIResponse() {
+        if (abortController) {
+            abortController.abort();
+        }
+    }
 
     function getRandomResponse(regeneratedResponses: any) {
         if (Array.isArray(regeneratedResponses)) {
@@ -191,24 +351,4 @@ import { getAIResponse } from '../common/ai-service';
         return regeneratedResponses;
     }
 
-    function toolbarItemClicked(args: ToolbarItemClickedEventArgs) {
-        if (args.item.iconCss === 'e-icons e-refresh') {
-            aiAssistView.prompts = [];
-        }
-    }
-
-    async function onPromptRequest(args: PromptRequestEventArgs) {
-        abortController = new AbortController();
-        let foundPrompt = (defaultPromptResponseData || []).find((p: any) => p.prompt === args.prompt);
-        let responseHtml = await getAIResponse(args, abortController);
-
-        aiAssistView.addPromptResponse(responseHtml);
-        aiAssistView.promptSuggestions = foundPrompt?.suggestions || overviewSuggestions || [];
-    }
-
-	function stopAIResponse() {
-        if (abortController) {
-            abortController.abort();
-        }
-    }
 };

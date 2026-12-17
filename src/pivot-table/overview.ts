@@ -2,8 +2,7 @@ import { loadCultureFiles } from '../common/culture-loader';
 import {
     PivotView, FieldList, CalculatedField, Toolbar, RemoveReportArgs, ToolbarArgs,
     ConditionalFormatting, IDataSet, RenameReportArgs, SaveReportArgs, FetchReportArgs, LoadReportArgs, NumberFormatting,
-    VirtualScroll, Grouping, GroupingBar, DrillThrough, IAxisSet, PDFExport, ExcelExport
-} from '@syncfusion/ej2-pivotview';
+    VirtualScroll, Grouping, GroupingBar, DrillThrough, IAxisSet, PDFExport, ExcelExport, HtmlExport } from '@syncfusion/ej2-pivotview';
 import { enableRipple, select, createElement, Browser } from '@syncfusion/ej2-base';
 import { ILoadedEventArgs, ChartTheme } from '@syncfusion/ej2-charts';
 import * as data from './pivot-data/universitydata.json';
@@ -11,7 +10,7 @@ import { ExcelQueryCellInfoEventArgs } from '@syncfusion/ej2-grids';
 
 enableRipple(false);
 
-PivotView.Inject(FieldList, CalculatedField, Toolbar, ConditionalFormatting, NumberFormatting, VirtualScroll, Grouping, GroupingBar, DrillThrough, PDFExport, ExcelExport);
+PivotView.Inject(FieldList, CalculatedField, Toolbar, ConditionalFormatting, NumberFormatting, VirtualScroll, Grouping, GroupingBar, DrillThrough, PDFExport, ExcelExport, HtmlExport);
 
 /**
  * PivotView Overview Sample
@@ -200,6 +199,8 @@ let Universitydata: IDataSet[] = (data as any).data;
         allowConditionalFormatting: true,
         allowNumberFormatting: true,
         allowPdfExport: true,
+        allowHtmlExport: true,
+        allowImageExport: true,
         showToolbar: true,
         allowCalculatedField: true,
         enableVirtualization: true,
@@ -253,7 +254,8 @@ let Universitydata: IDataSet[] = (data as any).data;
                     'src': Universitydata[args.cellInfo.index[0]].logo as string,
                     'alt': args.cellInfo.formattedText as string + ' Image',
                     'width': '30',
-                    'height': '30'
+                    'height': '30',
+                    referrerpolicy: 'no-referrer'
                 },
             });
             let cellValue: Element = select('.e-cellvalue', args.targetCell);

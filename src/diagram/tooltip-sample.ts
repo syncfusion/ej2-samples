@@ -152,6 +152,7 @@ let diagram: Diagram;
         obj.style = { strokeWidth: 2 };
         return obj;
     }
+    let diagramCreated: boolean = false;
     //Initializes diagram control
     diagram = new Diagram({
         width: '100%', height: '560px', connectors: connectors, nodes: nodes,
@@ -161,6 +162,15 @@ let diagram: Diagram;
         tooltip: {
             content: getcontent(), position: 'TopLeft', relativeMode: 'Object',
             animation: { open: { effect: 'FadeZoomIn', delay: 100 }, close: { effect: 'FadeZoomOut', delay: 100 } }
+        },
+        created: () => {
+            diagramCreated = true;
+            diagram.fitToPage({ mode: 'Width' });
+        },
+        load: () => {
+            if (diagramCreated) {
+                setTimeout(() => diagram.fitToPage({ mode: 'Width' }), 100);
+            }
         }
     });
     diagram.appendTo('#diagram');
@@ -258,8 +268,6 @@ let diagram: Diagram;
         }
     });
     animation.appendTo('#duration');
-
-    diagram.fitToPage({ mode: 'Width' });
 
     //checkbox is used to enable or disable the isSticky Tooltip Property.
     let stickyMode: CheckBox = new CheckBox({

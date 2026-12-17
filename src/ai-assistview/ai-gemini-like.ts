@@ -15,8 +15,8 @@ import { getAIResponse } from '../common/ai-service';
     let isFirstPrompt = true;
 
     let geminiAIAssistView = new AIAssistView({
+        showConversationHistory: true,
         promptRequest: onPromptRequest,
-        promptChanged: toggleButtons,
         showHeader: false,
         promptPlaceholder: 'Ask Gemini',
         enableAttachments: true,
@@ -30,23 +30,6 @@ import { getAIResponse } from '../common/ai-service';
             saveUrl: 'https://ej2services.syncfusion.com/js/development/api/FileUploader/Save',
             removeUrl: 'https://ej2services.syncfusion.com/js/development/api/FileUploader/Remove'
         },
-        footerToolbarSettings: {
-            toolbarPosition: 'Bottom',
-            items: [
-                {
-                    iconCss: 'e-icons e-assist-attachment-icon',
-                    align: 'Left'
-                },
-                {
-                    align: 'Right',
-                    template: '<button id="custombtn">Fast</button>'
-                },
-                {
-                    iconCss: 'e-icons e-assist-speech-to-text',
-                    align: 'Right'
-                }
-            ]
-        }
     });
 
     geminiAIAssistView.appendTo('#gemini_aiassistview');
@@ -78,9 +61,9 @@ import { getAIResponse } from '../common/ai-service';
         let sendBtn = (geminiAIAssistView.element.querySelector('.e-assist-send') as any).parentElement;
         let audioBtn = geminiAIAssistView.element.querySelector('.e-assistview-speech-to-text');
 
-        let hasPrompt =
-            geminiAIAssistView.prompt &&
-            geminiAIAssistView.prompt.replace(/<br\s*\/?>/gi, '').replace(/&nbsp;/gi, '').replace(/\s+/g, '').trim();
+        let hasPrompt = false;
+            // geminiAIAssistView.prompt &&
+            // geminiAIAssistView.prompt.replace(/<br\s*\/?>/gi, '').replace(/&nbsp;/gi, '').replace(/\s+/g, '').trim();
 
         if (hasPrompt) {
             if (sendBtn) (sendBtn as any).style.display = 'block';
@@ -130,7 +113,7 @@ import { getAIResponse } from '../common/ai-service';
                 btnObj.content = args.item.text;
             }
         });
-        btnObj.appendTo('#custombtn');
+        // btnObj.appendTo('#custombtn');
         toggleButtons();
     }
 

@@ -1,0 +1,118 @@
+<div class="control-section">
+    <div class="feedback-aiassistview">
+        <div id="aiAssistView"></div>
+    </div>
+</div>
+<style>
+    .feedback-aiassistview {
+        height: 650px;
+        width: 65vw;
+        margin: 0 auto;
+    }
+    .feedback-aiassistview .banner-content .e-assistview-icon:before {
+        font-size: 35px;
+    }
+    @media only screen and (max-width: 750px) {
+        .feedback-aiassistview {
+            width: 100%;
+        }
+    }
+    /* Feedback popup - form view */
+    .assistview-feedback {
+        width: 360px;
+        height: 230px;
+        overflow: auto;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+    .feedback-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+    .feedback-message {
+        width: 100%;
+        min-height: 90px;
+        box-sizing: border-box;
+        background: transparent;
+        border: 1px solid #8f8f8f;
+        border-radius: 12px;
+        font-family: inherit;
+        padding: 12px;
+        resize: none;
+    }
+    .feedback-message::placeholder {
+        opacity: 0.65;
+    }
+    .feedback-message:focus {
+        border-color: #76b9ed;
+        outline: 1px solid #76b9ed;
+    }
+    .footer-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 20px;
+    }
+    .submit-host,
+    .cancel-host {
+        display: inline-block;
+    }
+    .fb-spinner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 24px 12px;
+        font-size: 13px;
+    }
+    .fb-spinner-target {
+        position: relative;
+        width: 16px;
+        height: 16px;
+        flex: 16px;
+    }
+    .fb-thanks {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 18px 14px;
+        font-size: 13px;
+    }
+    .fb-thanks-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #76b9ed;
+        color: #fff;
+        font-size: 14px;
+        line-height: 1;
+        flex-shrink: 0;
+    }
+</style>
+<div id="action-description">
+    <p>
+        This sample demonstrates the response feedback feature in the <code>AI AssistView</code> control.
+        Click the like or dislike icon on a response toolbar to open a feedback popup anchored to that
+        rating button and submit feedback from within the popup.
+    </p>
+</div>
+<div id="description">
+    <p>
+        In this example, the <a target="_blank" href="https://ej2.syncfusion.com/documentation/api/ai-assistview/index-default#feedbacksettings">feedbackSettings</a>
+        <code>enable</code> property is set to <code>true</code> and a custom <code>template</code> is
+        supplied. The popup is anchored to the originating like or dislike toolbar button and is
+        positioned with collision detection so it stays in view. The
+        <a target="_blank" href="https://ej2.syncfusion.com/documentation/api/ai-assistview#feedbackpopupopen">feedbackPopupOpen</a>
+        and <a target="_blank" href="https://ej2.syncfusion.com/documentation/api/ai-assistview#feedbackpopupclose">feedbackPopupClose</a>
+        events wire up the Submit and Cancel buttons inside the popup. The
+        <a target="_blank" href="https://ej2.syncfusion.com/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a>
+        customizes the banner content, <a target="_blank" href="https://ej2.syncfusion.com/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a>
+        offers AI prompt suggestions, and
+        <a target="_blank" href="https://ej2.syncfusion.com/documentation/api/ai-assistview#promptrequest">promptRequest</a>
+        handles prompt requests when triggered.
+    </p>
+</div>

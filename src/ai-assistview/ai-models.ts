@@ -5,7 +5,7 @@ import { DropDownList } from "@syncfusion/ej2-dropdowns";
 import { Button } from "@syncfusion/ej2-buttons";
 import { ListView } from "@syncfusion/ej2-lists";
 import { Toast } from "@syncfusion/ej2-notifications";
-import { getAIResponse } from '../common/ai-service';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 
 (window as any).default = (): void => {
     loadCultureFiles();
@@ -60,7 +60,14 @@ import { getAIResponse } from '../common/ai-service';
         updateBannerStyle();
         updateConversationName(args.prompt);
         abortController = new AbortController();
-        var response = selectedModel === 'openai' ? await getAIResponse(args, abortController) : '⚠️ Something went wrong while connecting to the AI service. Please check your API key.';
+        var response = '⚠️ Something went wrong while connecting to the AI service. Please check your API key.';
+        if (selectedModel === 'openai') {
+            var result = await getOpenAIModelAssistview(args, abortController);
+            if (!result) {
+                return;
+            }
+            response = result.response;
+        }
         aiAssistViewInst.addPromptResponse(response);
         checkAndUpdateLocalStorage();
     }
@@ -271,8 +278,8 @@ import { getAIResponse } from '../common/ai-service';
 
     // Instantiate the AIAssistView component and attach to DOM
     aiAssistViewInst = new AIAssistView({
+        showConversationHistory: true,
         bannerTemplate: bannerContent,
-        enableStreaming: true,
         promptSuggestions: suggestions,
         stopRespondingClick: stopAIResponse,
         promptRequest: promptRequest,
@@ -283,9 +290,6 @@ import { getAIResponse } from '../common/ai-service';
             saveUrl: 'https://services.syncfusion.com/js/production/api/FileUploader/Save',
             removeUrl: 'https://services.syncfusion.com/js/production/api/FileUploader/Remove'
         },
-        footerToolbarSettings: {
-            toolbarPosition: 'Bottom'
-        }
     });
     aiAssistViewInst.appendTo('#aiAssistView');
     const toggleButtonElement = document.getElementById('togglebtn') as HTMLButtonElement;

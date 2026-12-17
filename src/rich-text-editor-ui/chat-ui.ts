@@ -1,6 +1,6 @@
 import { loadCultureFiles } from '../common/culture-loader';
 import { ChatUI, MessageModel, UserModel } from '@syncfusion/ej2-interactive-chat';
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+import { RichTextEditorUI, basicExtension, slashCommandExtension, fontSizeExtension, codeBlockExtension, backgroundColorExtension, fontColorExtension, imageExtension, calloutExtension, checklistExtension, collapsibleExtension, tableExtension } from '@syncfusion/ej2-richtexteditor-ui';
 
 (window as any).default = (): void => {
     loadCultureFiles();
@@ -83,20 +83,23 @@ import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
             chatRTE = new RichTextEditorUI({
                 placeholder: 'Type a message...',
                 valueFormat: 'html',
-                slashCommandSettings: {
-                    enable: true
+                dialogSettings: {
+                    target: 'body'
                 },
+                extensions: [basicExtension, slashCommandExtension, fontSizeExtension, codeBlockExtension, backgroundColorExtension, fontColorExtension, imageExtension, calloutExtension, checklistExtension, collapsibleExtension, tableExtension],
                 toolbarSettings: {
                     position: 'Bottom',
-                    items: [ 'Bold', 'Italic', 'Underline', 'Strikethrough', '|', 'BulletFormatList', 'NumberFormatList', '|', 'Formats', 'FontColor', 'FontSize', 'BackgroundColor', '|', 'Quote', 'Link', 'CodeBlock', 'Image', '|',
+                    items: [ 'Bold', 'Italic', 'Underline', 'Strikethrough', '|', 'BulletFormatList', 'NumberFormatList', 'Checklist', '|', 'Formats', 'FontColor', 'FontSize', 'BackgroundColor', '|', 'Quote', 'Link', 'CodeBlock', 'Image', 'Table', '|',
                         {
                             align:'Right',
                             id: 'send_tbar',
                             tooltipText: 'Send Message',
                             actionId: 'sendMessage',
-                            prefixIcon: 'e-icons e-send' 
+                            prefixIcon: 'e-icons e-send',
+                            overflow: 'Show' 
                         }
-                    ]
+                    ],
+                    type: 'Expanded'
                 },
                 created: onCreate
             });

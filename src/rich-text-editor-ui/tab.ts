@@ -1,6 +1,6 @@
 import { loadCultureFiles } from '../common/culture-loader';
 import { Tab } from '@syncfusion/ej2-navigations';
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+import { RichTextEditorUI, basicExtension, alignmentExtension, backgroundColorExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, sourceCodeExtension, checklistExtension } from '@syncfusion/ej2-richtexteditor-ui';
 
 (window as any).default = (): void => {
     loadCultureFiles();
@@ -37,7 +37,13 @@ import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
     function initializeRTE(): void {
 
         const editor = new RichTextEditorUI({
-            placeholder: 'Type something'
+            placeholder: 'Type something',
+            toolbarSettings: {
+                items: [
+                    'Undo', 'Redo', '|', 'Bold', 'Italic', 'Underline', 'Strikethrough', 'Subscript', 'Superscript', '|', 'FontColor', 'BackgroundColor',  '|', 'Formats', 'Alignment', '|', 'Link', 'Image', 'Table' , '|', 'NumberedList', 'BulletList', 'Checklist', '|', 'Quote', 'SourceCode'
+                ]
+            },
+            extensions: [basicExtension, alignmentExtension, backgroundColorExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, sourceCodeExtension, checklistExtension]
         });
         editor.appendTo('#rte-container');
     }

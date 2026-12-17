@@ -1,4 +1,3 @@
-import { loadCultureFiles } from '../common/culture-loader';
 import { Button } from '@syncfusion/ej2-buttons';
 import { Sidebar, SidebarType } from '@syncfusion/ej2-navigations';
 import { enableRipple } from '@syncfusion/ej2-base';
@@ -9,7 +8,6 @@ enableRipple(false);
  * Sidebar properties sample.
  */
 (window as any).default = (): void => {
-    loadCultureFiles();
     // Specifies the toggle button for Sidebar open/close.
     let togglesidebar: Button = new Button({ 
         cssClass: 'e-primary inline-element right',

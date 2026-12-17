@@ -36,6 +36,7 @@ function getConnectorDefaults(connector: ConnectorModel): ConnectorModel {
 // tslint:disable-next-line:max-func-body-length
 (window as any).default = (): void => {
     loadCultureFiles();
+    let diagramCreated: boolean = false;
     //Initializes diagram control
     let diagram: Diagram = new Diagram({
         width: '100%', height: 580,
@@ -61,7 +62,12 @@ function getConnectorDefaults(connector: ConnectorModel): ConnectorModel {
         //Disables all interactions except zoom/pan
         tool: DiagramTools.ZoomPan,
         snapSettings: { constraints: 0 },
-        created: created
+        created: created,
+        load: () => {
+            if (diagramCreated) {
+                setTimeout(() => diagram.fitToPage({ mode: 'Width' }), 100);
+            }
+        }
     });
     diagram.appendTo('#diagram');
     
@@ -73,6 +79,7 @@ function getConnectorDefaults(connector: ConnectorModel): ConnectorModel {
     });
     checkBoxObj.appendTo('#checked');
     function created(): void {
+        diagramCreated = true;
         diagram.fitToPage({ mode: 'Width' });
     }
     //Click Event for Appearance of the layout.

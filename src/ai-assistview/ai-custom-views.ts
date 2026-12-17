@@ -4,7 +4,7 @@ import { AIAssistView } from "@syncfusion/ej2-interactive-chat";
 import { Button } from "@syncfusion/ej2-buttons";
 import { TextArea } from "@syncfusion/ej2-inputs";
 import { defaultPromptResponseData, defaultSuggestions  } from './promptResponseData';
-import { getAIResponse } from '../common/ai-service';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 
 /**
  * Custom views sample
@@ -12,9 +12,10 @@ import { getAIResponse } from '../common/ai-service';
 (window as any).default = (): void => {
     loadCultureFiles();
     let viewsAIAssistView: AIAssistView = new AIAssistView({
+        showConversationHistory: false,
         views: [
             {
-                type: 'Assist',
+                type: 'Custom',
                 name: "Prompt",
                 viewTemplate: promptViewContent
             },
@@ -27,9 +28,12 @@ import { getAIResponse } from '../common/ai-service';
             {
                 type: 'Custom',
                 name: 'Custom',
-                viewTemplate: '<div class="view-container"><h5>Custom view content</h5></div>'
+                viewTemplate: customViewContent
             }
         ],
+        layout: 'Full',
+        showHeader: true,
+        activeView: 1,
         created: onCreate
     });
     viewsAIAssistView.appendTo('#aiAssistView');
@@ -54,8 +58,12 @@ import { getAIResponse } from '../common/ai-service';
                 </div>`;
     }
 
+    function customViewContent() {
+        return `<div class="view-container"><h5>Custom view content</h5></div>`;
+    }
+
     async function updateResponseView(prompt: string) {
-        let responseView = viewsAIAssistView.element.querySelector('.view-container') as Element;
+        let responseView = viewsAIAssistView.element.querySelector('.response-view') as Element;
         let separatorElem = '<hr style="height: 1px;margin: 0;">';
         let responseItemElem = `<div class="responseItemContent e-card">
                                     <div class="response-header"><b>Prompt:</b> ${prompt}</div>${separatorElem}
@@ -77,8 +85,12 @@ import { getAIResponse } from '../common/ai-service';
         setTimeout( async() => {
             const abortController: AbortController = new AbortController();
             let args = { prompt: prompt };
-            let response = await getAIResponse(args, abortController);
-            (responseView as any).children[0].querySelector('.content').innerHTML = response;
+            let result = await getOpenAIModelAssistview(args, abortController);
+            generating = false;
+            if (!result) {
+                return;
+            }
+            (responseView as any).children[0].querySelector('.content').innerHTML = result.response;
             let copyBtn = responseView.children[0].querySelector('#copyBtn') as HTMLElement;
             copyBtn.classList.remove('e-skeleton', 'e-shimmer-wave');
             copyBtn.addEventListener('click', function(e) {
@@ -94,7 +106,21 @@ import { getAIResponse } from '../common/ai-service';
         }, 2000);
     }
 
+    function selectTab(index: number): void {
+        if (viewsAIAssistView.activeView !== index) {
+            viewsAIAssistView.activeView = index;
+            viewsAIAssistView.dataBind();
+        }
+    }
+
+    let created: boolean = false;
+    let generating: boolean = false;
+
     function onCreate() {
+        if (created) {
+            return;
+        }
+        created = true;
         let textareaObj: TextArea = new TextArea({
             placeholder: "Enter your prompt...",
             rows: 5,
@@ -109,20 +135,23 @@ import { getAIResponse } from '../common/ai-service';
         generateBtn.appendTo('#generateBtn');
         generateBtn.element.addEventListener('click', () => {
             let promptValue = textareaObj.value;
-            if (promptValue) {
+            if (promptValue && !generating) {
+                generating = true;
                 textareaObj.value = '';
                 generateBtn.disabled = true;
-                viewsAIAssistView.activeView = 1;
-                viewsAIAssistView.dataBind();   
                 updateResponseView(promptValue);
+                selectTab(2);
             }
         });
 
-        (viewsAIAssistView as any).element.querySelector('.view-container .suggestions').addEventListener('click', (e: any) => {
-            if ((e.target as any).classList.contains('suggestion-item')) {
-                textareaObj.value = (e.target as any).textContent;
-                generateBtn.disabled = false;
-            }
-        });
+        let suggestions = viewsAIAssistView.element.querySelector('.view-container .suggestions');
+        if (suggestions) {
+            suggestions.addEventListener('click', (e: any) => {
+                if ((e.target as any).classList.contains('suggestion-item')) {
+                    textareaObj.value = (e.target as any).textContent;
+                    generateBtn.disabled = false;
+                }
+            });
+        }
     }
 };

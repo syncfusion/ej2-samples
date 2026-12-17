@@ -49,6 +49,7 @@ function connectorDefaults(connector: ConnectorModel): ConnectorModel {
 // tslint:disable-next-line:max-func-body-length
 (window as any).default = (): void => {
     loadCultureFiles();
+    let diagramCreated: boolean = false;
     //Initializes the nodes for the diagram
     let diagram: Diagram = new Diagram({
         width: '100%', height: '499px', snapSettings: { constraints: SnapConstraints.None },
@@ -73,7 +74,13 @@ function connectorDefaults(connector: ConnectorModel): ConnectorModel {
         getNodeDefaults: nodeDefaults,
         getConnectorDefaults: connectorDefaults,
         created: function(){
+            diagramCreated = true;
             diagram.fitToPage();
+        },
+        load: () => {
+            if (diagramCreated) {
+                setTimeout(() => diagram.fitToPage(), 100);
+            }
         }
     });
     diagram.appendTo('#diagram');

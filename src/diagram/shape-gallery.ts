@@ -186,11 +186,20 @@ function getNodes(): NodeModel[] {
 (window as any).default = (): void => {
     loadCultureFiles();
     let objects: NodeModel[] = getNodes();
+    let diagramCreated: boolean = false;
     //Initialize diagram control
     let diagram: Diagram = new Diagram({
         width: '100%', height: '800px', snapSettings: { constraints: SnapConstraints.None },
         nodes: objects,
+        created: () => {
+            diagramCreated = true;
+            diagram.fitToPage({ mode: 'Height' });
+        },
+        load: () => {
+            if (diagramCreated) {
+                setTimeout(() => diagram.fitToPage({ mode: 'Height' }), 100);
+            }
+        }
     });
     diagram.appendTo('#diagram');
-    diagram.fitToPage({ mode: 'Height' });
 };

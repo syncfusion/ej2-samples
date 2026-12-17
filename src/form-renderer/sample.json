@@ -2,7 +2,7 @@
     "name": "Form Renderer",
     "directory": "form-renderer",
     "category": "Forms",
-    "type": "preview",
+    "type": "update",
     "samples": [
         {
             "url": "default",
@@ -25,7 +25,6 @@
             "name": "Custom Components",
             "description": "This example demonstrates the custom components rendering in the Form Renderer component.",
             "category": "Form Renderer",
-            "type": "new",
             "api": {
                 "FormRenderer": [
                     "schema"
@@ -35,6 +34,23 @@
                 { "displayName": "custom-components.html", "path":"src/form-renderer/custom-components.html" },
                 { "displayName": "custom-components.ts", "path":"src/form-renderer/custom-components.ts" },
                 { "displayName": "datasource.ts", "path":"src/form-renderer/datasource.ts" }
+            ]
+        },
+        {
+            "url": "multi-page-wizard",
+            "name": "Multi-Page Wizard",
+            "description": "This example demonstrates a multi-page wizard form with progress tracking in the Form Renderer component.",
+            "category": "Form Renderer",
+            "type": "new",
+            "api": {
+                "FormRenderer": [
+                    "schema"
+                ]
+            },
+            "sourceFiles": [
+                { "displayName": "multi-page-wizard.html", "path": "src/form-renderer/multi-page-wizard.html" },
+                { "displayName": "multi-page-wizard.ts", "path": "src/form-renderer/multi-page-wizard.ts" },
+                { "displayName": "datasource.ts", "path": "src/form-renderer/datasource.ts" }
             ]
         }
     ],

@@ -1,5 +1,5 @@
 import { loadCultureFiles } from '../common/culture-loader';
-import { PivotView, IDataSet, PivotEngine, DataSourceType, OlapEngine, FieldList, CalculatedField, ConditionalFormatting, NumberFormatting, PDFExport, ExcelExport, Toolbar } from '@syncfusion/ej2-pivotview';
+import { PivotView, IDataSet, PivotEngine, DataSourceType, OlapEngine, FieldList, CalculatedField, ConditionalFormatting, NumberFormatting, PDFExport, ExcelExport, HtmlExport, Toolbar } from '@syncfusion/ej2-pivotview';
 import { Browser, enableRipple } from '@syncfusion/ej2-base';
 import * as pivotData from './pivot-data/Pivot_Data.json';
 import { Dialog, DialogUtility } from '@syncfusion/ej2-popups';
@@ -9,7 +9,7 @@ import { Menu } from '@syncfusion/ej2-navigations';
 import { DataSourceSettingsModel } from '@syncfusion/ej2-pivotview/src/model/datasourcesettings-model';
 enableRipple(false);
 
-PivotView.Inject(FieldList, CalculatedField, Toolbar, ConditionalFormatting, NumberFormatting, PDFExport, ExcelExport);
+PivotView.Inject(FieldList, CalculatedField, Toolbar, ConditionalFormatting, NumberFormatting, PDFExport, ExcelExport, HtmlExport);
 
 let Pivot_Data: IDataSet[] = (pivotData as any).data;
 (window as any).default = (): void => {
@@ -448,7 +448,7 @@ let Pivot_Data: IDataSet[] = (pivotData as any).data;
     function enginePopulated() {
         if (shouldAutoConfig && pivot) {
             shouldAutoConfig = false;
-            pivot.displayOption = { view: 'Both', primary: 'Table' };
+            pivot.displayOption = { view: 'Both', primary: pivot.displayOption.primary };
             if (!pivot.dataSourceSettings.values || pivot.dataSourceSettings.values.length === 0) {
                 if (pivot.pivotFieldListModule && pivot.pivotFieldListModule.dialogRenderer) {
                     pivot.pivotFieldListModule.dialogRenderer.onShowFieldList();
@@ -682,7 +682,7 @@ let Pivot_Data: IDataSet[] = (pivotData as any).data;
     }
 
     pivot = new PivotView({
-        height: 500, width: '100%', showFieldList: true, showToolbar: true, allowCalculatedField: true, allowPdfExport: true, allowExcelExport: true, allowNumberFormatting: true, allowConditionalFormatting: true, displayOption: { view: 'Both' }, gridSettings: { columnWidth: Browser.isDevice ? 100 : 120 }, toolbar: ['Grid', 'Chart', 'Export', 'SubTotal', 'GrandTotal', 'Formatting', 'FieldList'],
+        height: 500, width: '100%', showFieldList: true, showToolbar: true, allowCalculatedField: true, allowPdfExport: true, allowExcelExport: true, allowHtmlExport: true, allowImageExport: true, allowNumberFormatting: true, allowConditionalFormatting: true, displayOption: { view: 'Both' }, gridSettings: { columnWidth: Browser.isDevice ? 100 : 120 }, toolbar: ['Grid', 'Chart', 'Export', 'SubTotal', 'GrandTotal', 'Formatting', 'FieldList'],
         dataSourceSettings: { type: 'JSON', dataSource: Pivot_Data, expandAll: false, filters: [], drilledMembers: [{ name: 'Country', items: ['France'] }], formatSettings: [{ name: 'Amount', format: 'C0' }], rows: [{ name: 'Country' }, { name: 'Products' }], columns: [{ name: 'Year', caption: 'Production Year' }, { name: 'Quarter' }], values: [{ name: 'Sold', caption: 'Units Sold' }, { name: 'Amount', caption: 'Sold Amount' }] },
         toolbarRender: toolbarRender, dataBound: dataBound, enginePopulated: enginePopulated
     });

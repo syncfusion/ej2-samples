@@ -1,0 +1,31 @@
+<div class="control-section">
+    <div class="checkpoints-aiassistview">
+        <div id="aiAssistView"></div>
+    </div>
+</div>
+
+<style>
+.checkpoints-aiassistview {
+    height: 620px;
+    width: 70vw;
+    margin: 0 auto;
+}
+
+.checkpoints-aiassistview .banner-content .e-redo:before {
+    font-size: 35px;
+}
+
+@media only screen and (max-width: 750px) {
+    .checkpoints-aiassistview {
+        width: 100%;
+    }
+}
+</style>
+
+<div id="action-description">
+    <p>This sample demonstrates checkpoints in the AI AssistView control. A restore point is recorded before each README edit, and Restore puts the document back.</p>
+</div>
+<div id="description">
+    <p>In this example, send a suggestion to edit an in-memory README. <code>addCheckpoint</code> saves the document before each change, and <code>addDiff</code> shows the edit. <code>showCheckpoints</code> and <code>showHeader</code> keep those restore points available from the header. Restore raises <code>checkpointRestore</code>, which writes the saved text back. The assistant reply comes from the AI service through <code>addPromptResponse</code>.</p>
+    <p><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptrequest">promptRequest</a> handles the prompt, and <code>stopRespondingClick</code> aborts the request. <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner, and <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> offers the README edits. <code>conversationStorage</code> set to <code>Memory</code> keeps the conversation for the session.</p>
+</div>

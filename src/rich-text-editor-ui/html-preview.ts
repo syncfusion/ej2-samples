@@ -1,12 +1,12 @@
 import { loadCultureFiles } from '../common/culture-loader';
 import { Browser } from '@syncfusion/ej2-base';
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+import { RichTextEditorUI, basicExtension, fontFamilyExtension, fontSizeExtension, indentOutdentExtension, backgroundColorExtension, fontColorExtension, imageExtension, tableExtension, checklistExtension } from '@syncfusion/ej2-richtexteditor-ui';
 import { Splitter } from '@syncfusion/ej2-layouts';
 import * as CodeMirror from 'codemirror';
 import 'codemirror/mode/javascript/javascript';
 import 'codemirror/mode/css/css.js';
 import 'codemirror/mode/htmlmixed/htmlmixed.js';
-import { ToastUtility } from '@syncfusion/ej2/notifications';
+import { ToastUtility } from '@syncfusion/ej2-notifications';
 
 (window as any).default = (): void => {
     loadCultureFiles();
@@ -29,19 +29,23 @@ import { ToastUtility } from '@syncfusion/ej2/notifications';
     valueFormat: 'html',
     value: '<h3>Welcome to the HTML real-time live editor!</h3><p>Create and edit the valid HTML code simply! You don\'t worry about the HTML syntax to format your text content. The WYSIWYG editor (left side view) provided the toolbar to make format text and insert images, tables, and more options.</p><h4>Don\'t worry about syntax</h4><p>The content editing works bi-directional, you can write the HTML code on the right-side view (code view), and changes will reflect in the WYSIWYG editor.</p>',
     toolbarSettings: {
-      enableFloating: false,
-      items: [
-        'Bold', 'Italic', 'Underline',
-        'FontName', 'FontSize', 'FontColor', 'BackgroundColor',
-        'Formats',
-        'Outdent', 'Indent',
-        'Link', 'Image', 'Table', '|', 'Undo', 'Redo'
-      ]
+        enableFloating: false,
+        items: [
+            'Bold', 'Italic', 'Underline',
+            'FontName', 'FontSize',
+            'FontColor', 'BackgroundColor',
+            'Formats',
+            'Outdent', 'Indent',
+            'Link', 'Image', 'Table',
+            'NumberedList', 'BulletList', 'Checklist',
+            '|', 'Undo', 'Redo'
+        ]
     },
     saveInterval: 1,
-    actionComplete: syncEditorToCodeMirror,
+    commandExecuted: syncEditorToCodeMirror,
     change: syncEditorToCodeMirror,
     created: initializeCodeMirror,
+    extensions: [basicExtension, fontFamilyExtension, fontSizeExtension, indentOutdentExtension, backgroundColorExtension, fontColorExtension, imageExtension, tableExtension, checklistExtension]
   });
   editor.appendTo('#editor');
 

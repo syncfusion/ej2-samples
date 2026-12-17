@@ -2,9 +2,9 @@ import { loadCultureFiles } from '../common/culture-loader';
 import { Grid, Filter, Page, Selection, ColumnModel, CheckBoxChangeEventArgs, DataStateChangeEventArgs, Sorts } from '@syncfusion/ej2-grids';
 import { CheckBox } from '@syncfusion/ej2-buttons';
 import { ChangeEventArgs, DropDownList } from '@syncfusion/ej2-dropdowns';
-import { AdaptorOptions, DataManager, DataResult, ODataV4Adaptor, Query, UrlAdaptor, WebApiAdaptor } from '@syncfusion/ej2/data';
-import { addClass, Ajax, removeClass } from '@syncfusion/ej2/base';
-import { TextBox } from '@syncfusion/ej2/inputs';
+import { AdaptorOptions, DataManager, DataResult, ODataV4Adaptor, Query, UrlAdaptor, WebApiAdaptor } from '@syncfusion/ej2-data';
+import { addClass, Ajax, removeClass } from '@syncfusion/ej2-base';
+import { TextBox } from '@syncfusion/ej2-inputs';
 
 Grid.Inject(Filter, Page, Selection);
 

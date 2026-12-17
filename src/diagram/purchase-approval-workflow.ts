@@ -540,6 +540,14 @@ import {
     });
   }
 
+  function setSubmitDisabled(disabled: boolean): void {
+    byId<HTMLButtonElement>('submitRequest').disabled = disabled;
+  }
+
+  function setResetDisabled(disabled: boolean): void {
+    byId<HTMLButtonElement>('resetWorkflow').disabled = disabled;
+  }
+
   // Submit the request and run the budget approval step.
   async function submitRequest(): Promise<void> {
     const errors = validateRequest();
@@ -548,10 +556,11 @@ import {
 
     clearPendingWork();
     setInputsDisabled(true);
+    setResetDisabled(false);
     setStatus('request', 'approved', 'Submitted');
     setConnector('request-budget', 'active');
     setStatus('budget', 'active', 'Checking budget');
-    byId<HTMLButtonElement>('submitRequest').disabled = true;
+    setSubmitDisabled(true);
     byId<HTMLElement>('workflowMessage').textContent =
       'Checking the available budget before requesting manager approval…';
 
@@ -633,6 +642,8 @@ import {
   // Return the diagram and form to the initial draft state.
   function resetWorkflow(): void {
     clearPendingWork();
+    setResetDisabled(true);
+    setSubmitDisabled(false);
     stage = 'draft';
     rejectionReason = undefined;
     setInputsDisabled(false);
@@ -644,7 +655,6 @@ import {
     refreshAllContent();
     diagram.select([getNode('request')]);
     updateManagerHandles();
-    byId<HTMLButtonElement>('submitRequest').disabled = false;
     byId<HTMLElement>('workflowMessage').textContent =
       'Enter the request details, then submit it for manager approval.';
   }

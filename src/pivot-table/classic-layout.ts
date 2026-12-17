@@ -1,5 +1,5 @@
 import { loadCultureFiles } from '../common/culture-loader';
-import { PivotView, IDataSet, Toolbar, PDFExport, ExcelExport, FieldList } from '@syncfusion/ej2-pivotview';
+import { PivotView, IDataSet, Toolbar, PDFExport, ExcelExport, FieldList, HtmlExport } from '@syncfusion/ej2-pivotview';
 import { Browser, enableRipple } from '@syncfusion/ej2-base';
 import * as pivotData from './pivot-data/Pivot_Data.json';
 import { ChangeEventArgs, Switch } from '@syncfusion/ej2-buttons';
@@ -11,7 +11,7 @@ enableRipple(false);
 /**
  * PivotView Tabular Layout Sample.
  */
-PivotView.Inject(FieldList, Toolbar, PDFExport, ExcelExport);
+PivotView.Inject(FieldList, Toolbar, PDFExport, ExcelExport, HtmlExport);
 let Pivot_Data: IDataSet[] = (pivotData as any).data;
 (window as any).default = (): void => {
     loadCultureFiles();
@@ -38,6 +38,8 @@ let Pivot_Data: IDataSet[] = (pivotData as any).data;
         toolbar: ['Export', 'FieldList'],
         allowExcelExport: true,
         allowPdfExport: true,
+        allowHtmlExport: true,
+        allowImageExport: true,
         gridSettings: {
             columnWidth: Browser.isDevice ? 100 : 120,
             layout: 'Tabular'

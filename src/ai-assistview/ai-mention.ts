@@ -1,5 +1,5 @@
 import { loadCultureFiles } from '../common/culture-loader';
-import { AIAssistView, PromptRequestEventArgs, ToolbarItemClickedEventArgs } from "@syncfusion/ej2-interactive-chat";
+import { AIAssistView, PromptRequestEventArgs } from "@syncfusion/ej2-interactive-chat";
 import { mentionSuggestions, agentPrompts, commandPrompts } from './mentionData';
 import { getAIResponse } from '../common/ai-service';
 
@@ -37,16 +37,11 @@ import { getAIResponse } from '../common/ai-service';
     ];
 
     let mentionAIAssistView: AIAssistView = new AIAssistView({
+        showConversationHistory: true,
         promptPlaceholder: "Type a prompt and use '/' for commands or '@' for agents...",
         bannerTemplate: '#bannerContent',
         promptSuggestions: mentionSuggestions,
-        enableStreaming: true,
-        mentions: mentions,
         promptRequest: onPromptRequest,
-        toolbarSettings: {
-            items: [ { iconCss: 'e-icons e-refresh', align: 'Right' } ],
-            itemClicked: toolbarItemClicked
-        },
         stopRespondingClick: stopAIResponse
     });
     mentionAIAssistView.appendTo('#aiAssistView');
@@ -80,20 +75,13 @@ import { getAIResponse } from '../common/ai-service';
                 prompt: args.prompt,
                 systemPrompt: buildSystemPrompt((args as any).mentions || [])
             };
-            let response: any = await getAIResponse(aiArgs, abortController);
+            let reply: any = await getAIResponse(aiArgs, abortController);
+            let response: any = aiArgs.systemPrompt && reply?.response ? reply.response : reply;
             mentionAIAssistView.addPromptResponse(response);
         } catch (error) {
             mentionAIAssistView.addPromptResponse("We could not reach the AI service; please try again later.");
         }
         mentionAIAssistView.promptSuggestions = mentionSuggestions;
-    }
-
-    function toolbarItemClicked(args: ToolbarItemClickedEventArgs): void {
-        if (args.item.iconCss === 'e-icons e-refresh') {
-            mentionAIAssistView.prompts = [];
-            mentionAIAssistView.promptSuggestions = mentionSuggestions;
-            stopAIResponse();
-        }
     }
 
     function stopAIResponse(): void {

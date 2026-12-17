@@ -200,7 +200,7 @@ color:white;
 .fluent2-dark .copy-tooltip,
 .fluent2-dark .e-icons.copycode,
 .fluent2-dark #search-input-wrapper input,
-.tailwfluent2ind-dark #search-input-wrapper input::placeholder {
+.fluent2-dark #search-input-wrapper input::placeholder {
     color: #ffffff;
     background:  #1f1f1f;
 }
@@ -400,7 +400,6 @@ color:white;
     color:transparent;
 }
 
-.fluent2-dark .sf-axe-msg.e-message {
-    background-color: #1f1f1f;
-    border: 2px solid #3b3a39;
+.fluent2-dark .sdk-wrapper {
+    background:none;
 }

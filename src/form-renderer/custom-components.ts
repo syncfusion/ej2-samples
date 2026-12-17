@@ -89,18 +89,18 @@ import { contactForm } from './datasource';
     }
 
     function checkboxTemplate(args: any) {
-        const label: HTMLElement = document.createElement('label');
-        label.style.cssText = 'font-size: 14px; font-weight: 500;';
-        (label as HTMLLabelElement).htmlFor = 'form-renderer-control-' + args.fieldData.id;
-        const checkbox: HTMLElement = document.createElement('input');
-        checkbox.style.cssText = 'margin-right: 10px; height: 15px; width:15px;';
+        const label: HTMLLabelElement = document.createElement('label');
+        label.className = 'custom-checkbox';
+        label.htmlFor = 'form-renderer-control-' + args.fieldData.id;
+        const checkbox: HTMLInputElement = document.createElement('input');
         checkbox.id = 'form-renderer-control-' + args.fieldData.id;
-        (checkbox as HTMLInputElement).name = args.fieldData.name;
-        (checkbox as HTMLInputElement).type = 'checkbox';
-        checkbox.addEventListener('change', (event: Event) => { formRenderer.setFieldValue(args.fieldData.id, (event.target as HTMLTextAreaElement).value); });
+        checkbox.name = args.fieldData.name;
+        checkbox.type = 'checkbox';
+        checkbox.addEventListener('change', (event: Event) => { formRenderer.setFieldValue(args.fieldData.id, (event.target as HTMLInputElement).checked); });
         label.appendChild(checkbox);
-        const textNode: any = document.createTextNode(args.fieldData.label);
-        label.appendChild(textNode);
+        const labelText: HTMLSpanElement = document.createElement('span');
+        labelText.textContent = args.fieldData.label;
+        label.appendChild(labelText);
         return label;
     }
 

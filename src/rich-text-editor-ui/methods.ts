@@ -1,5 +1,5 @@
 import { loadCultureFiles } from '../common/culture-loader';
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+import { RichTextEditorUI, basicExtension, markdownExtension, backgroundColorExtension, fontColorExtension, tableExtension, checklistExtension, imageExtension, videoExtension, audioExtension } from '@syncfusion/ej2-richtexteditor-ui';
 
 (window as any).default = (): void => {
     loadCultureFiles();
@@ -10,10 +10,12 @@ import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
                 'Bold', 'Italic', 'Underline', '|',
                 'FontColor', 'BackgroundColor', '|',
                 'Formats', '|',
-                'NumberFormatList', 'BulletFormatList', '|',
+                'Link', 'Image', 'Video', 'Audio', 'Table' , '|',
+                'NumberFormatList', 'BulletFormatList', 'Checklist', '|',
                 'Undo', 'Redo'
             ]
-        }
+        },
+        extensions: [basicExtension, videoExtension, audioExtension, markdownExtension, backgroundColorExtension, fontColorExtension, tableExtension, checklistExtension, imageExtension]
     });
     editor.appendTo('#editor');
 
@@ -34,6 +36,9 @@ import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
         log(editor.getText());
     };
     
+    (document.getElementById('btn-getMarkdown') as HTMLButtonElement).onclick = (): void => {
+        log(editor.getMarkdown());
+    };
     (document.getElementById('btn-getDocument') as HTMLButtonElement).onclick = (): void => {
         log(editor.getDocument());
     };

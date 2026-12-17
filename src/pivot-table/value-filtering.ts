@@ -1,5 +1,5 @@
 import { loadCultureFiles } from '../common/culture-loader';
-import { PivotView, Operators, IDataSet } from '@syncfusion/ej2-pivotview';
+import { PivotView, Operators, IDataSet, TopBottomMode } from '@syncfusion/ej2-pivotview';
 import { DropDownList, ChangeEventArgs } from '@syncfusion/ej2-dropdowns';
 import { Button } from '@syncfusion/ej2-buttons';
 import { enableRipple } from '@syncfusion/ej2-base';
@@ -56,8 +56,9 @@ let Pivot_Data: IDataSet[] = (pivotData as any).data;
             if (fieldCollections[args.value as string]) {
                 measuresddl.value = fieldCollections[args.value as string].measure;
                 operatorddl.value = fieldCollections[args.value as string].condition;
+                modeddl.value = fieldCollections[args.value as string].mode || 'Items';
             } else {
-                setFilters(args.value as string, 'In_Stock', 'DoesNotEquals', '', '');
+                setFilters(args.value as string, 'In_Stock', 'DoesNotEquals', '', '', 'Items');
                 operatorddl.value = 'DoesNotEquals';
                 measuresddl.value = 'In_Stock';
             }
@@ -70,7 +71,7 @@ let Pivot_Data: IDataSet[] = (pivotData as any).data;
         value: 'In_Stock',
         width: '100%',
         change: (args: ChangeEventArgs) => {
-            setFilters(fieldsddl.value as string, args.value as string, operatorddl.value as Operators, valueInput1?.value?.toString(), valueInput2?.value?.toString());
+            setFilters(fieldsddl.value as string, args.value as string, operatorddl.value as Operators, valueInput1?.value?.toString(), valueInput2?.value?.toString(), modeddl?.value as string);
         }
     });
     measuresddl.appendTo('#value-measures');
@@ -83,15 +84,33 @@ let Pivot_Data: IDataSet[] = (pivotData as any).data;
             } else {
                 (document.querySelector('.input2cls') as HTMLElement).style.display = 'none';
             }
-            setFilters(fieldsddl.value as string, measuresddl.value as string, args.value as Operators, valueInput1?.value?.toString(), valueInput2?.value?.toString());
+            toggleMode(args.value as string);
+            setFilters(fieldsddl.value as string, measuresddl.value as string, args.value as Operators, valueInput1?.value?.toString(), valueInput2?.value?.toString(), modeddl?.value as string);
         }
     });
     operatorddl.appendTo('#value-conditions');
+    let modeddl: DropDownList = new DropDownList({
+        dataSource: [{ value: 'Items', text: 'Items' }, { value: 'Percent', text: 'Percentage' }, { value: 'Sum', text: 'Sum' }],
+        fields: { value: 'value', text: 'text' },
+        value: 'Items',
+        width: '100%',
+        change: (args: ChangeEventArgs) => {
+            valueInput1.placeholder = args.value === 'Percent' ? 'Example: 10 (1 to 100)' : args.value === 'Sum' ? 'Example: 20000' : 'Example: 5';
+            setFilters(fieldsddl.value as string, measuresddl.value as string, operatorddl.value as Operators, valueInput1?.value?.toString(), valueInput2?.value?.toString(), args.value as string);
+        }
+    });
+    modeddl.appendTo('#value-mode');
+    function isTopBottom(condition: string): boolean {
+        return condition === 'Top' || condition === 'Bottom';
+    }
+    function toggleMode(condition: string): void {
+        (document.querySelector('.modecls') as HTMLElement).style.display = isTopBottom(condition) ? '' : 'none';
+    }
     let valueInput1: NumericTextBox = new NumericTextBox({
         value: 0,
         placeholder: "Example: 9590",
         change: (e: NumericEventArgs) => {
-            setFilters(fieldsddl.value as string, measuresddl.value as string, operatorddl.value as Operators, e?.value?.toString(), valueInput2?.value?.toString());
+            setFilters(fieldsddl.value as string, measuresddl.value as string, operatorddl.value as Operators, e?.value?.toString(), valueInput2?.value?.toString(), modeddl?.value as string);
         },
         width: '100%'
     });
@@ -100,7 +119,7 @@ let Pivot_Data: IDataSet[] = (pivotData as any).data;
         value: 0,
         placeholder: "Example: 17500",
         change: (e: NumericEventArgs) => {
-            setFilters(fieldsddl.value as string, measuresddl.value as string, operatorddl.value as Operators, valueInput1?.value?.toString(), e?.value?.toString());
+            setFilters(fieldsddl.value as string, measuresddl.value as string, operatorddl.value as Operators, valueInput1?.value?.toString(), e?.value?.toString(), modeddl?.value as string);
         },
         width: '100%'
     });
@@ -113,14 +132,15 @@ let Pivot_Data: IDataSet[] = (pivotData as any).data;
     let clearBtn: Button = new Button();
     clearBtn.appendTo('#value-clear');
 
-    function setFilters(fieldName: string, measureName: string, condition: Operators, operand1: string, operand2: string) {
+    function setFilters(fieldName: string, measureName: string, condition: Operators, operand1: string, operand2: string, mode?: string) {
         fieldCollections[fieldName] = {
             name: fieldName,
             measure: measureName,
             type: 'Value',
             condition: condition,
             value1: operand1,
-            value2: operand2
+            value2: operand2,
+            mode: isTopBottom(condition) ? (mode || 'Items') as TopBottomMode : undefined
         };
     }
 
@@ -132,7 +152,8 @@ let Pivot_Data: IDataSet[] = (pivotData as any).data;
             measure: measuresddl.value as string,
             condition: operatorddl.value as Operators,
             value1: valueInput1.value === null ? '1' : valueInput1?.value?.toString(),
-            value2: valueInput2.value === null ? '1' : valueInput2?.value?.toString()
+            value2: valueInput2.value === null ? '1' : valueInput2?.value?.toString(),
+            mode: isTopBottom(operatorddl.value as string) ? modeddl.value as TopBottomMode : undefined
         }];
         pivotObj.dataSourceSettings.filterSettings = filterOptions;
     };

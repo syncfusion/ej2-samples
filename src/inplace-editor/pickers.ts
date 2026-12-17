@@ -3,10 +3,10 @@ import { loadCultureFiles } from '../common/culture-loader';
  * Sample of DatePicker,TimePicker,DateTimePicker and DateRangePicker which is intregrated with InPlaceEditor
  */
 
-import { InPlaceEditor, TimePicker, DateRangePicker, RenderMode } from '@syncfusion/ej2-inplace-editor';
+import { InPlaceEditor, DatePicker, DateTimePicker, TimePicker, DateRangePicker, RenderMode } from '@syncfusion/ej2-inplace-editor';
 import { DropDownList, ChangeEventArgs as DropDownChangeArgs } from '@syncfusion/ej2-dropdowns';
 
-InPlaceEditor.Inject(TimePicker, DateRangePicker);
+InPlaceEditor.Inject(DatePicker, DateTimePicker, TimePicker, DateRangePicker);
 (window as any).default = (): void => {
     loadCultureFiles();
     let dateObj: InPlaceEditor = new InPlaceEditor({

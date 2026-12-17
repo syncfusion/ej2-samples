@@ -1,24 +1,23 @@
+import { AIAssistView, PromptRequestEventArgs } from "@syncfusion/ej2-interactive-chat";
+import { Carousel } from "@syncfusion/ej2-navigations";
+import { DropDownButton } from "@syncfusion/ej2-splitbuttons";
+import { defaultPromptResponseData, defaultSuggestions } from './promptResponseData';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 import { loadCultureFiles } from '../common/culture-loader';
 
-import { AIAssistView, PromptRequestEventArgs } from "@syncfusion/ej2-interactive-chat";
-import { DropDownButton } from "@syncfusion/ej2-splitbuttons";
-import { Carousel } from "@syncfusion/ej2-navigations";
-import { defaultPromptResponseData, defaultSuggestions  } from './promptResponseData';
-import { getAIResponse } from '../common/ai-service';
-
-/**
- * Template sample
- */
 (window as any).default = (): void => {
     loadCultureFiles();
 
+
     let abortController: AbortController;
-    let templateAIAssistView: AIAssistView = new AIAssistView({
+    let templateAIAssistView = new AIAssistView({
+        showConversationHistory: true,
+        conversationStorage: 'Memory',
         bannerTemplate: bannerContent,
-        enableStreaming: true,
+        showResponseAvatar: false,
         promptItemTemplate: promptItemContent,
         responseItemTemplate: responseItemContent,
-        responseAnimationTemplate:responseAnimationContent,
+        responseAnimationTemplate: responseAnimationContent,
         promptSuggestionItemTemplate: suggestionItemContent,
         promptSuggestionsHeader: 'Hello! Ask Questions, to better understand how your prompt interacts with AI AssistView!',
         promptSuggestions: defaultSuggestions,
@@ -35,18 +34,21 @@ import { getAIResponse } from '../common/ai-service';
     async function onPromptRequest(args: PromptRequestEventArgs) {
         abortController = new AbortController();
         let foundPrompt = defaultPromptResponseData.find((promptObj: any) => promptObj.prompt === args.prompt);
-        var response = await getAIResponse(args, abortController);
-        templateAIAssistView.addPromptResponse(response);
+        let result = await getOpenAIModelAssistview(args, abortController);
+        if (!result) {
+            return;
+        }
+        templateAIAssistView.addPromptResponse(result.response);
         templateAIAssistView.promptSuggestions = foundPrompt?.suggestions || defaultSuggestions;
     }
 
-    function stopAIResponse() {
+    function stopAIResponse(): void {
         if (abortController) {
             abortController.abort();
         }
     }
 
-    function promptItemContent(ctx: any) {
+    function promptItemContent(ctx: any): string {
         let prompt = ctx.prompt.replace('<span class="e-icons e-circle-info"></span>', '');
         return `<div class="promptItemContent">
                     <div class="prompt-header">You
@@ -56,7 +58,7 @@ import { getAIResponse } from '../common/ai-service';
                 </div>`;
     }
 
-    function responseItemContent(ctx: any) {
+    function responseItemContent(ctx: any): string {
         return `<div class="responseItemContent">
                     <div class="response-header">
                         <span class="e-icons e-assistview-icon"></span>
@@ -66,7 +68,7 @@ import { getAIResponse } from '../common/ai-service';
                 </div>`;
     }
 
-    function responseAnimationContent(){
+    function responseAnimationContent(): string {
         return `<div class="assistview-loading-status">
                     <div class="assistview-grid-icon">
                         <span></span><span></span><span></span>
@@ -77,14 +79,14 @@ import { getAIResponse } from '../common/ai-service';
                 </div>`;
     }
 
-    function suggestionItemContent(ctx: any) {
+    function suggestionItemContent(ctx: any): string {
         return `<div class='suggestion-item active'>
                     <span class="e-icons e-circle-info"></span>
                     <div class="content">${ctx.promptSuggestion}</div>
                 </div>`;
     }
 
-    let carouselObj: Carousel = new Carousel({
+    let carouselObj = new Carousel({
         width: '100%',
         height: '60%',
         showIndicators: false,
@@ -108,17 +110,18 @@ import { getAIResponse } from '../common/ai-service';
         handleAction(e);
     });
 
-    function handleAction(e: any) {
+    function handleAction(e: any): void {
         let target = e.target;
         let prompt = '';
-        if ((target as any).tagName === 'IMG') {
-            prompt = (e.target as any).nextElementSibling.textContent as string;
-        } else if ((target as any).className === 'e-card-header') {
-            prompt = (e.target as any).textContent;
+        if (target.tagName === 'IMG') {
+            prompt = e.target.nextElementSibling.textContent;
+        } else if (target.className === 'e-card-header') {
+            prompt = e.target.textContent;
         }
         if (prompt)
             templateAIAssistView.executePrompt(prompt);
     };
+
 
     new DropDownButton({
         items: [
@@ -137,12 +140,12 @@ import { getAIResponse } from '../common/ai-service';
                 </div>`;
     }
 
-    function carouselTemplate(data: any): string {
+       function carouselTemplate(data: any): string {
         return `<div class="carousel-template">
                     <img src=${data.imagePath} />
                     <div class="e-card">
                         <div class="e-card-header">
-                            ${data.suggestion}
+                         ${data.suggestion}
                         </div>
                     </div>
                 </div>`;

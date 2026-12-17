@@ -1,5 +1,5 @@
 import { loadCultureFiles } from '../common/culture-loader';
-import { AIAssistView, PromptRequestEventArgs } from '@syncfusion/ej2-interactive-chat';
+import { AIAssistView, PromptRequestEventArgs, FooterToolbarSettingsModel } from '@syncfusion/ej2-interactive-chat';
 import { defaultPromptResponseData } from './promptResponseData';
 import { getAIResponse } from '../common/ai-service';
 
@@ -11,6 +11,7 @@ import { getAIResponse } from '../common/ai-service';
     let isFirstPrompt: boolean = true;
 
     const chatgptAIAssistView: AIAssistView = new AIAssistView({
+        showConversationHistory: true,
         promptRequest: onPromptRequest,
         showHeader: false,
         promptPlaceholder: 'Ask anything',
@@ -24,13 +25,7 @@ import { getAIResponse } from '../common/ai-service';
         },
         bannerTemplate: '#bannerContent',
         stopRespondingClick: stopAIResponse,
-        footerToolbarSettings: {
-            toolbarPosition: 'Inline',
-            items: [
-                { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left' },
-                { iconCss: 'e-icons e-assist-speech-to-text', align: 'Right' }
-            ]
-        }
+        footerToolbarSettings: { toolbarPosition: 'Inline' } as FooterToolbarSettingsModel
     });
 
     chatgptAIAssistView.appendTo('#chatgpt_aiassistview');

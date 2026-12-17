@@ -132,6 +132,7 @@ function applyNodeStyle(
         { id: 'connector5', sourceID: 'support', targetID: 'analysis' }
     ];
 
+    let diagramCreated: boolean = false;
     //Initializes diagram control
     diagram = new Diagram({
         width: '100%', height: '645px', nodes: nodes, connectors: connections,
@@ -141,6 +142,11 @@ function applyNodeStyle(
         getConnectorDefaults: getConnectorDefaults,
         snapSettings: { constraints: SnapConstraints.None },
         created: created,
+        load: () => {
+            if (diagramCreated) {
+                setTimeout(() => diagram.fitToPage({ mode: 'Width' }), 100);
+            }
+        },
          //Enable or disable the AspectRatio if multiple nodes or connectors is selected .
          selectionChange: function()
          {
@@ -155,6 +161,7 @@ function applyNodeStyle(
     });
     diagram.appendTo('#diagram');
     function created(): void {
+        diagramCreated = true;
         diagram.fitToPage({ mode: 'Width' });
     }
     //Click event for Appearance of the Property Panel

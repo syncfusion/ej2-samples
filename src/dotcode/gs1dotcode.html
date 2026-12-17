@@ -1,0 +1,166 @@
+<div class="col-lg-8 control-section" style="width: 64%">
+    <div class="content-wrapper" style="width: 100%; height: 550px;">
+        <div class="barcode-sample-preview gs1-dotcode-preview">
+            <div class="barcode-sample-preview-control">
+                <div id="barcode_gs1dotcode"></div>
+            </div>
+        </div>
+        <div id="invalid-message" class="errorMessage" role="alert" style="display: none;"></div>
+    </div>
+</div>
+
+<div class="col-lg-4 property-section" style="padding-right: 0px; padding-left:30px;">
+    <div class="property-panel-header">Properties</div>
+    <div id="propertypanel" class="e-remove-selection">
+    <div class="property-section-content">
+        <div class="row sb-child-row">
+            <div class="col-xs-2 top barcode-panel-left">Value</div>
+            <div class="col-xs-10 barcode-panel-left">
+                <input id="barcodeValue_gs1dotcode" type="text" />
+            </div>
+        </div>
+
+        <div class="row sb-child-row">
+            <div class="col-xs-2 top barcode-panel-left">Width</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <input id="width_gs1dotcode" type="text" />
+            </div>
+            <div class="col-xs-2 top barcode-panel-left">Height</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <input id="height_gs1dotcode" type="text" />
+            </div>
+        </div>
+
+        <div class="row sb-child-row">
+            <div class="col-xs-3 top barcode-panel-left">Display Text</div>
+            <div class="col-xs-9 barcode-panel-left">
+                <input id="displayText_gs1dotcode" type="text" />
+            </div>
+        </div>
+
+        <div class="row sb-child-row">
+            <div class="col-xs-6 barcode-panel-left">
+                <div class="col-xs-2 barcode-panel-left">
+                    <input id="textVisibility_gs1dotcode" type="checkbox" />
+                </div>
+                <div class="col-xs-10 barcode-panel-left">Text Visibility</div>
+            </div>
+            <div class="col-xs-6 barcode-panel-left">
+                <div class="col-xs-2 barcode-panel-left">
+                    <input id="svgMode_gs1dotcode" type="checkbox" />
+                </div>
+                <div class="col-xs-10 barcode-panel-left">SVG Mode</div>
+            </div>
+        </div>
+
+        <div class="row sb-child-row">
+            <div style="padding-top: 10px;">
+                <div class="col-xs-3 barcode-panel-left" style="padding-top: 5px;">BG Color</div>
+                <div class="col-xs-3 barcode-panel-left">
+                    <input id="bgColor_gs1dotcode" type="color" />
+                </div>
+                <div class="col-xs-3 barcode-panel-left" style="padding-top: 5px;">Fore Color</div>
+                <div class="col-xs-3 barcode-panel-left">
+                    <input id="foreColor_gs1dotcode" type="color" />
+                </div>
+            </div>
+        </div>
+
+        <div class="property-panel-header">Symbol Layout</div>
+        <div class="row sb-child-row">
+            <div class="col-xs-3 top barcode-panel-left">Columns</div>
+            <div class="col-xs-9 barcode-panel-left"><input type="text" id='columns_gs1dotcode' /></div>
+        </div>
+        <div class="property-panel-header">Margin</div>
+        <div class="row sb-child-row">
+            <div class="col-xs-2 top barcode-panel-left">Left</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <input id="marginLeft_gs1dotcode" type="text" />
+            </div>
+            <div class="col-xs-2 top barcode-panel-left">Right</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <input id="marginRight_gs1dotcode" type="text" />
+            </div>
+        </div>
+
+        <div class="row sb-child-row">
+            <div class="col-xs-2 top barcode-panel-left">Top</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <input id="marginTop_gs1dotcode" type="text" />
+            </div>
+            <div class="col-xs-2 top barcode-panel-left">Bottom</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <input id="marginBottom_gs1dotcode" type="text" />
+            </div>
+        </div>
+
+        <div class="row sb-child-row">
+            <div class="col-xs-6 top barcode-panel-left">
+                <button id="downloadButton_gs1dotcode">Download PNG</button>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates how to generate a GS1 DotCode barcode. It encodes GS1 application identifiers in a
+        compact dot-based matrix for dense packaging and traceability labels.</p>
+</div>
+<div id="description">
+    <p>Customize the barcode with the following options:</p>
+    <ul>
+        <li>GS1 data: Enable GS1 encoding and modify the element string in <code>value</code>.</li>
+        <li>Size: Adjust <code>width</code> and <code>height</code> to control the symbol dimensions.</li>
+        <li>Columns: Set <code>columns</code> to control the DotCode layout.</li>
+        <li>Colors: Set <code>backgroundColor</code> and <code>foreColor</code> to customize the symbol.</li>
+        <li>Text display: Edit <code>displayText.text</code> and toggle <code>displayText.visibility</code>.</li>
+        <li>Spacing: Adjust the left, right, top, and bottom values in <code>margin</code>.</li>
+        <li>Export: Use Download PNG to save the generated GS1 DotCode as an image.</li>
+    </ul>
+</div>
+
+<style>
+    .property-section-content .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .property-section-content .sb-child-row {
+        margin-top: 8px;
+    }
+
+    .property-section-content .barcode-panel-left {
+        padding-left: 0;
+    }
+
+    .property-section-content .top {
+        margin-top: 10px;
+    }
+
+    .barcode-sample-preview.gs1-dotcode-preview {
+        justify-content: center;
+        border: 2px solid lightgray;
+    }
+
+    .gs1-dotcode-preview .barcode-sample-preview-control {
+        width: max-content;
+        flex: 0 0 auto;
+        margin: 0 auto;
+    }
+
+    .gs1-dotcode-preview .barcode-sample-preview-control .e-control {
+        max-width: none;
+    }
+
+    @media (max-width: 767px) {
+        .control-section,
+        .property-section {
+            float: none;
+            width: 100% !important;
+            min-width: 0 !important;
+            padding-right: 15px !important;
+            padding-left: 15px !important;
+        }
+    }
+</style>

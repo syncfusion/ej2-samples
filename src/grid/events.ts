@@ -1,7 +1,7 @@
-import { loadCultureFiles } from '../common/culture-loader';
 import { Button } from '@syncfusion/ej2-buttons';
 import { Grid, Page, Selection, Reorder, Group, Sort, Filter } from '@syncfusion/ej2-grids';
 import { categoryData } from './data-source';
+import { loadCultureFiles } from '../common/culture-loader';
 
 Grid.Inject(Page, Selection, Reorder, Group, Sort, Filter);
 

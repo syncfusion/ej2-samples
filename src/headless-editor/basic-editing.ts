@@ -61,14 +61,13 @@ import { HeadlessEditor, basicExtensions } from '@syncfusion/ej2-headless-editor
                     }
                     refresh();
                 },
-        close: (): void => {
-            headlessEditor.focusView();
-        }
+                close: (): void => {
+                    headlessEditor.focusView();
+                }
             })
         },
         { id: 'horizontalRule', prefixIcon: 'e-icons e-horizontal-line', tooltipText: 'Horizontal Line', align: 'Left' },
         { id: 'blockquote', prefixIcon: 'e-icons e-blockquote', tooltipText: 'Blockquote (Ctrl+Alt+Q)', align: 'Left' },
-        { id: 'codeBlock', prefixIcon: 'e-icons e-preformat-code', tooltipText: 'Code Block (Ctrl+Alt+C)', align: 'Left' },
         {
             id: 'orderedList', type: 'Button', align: 'Left', tooltipText: 'Numbered List',
             template: new SplitButton({
@@ -84,9 +83,9 @@ import { HeadlessEditor, basicExtensions } from '@syncfusion/ej2-headless-editor
                 select: (args: any): void => {
                     const id: string = args.item?.id;
                     const value: string | undefined = orderedListTypeItems.find((i): boolean => i.id === id)?.value;
-                        if (value && headlessEditor.can().toggleOrderedList({ listStyleType: value })) {
-                            headlessEditor.commands.toggleOrderedList({ listStyleType: value });
-                        }
+                    if (value && headlessEditor.can().toggleOrderedList({ listStyleType: value })) {
+                        headlessEditor.commands.toggleOrderedList({ listStyleType: value });
+                    }
                     refresh();
                 },
                 close: (): void => {
@@ -110,7 +109,7 @@ import { HeadlessEditor, basicExtensions } from '@syncfusion/ej2-headless-editor
                     const id: string = args.item?.id;
                     const value: string | undefined = bulletListTypeItems.find((i): boolean => i.id === id)?.value;
                     if (value && headlessEditor.can().toggleBulletList({ listStyleType: value })) {
-                        headlessEditor.commands.setBulletListType({ listStyleType: value });
+                        headlessEditor.commands.toggleBulletList({ listStyleType: value });
                     }
                     refresh();
                 },
@@ -118,8 +117,7 @@ import { HeadlessEditor, basicExtensions } from '@syncfusion/ej2-headless-editor
                     headlessEditor.focusView();
                 }
             })
-        },
-        { id: 'taskList', prefixIcon: 'e-icons e-checklist', tooltipText: 'Task List', align: 'Left' }
+        }
     ] as any;
 
     //Toolbar
@@ -136,13 +134,16 @@ import { HeadlessEditor, basicExtensions } from '@syncfusion/ej2-headless-editor
                     headlessEditor.commands.redo();
                     break;
                 case 'bold':
-                    if (headlessEditor.can().toggleBold()) { headlessEditor.commands.toggleBold(); }
+                    if (headlessEditor.can().toggleBold({ removeWhenPresent: true })) 
+                        {headlessEditor.commands.toggleBold({ removeWhenPresent: true });}
                     break;
                 case 'italic':
-                    if (headlessEditor.can().toggleItalic()) { headlessEditor.commands.toggleItalic(); }
+                    if (headlessEditor.can().toggleItalic({ removeWhenPresent: true })) 
+                        {headlessEditor.commands.toggleItalic({ removeWhenPresent: true });}
                     break;
                 case 'underline':
-                    headlessEditor.commands.toggleUnderline();
+                    if (headlessEditor.can().toggleUnderline({ removeWhenPresent: true })) 
+                        {headlessEditor.commands.toggleUnderline({ removeWhenPresent: true });}
                     break;
                 case 'strikethrough':
                     headlessEditor.commands.toggleStrikethrough();
@@ -150,14 +151,8 @@ import { HeadlessEditor, basicExtensions } from '@syncfusion/ej2-headless-editor
                 case 'inlineCode':
                     headlessEditor.commands.toggleCodeMark();
                     break;
-                case 'taskList':
-                    headlessEditor.commands.toggleTaskList();
-                    break;
                 case 'blockquote':
                     headlessEditor.commands.toggleBlockQuote();
-                    break;
-                case 'codeBlock':
-                    headlessEditor.commands.toggleCodeBlock();
                     break;
                 case 'horizontalRule':
                     headlessEditor.commands.setHorizontalRule();
@@ -180,7 +175,11 @@ import { HeadlessEditor, basicExtensions } from '@syncfusion/ej2-headless-editor
         if (!headlessEditor) {
             return;
         }
-        const activeMarks: Set<string> = headlessEditor.getActiveMarks();
+        const activeMarks: Set<string> = new Set(
+            headlessEditor.getSelectionContext().marks
+                .filter((mark: { type: string; state: string }): boolean => mark.state === 'active')
+                .map((mark: { type: string }): string => mark.type)
+        );
         const markButtonMap: Record<string, string> = {
             'bold': 'bold',
             'italic': 'italic',
@@ -217,16 +216,16 @@ import { HeadlessEditor, basicExtensions } from '@syncfusion/ej2-headless-editor
         container.addEventListener('click', refresh);
         headlessEditor.on("selectionChanged", refresh);
         headlessEditor.on("documentChanged", (): void => {
-                if (toolbar && toolbar.items) {
-                    const cmds: any = headlessEditor?.can?.();
-                    if (cmds) {
-                        const undoItem: any = toolbar.items.find((item: any) => item.id === 'undo');
-                        const redoItem: any = toolbar.items.find((item: any) => item.id === 'redo');
-                        if (undoItem) { undoItem.disabled = !cmds.undo(); }
-                        if (redoItem) { redoItem.disabled = !cmds.redo(); }
-                    }
+            if (toolbar && toolbar.items) {
+                const cmds: any = headlessEditor?.can?.();
+                if (cmds) {
+                    const undoItem: any = toolbar.items.find((item: any) => item.id === 'undo');
+                    const redoItem: any = toolbar.items.find((item: any) => item.id === 'redo');
+                    if (undoItem) { undoItem.disabled = !cmds.undo(); }
+                    if (redoItem) { redoItem.disabled = !cmds.redo(); }
                 }
             }
+        }
         );
     }
 };

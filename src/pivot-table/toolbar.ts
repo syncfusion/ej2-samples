@@ -2,14 +2,13 @@ import { loadCultureFiles } from '../common/culture-loader';
 import {
     PivotView, FieldList, CalculatedField, Toolbar, RemoveReportArgs, ToolbarArgs,
     ConditionalFormatting, IDataSet, RenameReportArgs, SaveReportArgs, FetchReportArgs,
-    LoadReportArgs, NumberFormatting, PDFExport, ExcelExport
-} from '@syncfusion/ej2-pivotview';
+    LoadReportArgs, NumberFormatting, PDFExport, ExcelExport, HtmlExport } from '@syncfusion/ej2-pivotview';
 import { enableRipple } from '@syncfusion/ej2-base';
 import { ILoadedEventArgs, ChartTheme } from '@syncfusion/ej2-charts';
 import * as pivotData from './pivot-data/Pivot_Data.json';
 enableRipple(false);
 
-PivotView.Inject(FieldList, CalculatedField, Toolbar, ConditionalFormatting, NumberFormatting, PDFExport, ExcelExport);
+PivotView.Inject(FieldList, CalculatedField, Toolbar, ConditionalFormatting, NumberFormatting, PDFExport, ExcelExport, HtmlExport);
 
 /**
  * PivotView Toolbar Sample
@@ -116,11 +115,13 @@ let Pivot_Data: IDataSet[] = (pivotData as any).data;
 			});
 		},
         toolbar: ['New', 'Save', 'SaveAs', 'Rename', 'Remove', 'Load',
-        'Grid', 'Chart', 'Export', 'SubTotal', 'GrandTotal', 'Formatting', 'FieldList'],
+        'Grid', 'Chart', 'Export', 'SubTotal', 'GrandTotal', 'Formatting', 'FieldList', 'FullScreen'],
         allowExcelExport: true,
         allowConditionalFormatting: true,
         allowNumberFormatting: true,
         allowPdfExport: true,
+        allowHtmlExport: true,
+        allowImageExport: true,
         showToolbar: true,
         allowCalculatedField: true,
         displayOption: { view: 'Both' },

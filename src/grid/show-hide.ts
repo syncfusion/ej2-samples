@@ -1,8 +1,8 @@
-import { loadCultureFiles } from '../common/culture-loader';
 import { DropDownList, ChangeEventArgs } from '@syncfusion/ej2-dropdowns';
 import { Button } from '@syncfusion/ej2-buttons';
 import { Grid, Page, Selection, Column, Sort, Filter } from '@syncfusion/ej2-grids';
 import { categoryData } from './data-source';
+import { loadCultureFiles } from '../common/culture-loader';
 
 Grid.Inject(Page, Selection, Sort, Filter);
 /**

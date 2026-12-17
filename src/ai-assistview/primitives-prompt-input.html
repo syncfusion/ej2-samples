@@ -1,0 +1,156 @@
+<div class="col-lg-12 control-section">
+    <div class="primitive-prompt-input">
+        <div class="demo-layout">
+            <section class="demo-chat" aria-label="Chat">
+                <div class="demo-thread" id="thread" aria-live="polite">
+                    <p class="demo-empty" id="empty">Type a message, press Enter, attach a file, drop one on the card or try the microphone.</p>
+                </div>
+                <div id="prompt"></div>
+            </section>
+            <aside class="demo-side">
+                <section class="demo-panel" aria-label="Properties">
+                    <h5>Properties</h5>
+                    <div class="demo-controls">
+                        <label class="wide">mode
+                            <input type="text" id="mode" />
+                        </label>
+                        <label class="wide">status
+                            <input type="text" id="status" />
+                        </label>
+                        <label>maxLength <input type="number" id="maxLength" value="400" min="0" step="50"></label>
+                        <label>maxRows <input type="number" id="maxRows" value="8" min="1" max="20"></label>
+                        <input type="checkbox" id="disabled">
+                        <input type="checkbox" id="readonly">
+                        <input type="checkbox" id="showCounter" checked>
+                        <input type="checkbox" id="showDropzone">
+                        <input type="checkbox" id="showStop" checked>
+                        <input type="checkbox" id="submitOnEnter" checked>
+                        <input type="checkbox" id="allowDictation" checked>
+                        <input type="checkbox" id="enableRtl">
+                        <span class="wide"><input type="checkbox" id="failUpload"></span>
+                    </div>
+                    <div class="demo-actions">
+                        <button type="button" class="e-btn" id="addSamples">Add sample files</button>
+                        <button type="button" class="e-btn" id="addContext">Add context</button>
+                        <button type="button" class="e-btn" id="setValue">Set value</button>
+                        <button type="button" class="e-btn" id="clear">Clear</button>
+                        <button type="button" class="e-btn" id="focus">Focus</button>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates the Prompt Input primitive, a chat composer with attachments, context chips, toolbar items, dictation and a send-to-stop cycle.</p>
+</div>
+<div id="description">
+    <p>In this example, the <code>PromptInputPrimitive</code> is a composer with auto-grow, attachments with upload progress, context chips, toolbar items, dictation, drag and drop, a character counter and every event, such as <code>beforeSend</code>, <code>beforeStop</code> and <code>attachmentAdd</code>. The application owns <code>status</code>: send a message to see it move through Submitted and Streaming and back to Ready. The panel on the right changes the properties live.</p>
+</div>
+
+<style>
+    .primitive-prompt-input .demo-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 16px;
+        align-items: start;
+    }
+    .primitive-prompt-input .demo-chat {
+        display: grid;
+        grid-template-rows: minmax(260px, 1fr) auto;
+        gap: 12px;
+        min-width: 0;
+        padding: 12px;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+    }
+    .primitive-prompt-input .demo-thread {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-height: 260px;
+        max-height: 360px;
+        overflow-y: auto;
+    }
+    .primitive-prompt-input .demo-empty {
+        margin: auto;
+        font-size: 13px;
+        color: #777;
+        text-align: center;
+    }
+    .primitive-prompt-input .demo-msg {
+        max-width: 85%;
+        padding: 8px 12px;
+        border-radius: 12px;
+        font-size: 14px;
+        line-height: 20px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+    .primitive-prompt-input .demo-msg[data-role="user"] {
+        align-self: flex-end;
+        background: #e8e1f5;
+        color: #1c1b1f;
+    }
+    .primitive-prompt-input .demo-msg[data-role="assistant"] {
+        align-self: flex-start;
+        border: 1px solid #e0e0e0;
+    }
+    .primitive-prompt-input .demo-msg small {
+        display: block;
+        margin-top: 4px;
+        opacity: .7;
+        font-size: 12px;
+    }
+    .primitive-prompt-input .demo-side {
+        display: grid;
+        gap: 12px;
+        min-width: 0;
+    }
+    .primitive-prompt-input .demo-panel {
+        padding: 12px;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+    }
+    .primitive-prompt-input .demo-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 12px;
+        font-size: 13px;
+    }
+    .primitive-prompt-input .demo-controls label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+    }
+    .primitive-prompt-input .demo-controls .wide {
+        grid-column: 1 / -1;
+    }
+    .primitive-prompt-input .demo-controls select,
+    .primitive-prompt-input .demo-controls input[type="number"] {
+        min-width: 0;
+        flex: 1;
+    }
+    .primitive-prompt-input .demo-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+    }
+    .primitive-prompt-input .demo-footer {
+        font-size: 12px;
+        text-align: center;
+        opacity: .7;
+    }
+    .primitive-prompt-input .demo-header {
+        font-size: 12px;
+        opacity: .8;
+    }
+    @media (max-width: 860px) {
+        .primitive-prompt-input .demo-layout {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+</style>

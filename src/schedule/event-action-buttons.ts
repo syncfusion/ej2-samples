@@ -13,28 +13,31 @@ Schedule.Inject(Day, Week, Resize, DragAndDrop);
 
     let intl: Internationalization = new Internationalization();
 
-    function getTimeString(value: Date): string {
-        return intl.formatDate(value, { format: 'HH:mm' });
+    interface TemplateFunction extends Window {
+        getTimeString?: (value: Date | string) => string;
     }
+
+    (window as TemplateFunction).getTimeString = (value: Date | string): string => {
+        return intl.formatDate(new Date(value as any), { format: 'HH:mm' });
+    };
 
     let data: Object[] = <Object[]>extend([], (dataSource as any).actionEventData, null, true);
 
-    function eventTemplate(data: Record<string, any>): string {
-        return '<div class="custom-event">' +
-                    '<div class="event-subject">' +
-                        '<span class="event-title">' + data.Subject + '</span>' +
-                    '</div>' +
-                    '<div class="event-actions">' +
-                        '<button class="icon-btn edit-btn">' +
-                            '<span class="e-icons e-edit"></span>' +
-                        '</button>' +
-                        '<button class="icon-btn delete-btn">' +
-                            '<span class="e-icons e-trash"></span>' +
-                        '</button>' +
-                    '</div>' +
-                '</div>' +
-                '<div class="event-time">Time: ' + getTimeString(new Date(data.StartTime)) + ' - ' + getTimeString(new Date(data.EndTime)) + '</div>';
-    }
+    const eventTemplate: string =
+        '<div class="custom-event">' +
+            '<div class="event-subject">' +
+                '<span class="event-title">${Subject}</span>' +
+            '</div>' +
+            '<div class="event-actions">' +
+                '<button class="icon-btn edit-btn">' +
+                    '<span class="e-icons e-edit"></span>' +
+                '</button>' +
+                '<button class="icon-btn delete-btn">' +
+                    '<span class="e-icons e-trash"></span>' +
+                '</button>' +
+            '</div>' +
+        '</div>' +
+        '<div class="event-time">Time: ${getTimeString(StartTime)} - ${getTimeString(EndTime)}</div>';
 
     let scheduleObj: Schedule;
 

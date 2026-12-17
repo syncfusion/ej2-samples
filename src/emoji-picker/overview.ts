@@ -1,0 +1,49 @@
+import { loadCultureFiles } from '../common/culture-loader';
+import { EmojiPicker, EmojiSelectEventArgs, EmojiPickerItemModel } from '@syncfusion/ej2-emoji-picker';
+
+(window as any).default = (): void => {
+    loadCultureFiles();
+    let picker: EmojiPicker = new EmojiPicker({
+        select: (args: EmojiSelectEventArgs) => {
+            let item: EmojiPickerItemModel = args.item;
+            let emojiElement: HTMLElement = document.getElementById('overview-emoji');
+            let nameElement: HTMLElement = document.getElementById('overview-name');
+            let codeElement: HTMLElement = document.getElementById('overview-code');
+            let categoryElement: HTMLElement = document.getElementById('overview-category');
+            emojiElement.textContent = item.value;
+            emojiElement.classList.add('has-value');
+            nameElement.textContent = item.name;
+            codeElement.textContent = toCodePoints(item.value);
+            categoryElement.textContent = item.groupBy ? item.groupBy : 'Category';
+        }
+    });
+    picker.appendTo('#overview-picker');
+    // The component overwrites the host aria-label at render; reapply a meaningful label.
+    picker.element.setAttribute('aria-label', 'Choose an emoji');
+};
+
+/**
+ * Formats the Unicode code points of a value, handling surrogate pairs and variation selectors.
+ *
+ * @param {string} value - Selected emoji.
+ * @returns {string} - Code points such as "U+1F600" or "U+2764 U+FE0F".
+ */
+function toCodePoints(value: string): string {
+    let points: string[] = [];
+    for (let i: number = 0; i < value.length; i++) {
+        let code: number = value.charCodeAt(i);
+        if (code >= 0xD800 && code <= 0xDBFF && i + 1 < value.length) {
+            let next: number = value.charCodeAt(i + 1);
+            if (next >= 0xDC00 && next <= 0xDFFF) {
+                code = (code - 0xD800) * 0x400 + next - 0xDC00 + 0x10000;
+                i++;
+            }
+        }
+        let hex: string = code.toString(16).toUpperCase();
+        while (hex.length < 4) {
+            hex = '0' + hex;
+        }
+        points.push('U+' + hex);
+    }
+    return points.join(' ');
+}

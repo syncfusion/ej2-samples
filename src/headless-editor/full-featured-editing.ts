@@ -68,7 +68,7 @@ import * as data from './data/full-featured-editing.json';
         { id: 'font-size-48', text: '48', value: '48px' }
     ];
     const editorPaletteColors: string[] = [
-        'transparent', '#d9d9d9', '#dc2626', '#b45309', '#8a6d00', '#4c2496', '#365c0b', '#216b3a', '#205f57',
+        '#00000000', '#d9d9d9', '#dc2626', '#b45309', '#8a6d00', '#4c2496', '#365c0b', '#216b3a', '#205f57',
         '#21636b', '#1f6074', '#315b8c', '#37599c', '#384b8f', '#55358f', '#6d2d8c', '#92266d', '#a62c42',
         '#9e3232', '#70491f', '#6d5728', '#4f5b20', '#455568', '#505356', '#303b52'
     ];
@@ -435,13 +435,16 @@ import * as data from './data/full-featured-editing.json';
                     headlessEditor.commands.redo();
                     break;
                 case 'bold':
-                    if (headlessEditor.can().toggleBold()) { headlessEditor.commands.toggleBold(); }
+                    if (headlessEditor.can().toggleBold({ removeWhenPresent: true })) 
+                        {headlessEditor.commands.toggleBold({ removeWhenPresent: true });}
                     break;
                 case 'italic':
-                    if (headlessEditor.can().toggleItalic()) { headlessEditor.commands.toggleItalic(); }
+                    if (headlessEditor.can().toggleItalic({ removeWhenPresent: true })) 
+                        {headlessEditor.commands.toggleItalic({ removeWhenPresent: true });}
                     break;
                 case 'underline':
-                    headlessEditor.commands.toggleUnderline();
+                    if (headlessEditor.can().toggleUnderline({ removeWhenPresent: true })) 
+                        {headlessEditor.commands.toggleUnderline({ removeWhenPresent: true });}
                     break;
                 case 'strikethrough':
                     headlessEditor.commands.toggleStrikethrough();
@@ -523,7 +526,11 @@ import * as data from './data/full-featured-editing.json';
         if (!headlessEditor) {
             return;
         }
-        const activeMarks: Set<string> = headlessEditor.getActiveMarks();
+        const activeMarks: Set<string> = new Set(
+            headlessEditor.getSelectionContext().marks
+                .filter((mark: { type: string; state: string }): boolean =>mark.state === 'active')
+                .map((mark: { type: string }): string => mark.type)
+);
         const markButtonMap: Record<string, string> = {
             'bold': 'bold', 'italic': 'italic','underline': 'underline','strikethrough': 'strikethrough',
             'inlineCode': 'code', 'link': 'link', 'superscript': 'superscript', 'subscript': 'subscript'
@@ -573,8 +580,8 @@ import * as data from './data/full-featured-editing.json';
             const tableIcon: Element | null = document.querySelector('.e-toolbar .e-headless-dropdown .e-table');
             setToolbarItemEnabled(tableIcon ?? tableHost, inTable);
             if (tableMenu) { tableMenu.setProperties({ disabled: !inTable }); }
-            const img: any = headlessEditor.getSelectedImage?.() ?? headlessEditor.getSelectedNode?.();
-            const imageType: string | undefined = img?.node?.type?.name ?? img?.node?.type;
+            const selectedNode: any = headlessEditor.getSelectedNode?.();
+            const imageType: string | undefined = selectedNode?.node?.type?.name ?? selectedNode?.node?.type;
             const isImage: boolean = imageType === 'image' || imageType === 'imageInline';
             const imageHost: HTMLElement | null = document.getElementById('image-menu-items') as HTMLElement | null;
             const imageIcon: Element | null = document.querySelector('.e-toolbar .e-headless-dropdown .e-replace');
@@ -639,34 +646,22 @@ import * as data from './data/full-featured-editing.json';
                 headlessEditor.commands.toggleHeaderColumn();
                 break;
             case 'cell-align-left':
-                headlessEditor.commands.setCellAttribute({
-                    attribute: 'align',
-                    value: 'left'
-                });
+                headlessEditor.commands.setCellAttributes({align:'left'});
                 break;
             case 'cell-align-center':
-                headlessEditor.commands.setCellAttribute({
-                    attribute: 'align',
-                    value: 'center'
-                });
+                headlessEditor.commands.setCellAttributes({align:'center'});
                 break;
             case 'cell-align-right':
-                headlessEditor.commands.setCellAttribute({
-                    attribute: 'align',
-                    value: 'right'
-                });
+                headlessEditor.commands.setCellAttributes({align:'right'});
                 break;
             case 'cell-valign-top':
-                headlessEditor.commands.setCellAttribute({
-                    attribute: 'verticalAlign',
-                    value: 'top'
-                });
+                headlessEditor.commands.setCellAttributes({verticalAlign:'top'});
                 break;
             case 'cell-valign-middle':
-                headlessEditor.commands.setCellAttribute({ attribute: 'verticalAlign', value: 'middle' });
+                headlessEditor.commands.setCellAttributes({ verticalAlign:'middle' });
                 break;
             case 'cell-valign-bottom':
-                headlessEditor.commands.setCellAttribute({ attribute: 'verticalAlign', value: 'bottom' });
+                headlessEditor.commands.setCellAttributes({ verticalAlign:'bottom' });
                 break;
             case 'table-delete':
                 headlessEditor.commands.deleteTable();
@@ -677,7 +672,7 @@ import * as data from './data/full-featured-editing.json';
                     const attribute: string = parts[2];
                     const slug: string = parts.slice(3).join('-');
                     const value: string = cellColorValueBySlug[slug] ?? '';
-                    headlessEditor.commands.setCellAttribute({ attribute, value });
+                    headlessEditor.commands.setCellAttributes({[attribute]: value });
                 }
                 break;
             }
@@ -1034,8 +1029,15 @@ import * as data from './data/full-featured-editing.json';
         </div>
     </div>`;
     const readSelectedImageAttrs: () => Record<string, unknown> | null = (): Record<string, unknown> | null => {
-        const selected: any = headlessEditor.getSelectedImage?.() ?? headlessEditor.getSelectedNode?.();
-        return selected?.node?.attrs ? selected.node.attrs as Record<string, unknown> : null;
+    const selectedNode: any = headlessEditor.getSelectedNode?.();
+    const nodeType: string | undefined =
+        selectedNode?.node?.type?.name ?? selectedNode?.node?.type;
+
+    if ((nodeType === 'image' || nodeType === 'imageInline') &&
+        selectedNode?.node?.attrs) {
+        return selectedNode.node.attrs as Record<string, unknown>;
+    }
+    return null;
     };
     const readInputValue: (id: string) => string = (id: string): string =>
         ((document.getElementById(id) as HTMLInputElement | null)?.value ?? '').trim();

@@ -6,7 +6,7 @@ import { DropDownButton, MenuEventArgs } from "@syncfusion/ej2-splitbuttons";
 import { Sidebar } from "@syncfusion/ej2-navigations";
 import { Toast } from "@syncfusion/ej2-notifications";
 import { notionSuggestions, iconMapByIndex, modelIcons } from './promptResponseData';
-import { getAIResponse } from '../common/ai-service';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 
 
 (window as any).default = (): void => {
@@ -29,15 +29,14 @@ import { getAIResponse } from '../common/ai-service';
 
     let assistViews: AssistViewModel[] = [
         {
-            type: 'Assist',
             name: "New AI chat"
         }
     ];
 
     let defaultAIAssistView = new AIAssistView({
+        showConversationHistory: true,
         views: assistViews,
         promptSuggestions: notionSuggestions,
-        promptSuggestionItemTemplate: suggestionItemContent,
         promptRequest: onPromptRequest,
         stopRespondingClick: stopAIResponse,
         bannerTemplate: function () {
@@ -77,47 +76,6 @@ import { getAIResponse } from '../common/ai-service';
             ],
             itemClicked: toolbarItemClicked
         },
-        footerToolbarSettings: {
-            toolbarPosition: 'Bottom',
-            items: [
-                {
-                    iconCss: 'e-icons e-assist-attachment-icon',
-                    align: 'Left',
-                    tooltip: 'Attach File'
-                },
-                {
-                    align: 'Left',
-                    tooltip: 'Settings',
-                    template: '<button id="settings-icon"></button>'
-                },
-                {
-                    iconCss: 'e-icons e-edit',
-                    align: 'Left',
-                    tooltip: 'Edit access',
-                    visible: false
-                },
-                {
-                    iconCss: 'e-icons e-time-zone',
-                    align: 'Left',
-                    tooltip: 'Web access',
-                    visible: false
-                },
-                {
-                    align: 'Right',
-                    text: 'Auto',
-                    template: '<button id="custombtn">Auto</button>'
-                },
-                {
-                    iconCss: 'e-icons e-assist-speech-to-text',
-                    align: 'Right'
-                },
-                {
-                    iconCss: 'e-icons e-assist-send',
-                    align: 'Right'
-                }
-            ],
-            itemClick: footerToolbarItemClicked
-        },
         responseToolbarSettings: {
             items: [
                 {
@@ -135,7 +93,6 @@ import { getAIResponse } from '../common/ai-service';
             ]
         },
         enableAttachments: true,
-        enableStreaming: true,
         attachmentSettings: {
             saveUrl: 'https://services.syncfusion.com/js/production/api/FileUploader/Save',
             removeUrl: 'https://services.syncfusion.com/js/production/api/FileUploader/Remove'
@@ -177,7 +134,11 @@ import { getAIResponse } from '../common/ai-service';
             prompt: content,
             attachedFiles: args.attachedFiles || []
         };
-        defaultAIAssistView.addPromptResponse(await getAIResponse(modifiedArgs, abortController));
+        let result = await getOpenAIModelAssistview(modifiedArgs, abortController);
+        if (!result) {
+            return;
+        }
+        defaultAIAssistView.addPromptResponse(result.response);
         if (!isFirstSessionAdded && !activeSessionId) {
             createNewSession(true);
             isFirstSessionAdded = true;
@@ -203,12 +164,6 @@ import { getAIResponse } from '../common/ai-service';
             fabInst.element.style.display = '';
         } else if (args.item.iconCss === 'e-icons e-export') {
             toastObj.show();
-        }
-    }
-
-    function footerToolbarItemClicked(args: ToolbarItemClickedEventArgs) {
-        if (args.item.iconCss === 'e-icons e-edit' || args.item.iconCss === 'e-icons e-time-zone') {
-            settingsBtnObj.toggle();
         }
     }
 
@@ -461,18 +416,6 @@ import { getAIResponse } from '../common/ai-service';
                 hiddenClass(webIcon, visibilty);
             }
         }
-    }
-
-    function suggestionItemContent(ctx: any) {
-        let iconClass = iconMapByIndex[ctx.index] || '';
-        return `
-        <div class="suggestion-item active">
-                <span class="${iconClass} suggestion-icon"></span>
-                <span class="assist-suggestion-content">
-                ${ctx.promptSuggestion}
-                </span>
-            </div>
-        `;
     }
 
     function updateModelIcon(modelName: string) {

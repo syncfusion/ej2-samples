@@ -1,6 +1,7 @@
 import { loadCultureFiles } from '../common/culture-loader';
 import { splitTasksData } from './data-source';
 import { Gantt, Selection, DayMarkers, Toolbar, Edit, ContextMenu } from '@syncfusion/ej2-gantt';
+import { Switch } from '@syncfusion/ej2-buttons';
 
 /**
  * Split Tasks Gantt sample
@@ -42,6 +43,10 @@ Gantt.Inject(Selection, DayMarkers, Toolbar, Edit, ContextMenu);
             toolbar: ['Add', 'Edit', 'Update', 'Delete', 'Cancel', 'ExpandAll', 'CollapseAll'],
             enableContextMenu: true,
             allowSelection: true,
+            tooltipSettings: {
+                showTooltip: true,
+                showSegmentTooltip: true
+            },
             height: '650px',
             rowHeight: 46,
             taskbarHeight: 25,
@@ -58,4 +63,11 @@ Gantt.Inject(Selection, DayMarkers, Toolbar, Edit, ContextMenu);
             projectEndDate: new Date('04/20/2025')
         });
     gantt.appendTo('#SplitTasks');
+
+    let segmentTooltip: Switch = new Switch({ value: 'segmentTooltip', checked: true, change: segmentTooltipChange });
+    segmentTooltip.appendTo('#segmentTooltip');
+
+    function segmentTooltipChange(args: any) {
+        gantt.tooltipSettings.showSegmentTooltip = args.checked;
+    }
 };

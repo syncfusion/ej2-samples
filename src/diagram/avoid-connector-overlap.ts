@@ -256,16 +256,23 @@ Diagram.Inject(LineRouting, AvoidLineOverlapping, ConnectorEditing, Snapping);
 
     initDiagramModel();
 
+    let diagramCreated: boolean = false;
     diagram = new Diagram({
         width: '100%', height: '700px',
         nodes: nodes, connectors: connectors,
         tool: DiagramTools.ZoomPan,
         snapSettings: { constraints: SnapConstraints.None },
         constraints: DiagramConstraints.Default | DiagramConstraints.LineRouting | DiagramConstraints.AvoidLineOverlapping,
-        created: created
+        created: created,
+        load: () => {
+            if (diagramCreated) {
+                setTimeout(() => diagram.fitToPage(), 100);
+            }
+        }
     });
     diagram.appendTo('#diagram');
     function created() {
+        diagramCreated = true;
         diagram.fitToPage();
     }
 };

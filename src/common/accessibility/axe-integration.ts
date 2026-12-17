@@ -173,7 +173,6 @@ export async function runAxeReport(): Promise<void> {
             alert('Popup blocked');
             return;
         }
-
         win.document.open();
         win.document.write(`
 <!DOCTYPE html>
@@ -289,7 +288,6 @@ body.fluent2-highcontrast .metric-count {
 }
 </style>
 </head>
-
 <body>
 <div class="layout">
     <div class="left-panel">

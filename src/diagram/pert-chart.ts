@@ -77,6 +77,7 @@ function addRows(column: StackPanel, node: NodeModel): void {
 
 (window as any).default = (): void => {
     loadCultureFiles();
+    let diagramCreated: boolean = false;
     //Initializes diagram control
     let diagram: Diagram = new Diagram({
         width: '100%', height: '499px', snapSettings: { constraints: SnapConstraints.None },
@@ -97,8 +98,16 @@ function addRows(column: StackPanel, node: NodeModel): void {
         getConnectorDefaults: getConnectorDefaults,
         //used to customize template of the node.
         setNodeTemplate: setNodeTemplate,
-        tool: DiagramTools.ZoomPan
+        tool: DiagramTools.ZoomPan,
+        created: () => {
+            diagramCreated = true;
+            diagram.fitToPage();
+        },
+        load: () => {
+            if (diagramCreated) {
+                setTimeout(() => diagram.fitToPage(), 100);
+            }
+        }
     });
     diagram.appendTo('#diagram');
-    diagram.fitToPage();
 };

@@ -1,4 +1,4 @@
-import { EventRenderedArgs, View } from '@syncfusion/ej2-schedule';
+import { EventRenderedArgs, ResourceDetails, View } from '@syncfusion/ej2-schedule';
 
 /**
  * Schedule util
@@ -168,6 +168,21 @@ export function getReminderEvents(): Record<string, any>[] {
         EndTimezone: "UTC"
     }];
     return reminderEvents;
+}
+
+export function getEmployeeName(value: ResourceDetails): string {
+    return value.resourceData[value.resource.textField] as string;
+}
+
+export function getEmployeeImage(value: ResourceDetails): string {
+    const resourceName: string = getEmployeeName(value).toLowerCase();
+    return '<img class="employee-image" src="src/schedule/images/' + resourceName + '.png" alt="' + resourceName + '"/>';
+}
+
+export function getEmployeeDesignation(value: ResourceDetails): string {
+    const data: Record<string, any> = value.resourceData;
+    const field: string = (value.resource as Record<string, string>).designationField || 'Designation';
+    return (data[field] || data.designation) as string;
 }
 
 export function generateResourceData(startId: number, endId: number, text: string): Record<string, any>[] {

@@ -1,0 +1,149 @@
+<div class="col-lg-12 control-section">
+    <div class="content-wrapper">
+        <div id="Schedule"></div>
+        <div id="fixed-row-limit-toast"></div>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>
+        This demo showcases the Scheduler Frozen Rows capability with a dedicated Fav
+        column. Critical team members &mdash; managers and leads &mdash; remain pinned at the
+        top while the rest of the team scrolls independently, keeping high-priority
+        schedules always visible in large resource-oriented timeline layouts.
+    </p>
+</div>
+
+<div id="description">
+    <p>
+        In this example, the Scheduler opens in <code>TimelineWeek</code> view and also
+        supports <code>TimelineDay</code>. The Engineering Manager, Delivery Lead and
+        Product Manager are pinned by default, with a starred (<b>&#9733;</b>) Fav column
+        that visually distinguishes pinned resources from unpinned ones (<b>&#9734;</b>).
+        The <code>actionBegin</code> handler limits the pinned region to a maximum of 3 rows.
+    </p>
+    <p><b>How frozen rows work</b></p>
+    <p>
+        The <code>fixedField</code> of a resource collection maps to a boolean field
+        that marks rows to pin. The <code>group.fixedRows</code> settings control the
+        frozen region: <code>enable</code> turns it on or off,
+        <code>showSeparator</code> draws a separator between the two sections, and
+        <code>separatorTemplate</code> customises the separator content. The
+        <code>FixedRows</code> module (injected alongside the timeline views) is
+        required.
+    </p>
+    <p><b>Fav column and interactive pinning</b></p>
+    <p>
+        The resource header template includes a star icon: a filled star
+        (<b>&#9733;</b>) indicates a pinned resource, while an empty star
+        (<b>&#9734;</b>) indicates an unpinned resource. Clicking the star immediately
+        moves the resource between the frozen and scrollable sections without a page
+        refresh or loading indicator. The template context provides
+        <code>isFixed</code>, <code>canPin</code>, <code>canUnpin</code>,
+        <code>pin()</code> and <code>unpin()</code>.
+    </p>
+    <p><b>What stays consistent</b></p>
+    <p>
+        Frozen rows stay fixed while the rows below scroll vertically. Timeline headers
+        and appointments remain aligned between the two regions. Selection, the Quick
+        Info popup, event editor, drag-and-drop and resizing work identically in both
+        the frozen and scrollable areas. Switching between <code>TimelineDay</code> and
+        <code>TimelineWeek</code> keeps all pinned states intact.
+    </p>
+    <p>
+        For the complete JavaScript Scheduler overview, features, pricing and
+        documentation, visit our
+        <a href="https://www.syncfusion.com/scheduler-sdk/javascript-scheduler" target="_blank">
+            JavaScript Scheduler
+        </a>
+        page.
+    </p>
+</div>
+
+<style>
+    /* Resource header: fav star, avatar, name and designation. */
+    .frozen-rows-schedule .member-header {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        gap: 8px;
+        overflow: hidden;
+        padding: 0 4px;
+    }
+
+    /* Fav star column */
+    .frozen-rows-schedule .member-fav {
+        flex: 0 0 auto;
+        width: 22px;
+        font-size: 16px;
+        text-align: center;
+        cursor: pointer;
+        user-select: none;
+        line-height: 1;
+        color: #ccc;
+        transition: color 0.15s, transform 0.15s;
+    }
+
+    .frozen-rows-schedule .member-fav.pinned {
+        color: #f5a623;
+    }
+
+    .frozen-rows-schedule .member-fav:hover {
+        color: #f5a623;
+        transform: scale(1.25);
+    }
+
+    .frozen-rows-schedule .member-fav.pinned:hover {
+        color: #e8912d;
+    }
+
+    /* Avatar circle */
+    .frozen-rows-schedule .member-avatar {
+        flex: 0 0 auto;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Name + designation */
+    .frozen-rows-schedule .member-info {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        flex: 1 1 auto;
+        line-height: 1.3;
+    }
+
+    .frozen-rows-schedule .member-name {
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .frozen-rows-schedule .member-designation {
+        font-size: 10px;
+        opacity: 0.7;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /*
+     * Fixed region: a subtle shadow underneath makes the pinned block
+     * stand out from the scrolling rows.
+     */
+    .frozen-rows-schedule .e-fixed-wrap {
+        box-shadow: inset 0 -4px 6px -3px rgba(0, 0, 0, 0.16),
+                    0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+</style>

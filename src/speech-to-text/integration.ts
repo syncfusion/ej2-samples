@@ -1,4 +1,4 @@
-import { AIAssistView, PromptRequestEventArgs } from '@syncfusion/ej2-interactive-chat';
+import { AIAssistView, PromptRequestEventArgs, ToolbarItemClickedEventArgs } from '@syncfusion/ej2-interactive-chat';
 import { loadCultureFiles } from '../common/culture-loader';
 import { SpeechToText, TranscriptChangedEventArgs } from '@syncfusion/ej2-inputs';
 import { Toast } from '@syncfusion/ej2-notifications';
@@ -19,6 +19,9 @@ import { Toast } from '@syncfusion/ej2-notifications';
     // Initialize AI AssistView component
     let aiAssistViewObj: AIAssistView = new AIAssistView({
         promptRequest: onPromptRequest,
+        promptToolbarSettings: {
+            itemClicked: promptToolbarItemClicked
+        },
         footerTemplate: "#footerContent",
         bannerTemplate: "#bannerContent",
         toolbarSettings: {
@@ -60,6 +63,33 @@ import { Toast } from '@syncfusion/ej2-notifications';
 
     function onTranscriptChange(args: any): void {
         (document.querySelector('#assistview-footer') as HTMLElement).innerText = args.transcript;
+    }
+
+    function promptToolbarItemClicked(args: ToolbarItemClickedEventArgs): void {
+        if (args.item.iconCss !== 'e-icons e-assist-edit') {
+            return;
+        }
+        const prompt = aiAssistViewObj.prompts[args.dataIndex];
+        if (!prompt) {
+            return;
+        }
+        const assistviewFooter = document.querySelector('#assistview-footer') as HTMLElement;
+        assistviewFooter.innerText = prompt.prompt;
+        placeCaretAtEnd(assistviewFooter);
+        toggleButtons();
+        args.cancel = true;
+    }
+    function placeCaretAtEnd(element: HTMLElement): void {
+        element.focus();
+        const selection = window.getSelection();
+        if (!selection) {
+            return;
+        }
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        range.collapse(false);
+        selection.removeAllRanges();
+        selection.addRange(range);
     }
 
     // Handles actions after component creation

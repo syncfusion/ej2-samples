@@ -8,7 +8,7 @@ FileManager.Inject(Toolbar, NavigationPane, DetailsView, ContextMenu);
  */
 (window as any).default = (): void => {
     loadCultureFiles();
-    let hostUrl: string = 'https://ej2-ibm-cos-node-file-provider.azurewebsites.net/';
+    let hostUrl: string = 'https://ibm-service.syncfusion.com/';
     let fileObject: FileManager = new FileManager({
         ajaxSettings: {
             url: hostUrl,

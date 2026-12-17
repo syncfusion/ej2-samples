@@ -33,15 +33,11 @@ import { getAIResponse } from '../common/ai-service';
     dialogInst.appendTo('#dialogElem');
 
     let dialogAIAssistView: AIAssistView = new AIAssistView({
+        showConversationHistory: true,
         promptSuggestions: defaultSuggestions,
-        enableStreaming: true,
         promptRequest: onPromptRequest,
         stopRespondingClick: stopAIResponse,
         bannerTemplate: bannerContent,
-        toolbarSettings: {
-            items: [ { iconCss: 'e-icons e-close', align: 'Right' } ],
-            itemClicked: toolbarItemClicked
-        },
         responseToolbarSettings: {
             itemClicked: toolbarItemClicked
         },

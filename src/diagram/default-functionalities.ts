@@ -75,7 +75,7 @@ function textEdit(args: ITextEditEventArgs): void {
       color: 'white',
       fill: 'transparent',
     };
-  }
+  }  
 }
 
 //To set default values for elements in symbol palette.

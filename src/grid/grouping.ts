@@ -1,5 +1,5 @@
 import { Grid, Sort, Page, Selection, Group, Edit, Toolbar, Filter } from '@syncfusion/ej2-grids';
-import { orderDataSource } from './data-source';
+import { inventoryData, orderDataSource } from './data-source';
 import { Dialog } from '@syncfusion/ej2-popups';
 import { loadCultureFiles } from '../common/culture-loader';
 

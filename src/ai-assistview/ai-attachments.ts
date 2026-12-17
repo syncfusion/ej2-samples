@@ -1,22 +1,19 @@
 import { loadCultureFiles } from '../common/culture-loader';
 
-import { AIAssistView, PromptRequestEventArgs, ToolbarItemClickedEventArgs } from "@syncfusion/ej2-interactive-chat";
+import { AIAssistView, PromptRequestEventArgs } from "@syncfusion/ej2-interactive-chat";
 import { defaultPromptResponseData, defaultSuggestions  } from './promptResponseData';
-import { getAIResponse } from '../common/ai-service';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 
 (window as any).default = (): void => {
     loadCultureFiles();
     let abortController: AbortController;
     let attachmentAIAssistView: AIAssistView = new AIAssistView({
+        showConversationHistory: true,
+        conversationStorage: 'Memory',
         promptSuggestions: defaultSuggestions,
-        enableStreaming: true,
         promptRequest: onPromptRequest,
         stopRespondingClick: stopAIResponse,
         bannerTemplate: bannerContent,
-        toolbarSettings: {
-            items: [ { iconCss: 'e-icons e-refresh', align: 'Right' } ],
-            itemClicked: toolbarItemClicked
-        },
         enableAttachments: true,
         attachmentSettings: {
             saveUrl: 'https://services.syncfusion.com/js/production/api/FileUploader/Save',
@@ -28,17 +25,12 @@ import { getAIResponse } from '../common/ai-service';
     async function onPromptRequest(args: PromptRequestEventArgs) {
         abortController = new AbortController();
         let foundPrompt = defaultPromptResponseData.find((promptObj: any) => promptObj.prompt === args.prompt);
-        let response = await getAIResponse(args, abortController);
-        attachmentAIAssistView.addPromptResponse(response);
-        attachmentAIAssistView.promptSuggestions = foundPrompt?.suggestions || defaultSuggestions;
-    }
-
-    function toolbarItemClicked(args: ToolbarItemClickedEventArgs) {
-        if (args.item.iconCss === 'e-icons e-refresh') {
-            attachmentAIAssistView.prompts = [];
-            attachmentAIAssistView.promptSuggestions = defaultSuggestions;
-            stopAIResponse();
+        let result = await getOpenAIModelAssistview(args, abortController);
+        if (!result) {
+            return;
         }
+        attachmentAIAssistView.addPromptResponse(result.response);
+        attachmentAIAssistView.promptSuggestions = foundPrompt?.suggestions || defaultSuggestions;
     }
 
     function bannerContent(): string {

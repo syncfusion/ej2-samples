@@ -377,6 +377,7 @@ import { loadCultureFiles } from '../common/culture-loader';
   // tslint:disable-next-line:max-func-body-length
   (window as any).default = (): void => {
     loadCultureFiles();
+  let diagramCreated: boolean = false;
   //Initializes the diagram
   diagram= new Diagram({
     width: '100%',
@@ -388,6 +389,7 @@ import { loadCultureFiles } from '../common/culture-loader';
   },
   // Function called after the diagram is created to set default values
   created: function () {
+    diagramCreated = true;
     // Loop through connectors to apply specific constraints
     for (let i = 0; i < diagram.connectors.length; i++) {
       // Check if the connector ID matches 'endThumb'
@@ -401,6 +403,11 @@ import { loadCultureFiles } from '../common/culture-loader';
     }
     diagram.fitToPage();
 
+  },
+  load: () => {
+    if (diagramCreated) {
+      setTimeout(() => diagram.fitToPage(), 100);
+    }
   },
   // Settings to display rulers in the diagram
   rulerSettings: { showRulers: true },

@@ -1,5 +1,5 @@
 import { loadCultureFiles } from '../common/culture-loader';
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+import { RichTextEditorUI, basicExtension, imageExtension, checklistExtension, tableExtension, backgroundColorExtension, fontColorExtension } from '@syncfusion/ej2-richtexteditor-ui';
 import { ListView } from '@syncfusion/ej2-lists';
 
 interface IComment {
@@ -19,8 +19,14 @@ interface IComment {
     const editor: RichTextEditorUI = new RichTextEditorUI({
         placeholder: 'Write your comment...',
         toolbarSettings: {
-            items: ['Bold', 'Italic', 'Underline', '|', 'Formats', 'BulletFormatList', 'NumberFormatList', '|', 'Link', 'Undo', 'Redo']
-        }
+            items: [
+                'Bold', 'Italic', 'Underline', '|',
+                'FontColor', 'BackgroundColor',  '|',
+                'Formats', 'BulletFormatList', 'NumberFormatList', 'Checklist', '|',
+                'Link', 'Image', 'Table', '|', 'Undo', 'Redo'
+            ]
+        },
+        extensions: [basicExtension, imageExtension, checklistExtension, tableExtension, backgroundColorExtension, fontColorExtension]
     });
     editor.appendTo('#editor');
 

@@ -163,25 +163,14 @@
 </style>
 
 <div id="action-description">
-  <p>
-    This example demonstrates the <strong>AI AssistView</strong> designed to
-    integrate multiple AI conversation:
-    <code>Azure OpenAI</code>, <code>Gemini</code> and <code>DeepSeek</code>.
-  </p>
+  <p>This sample demonstrates multiple conversations in AI AssistView. Create, select, and delete chats from the sidebar, and switch the selected model. Azure OpenAI answers live prompts; Gemini and DeepSeek show a connection message in this sample.</p>
 </div>
 <div id="description">
-  <p>
-    In this example, the <strong>AI AssistView</strong> with a responsive
-    sidebar, AI models dropdown and Markdown streaming to deliver an AI-powered
-    chat interface.
-  </p>
-  <ul>
-    <li>Switch between providers (Azure OpenAI, Gemini and DeepSeek) via a dropdown menu, with toast notifications confirming selection.</li>
-    <li>Enter your API key(s) to enable live, dynamic responses from the
-      selected provider.</li>
-    <li>Stream AI responses with auto-scroll and rich Markdown rendering using
-      <code>marked</code>.</li>
-    <li>Create, select, and delete conversations with conversations stored in
-      the localStorage.</li>
-  </ul>
+  <p>In this example, the sample demonstrates the following:</p>
+    <ul>
+        <li>A sidebar lists conversations stored in <code>localStorage</code>. Selecting one loads its prompts into AI AssistView.</li>
+        <li>The model dropdown offers Azure OpenAI, Gemini, and DeepSeek and confirms the selection with a toast. Only Azure OpenAI calls the live AI service.</li>
+        <li><code>promptRequest</code> streams the answer through <code>addPromptResponse</code>. <code>enableStreaming</code> is enabled, and <code>stopRespondingClick</code> aborts the request.</li>
+        <li><code>enableAttachments</code> and <code>attachmentSettings</code> allow file upload and removal. <code>bannerTemplate</code> and <code>promptSuggestions</code> set the empty state, and <code>showHeader</code> is turned off.</li>
+    </ul>
 </div>

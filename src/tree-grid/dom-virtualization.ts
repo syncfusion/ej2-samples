@@ -1,5 +1,5 @@
 import { loadCultureFiles } from '../common/culture-loader';
-import { TreeGrid, Sort, Selection, DomVirtualization } from '@syncfusion/ej2-treegrid';
+import { TreeGrid, Sort, Filter, Selection, DomVirtualization } from '@syncfusion/ej2-treegrid';
 import { domVirtualizationData, domVirtualizationDataSource } from './data-source';
 import { setCulture, setCurrencyCode } from '@syncfusion/ej2-base';
 
@@ -7,7 +7,7 @@ setCulture('en-US');
 setCurrencyCode('USD');
 
 
-TreeGrid.Inject(DomVirtualization, Sort, Selection);
+TreeGrid.Inject(DomVirtualization, Sort, Filter, Selection);
 
 let statusTemplate = (args: any) => {
     let status: string = (args.StockStatus || '').toString();
@@ -99,7 +99,9 @@ if (domVirtualizationData.length === 0) {
             treeColumnIndex: 2,
             idMapping: 'ItemID',
             parentIdMapping: 'ParentItemID',
+            allowFiltering: true,
             allowSorting: true,
+            filterSettings: { type: 'CheckBox' },
             enableVirtualization: true,
             enableDomVirtualization: true,
             domVirtualizationSettings: { rowBuffer: 20 },

@@ -306,4 +306,38 @@ let barcode: QRCodeGenerator;
     document.getElementById('downloadBtn13_qrcode').onclick = function () {
         barcode.exportImage("SyncFusionQR", 'PNG');
     };
+
+    const sizeModeData: { [key: string]: Object }[] = [
+        { value: 'Fit', text: 'Fit' },
+        { value: 'XDimension', text: 'XDimension' }
+    ];
+
+    const xDimensionTextBox: NumericTextBox = new NumericTextBox({
+        format: '###.##',
+        value: 4,
+        step: 1,
+        min: 1,
+        change: (args: NumericChangeEventArgs) => {
+            if (args.value === null) {
+                return;
+            }
+            barcode.setProperties({ xDimension: Number(args.value) });
+            barcode.refresh();
+        }
+    });
+    xDimensionTextBox.appendTo('#xDimension_qrcode');
+
+    const sizeModeDropDown: DropDownList = new DropDownList({
+        dataSource: sizeModeData,
+        fields: { value: 'value', text: 'text' },
+        value: 'Fit',
+        change: (args: ChangeEventArgs) => {
+            barcode.setProperties({
+                sizeMode: args.value as any,
+                xDimension: Number(xDimensionTextBox.value)
+            });
+            barcode.refresh();
+        }
+    });
+    sizeModeDropDown.appendTo('#sizeMode_qrcode');
 };

@@ -31,9 +31,11 @@ Grid.Inject(Filter, Page, Selection, Sort);
             filterSettings: { type: 'Menu' },
             clipMode: 'EllipsisWithTooltip',
             columns: [
-                { field: 'EmployeeID', headerText: 'Employee ID', isPrimaryKey: true, width: '120' },
+                { field: 'EmployeeID', headerText: 'Employee ID', isPrimaryKey: true, width: '130' },
                 { field: 'Employees', headerText: 'Employee Name', width: '150' },
                 { field: 'Designation', headerText: 'Designation', width: '130' },
+                { field: 'JoinedDate', headerText: 'Joined Date', width: '130', textAlign: 'Right', format: 'yMd', filter: { dateRanges: { enablePresets: true } } },
+                { field: 'ContractDate', headerText: 'Contract Date', width: '130', textAlign: 'Right', format: 'yMd', filter: { dateRanges: { enablePresets: true } } },
                 {
                     field: 'CurrentSalary', headerText: 'Current Salary', format: 'C2',
                     textAlign: 'Right', width: '120'

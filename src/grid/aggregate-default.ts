@@ -1,6 +1,6 @@
-import { loadCultureFiles } from '../common/culture-loader';
 import { Grid, Page, Aggregate, Sort, Filter, Edit, Toolbar } from '@syncfusion/ej2-grids';
 import { OverallData } from './data-source';
+import { loadCultureFiles } from '../common/culture-loader';
 
 Grid.Inject(Page, Aggregate, Sort, Filter, Edit, Toolbar);
 /**
